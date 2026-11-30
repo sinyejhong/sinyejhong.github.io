@@ -140,5 +140,18 @@
         "email": "bellbellbell.chen@gmail.com",
         "research_group": "Resilient Perception",
         "research_group_zh": "Resilient Perception"
+    },
+    {
+        "id": 10,
+        "name": "Ming-He Chen",
+        "photo": "/images/members/Minghechen.jpg",
+        "role": "Master's Student",
+        "role_zh": "碩士生",
+        "topic": "Industrial AIoT",
+        "topic_zh": "工業 AIoT",
+        "status": "current",
+        "email": "tinajay94@gmail.com",
+        "research_group": "Industrial AIoT",
+        "research_group_zh": "工業 AIoT"
     }
 ]
