@@ -8,7 +8,8 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 // Card covers (first image of each item) get a smaller WebP copy for the cards at
-// public/thumbs/<image path>.webp, at least twice the largest card box (717 x 454 px).
+// public/thumbs/<image path>.webp. It covers 1200 x 760 px: three times the usual card
+// (about 400 px wide), 1.7 times the widest (717 px, one column on a 640-767 px screen).
 function coverThumbs() {
   return {
     name: 'cover-thumbs',
@@ -25,7 +26,7 @@ function coverThumbs() {
             fs.mkdirSync(path.dirname(to), { recursive: true });
             const out = await sharp(from)
               .rotate()
-              .resize({ width: 1440, height: 910, fit: 'outside', withoutEnlargement: true })
+              .resize({ width: 1200, height: 760, fit: 'outside', withoutEnlargement: true })
               .keepIccProfile()
               .webp({ quality: 80 })
               .toFile(to);
