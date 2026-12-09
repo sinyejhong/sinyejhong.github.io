@@ -14,7 +14,7 @@ const next: Record<string, string> = {
 };
 // A name links /<name>/ (label nav.<name>), except these
 const hrefs: Record<string, string> = { collab: "/joinus/#contact", patents: "/publications/#patent" };
-const names = next[Astro.url.pathname.split("/")[1]]?.split(" ") ?? [];
+const names = next[Astro.url.pathname.replace(/^\/|\/$/g, "")]?.split(" ") ?? [];
 ---
 
 {

@@ -32,33 +32,30 @@ const {
 const navLogoSrc = "/images/logo.png";
 const navLogoSize = await getImageSize(navLogoSrc);
 
-// `sep`: a divider before (Home | the PI's | the lab's | Contact)
-const navItems: { href: string; key: UIKey; sep?: boolean }[] = [
-  { href: "/", key: "nav.home" },
-  { href: "/about/", key: "nav.about", sep: true },
-  { href: "/publications/", key: "nav.publications" },
-  { href: "/teaching/", key: "nav.teaching" },
-  { href: "/research/", key: "nav.research", sep: true },
-  { href: "/projects/", key: "nav.projects" },
-  { href: "/members/", key: "nav.members" },
-  { href: "/awards/", key: "nav.awards" },
-  { href: "/joinus/", key: "nav.joinus" },
-  { href: "/joinus/#contact", key: "nav.contact", sep: true },
+// The bar's groups (dividers between); the footer lists those with a heading
+const groups: [names: string, en?: string, zh?: string][] = [
+  ["home"],
+  ["about publications teaching", "PI", "主持人"],
+  ["research projects members awards joinus", "Lab", "實驗室"],
+  ["contact"],
 ];
+const hrefs: Record<string, string> = { home: "/", contact: "/joinus/#contact" };
 
-// An item is active on its own page and on any page below it.
+// An item is active on its own page and on any page below it ("/joinus/#contact"
+// keeps its hash, so it never is).
 const normalizePath = (pathname: string) => pathname.replace(/\/+$/, "") || "/";
 const currentPath = normalizePath(Astro.url.pathname);
-const nav = navItems.map((item) => {
-  const itemPath = normalizePath(item.href);
-  const active = currentPath === itemPath ||
-    (itemPath !== "/" && currentPath.startsWith(`${itemPath}/`));
-  return { ...item, active, state: active ? "text-accent bg-accent/10" : "text-navy hover:text-accent hover:bg-gray-bg" };
-});
-const footerGroups = [
-  { en: "PI", zh: "主持人", items: navItems.slice(1, 4) },
-  { en: "Lab", zh: "實驗室", items: navItems.slice(4, 9) },
-];
+const nav = groups.map(([names, en = "", zh = ""]) => ({
+  en,
+  zh,
+  items: names.split(" ").map((name) => {
+    const href = hrefs[name] ?? `/${name}/`;
+    const itemPath = normalizePath(href);
+    const active = currentPath === itemPath ||
+      (itemPath !== "/" && currentPath.startsWith(`${itemPath}/`));
+    return { href, key: `nav.${name}` as UIKey, active, state: active ? "text-accent bg-accent/10" : "text-navy hover:text-accent hover:bg-gray-bg" };
+  }),
+}));
 // Copyright year in Taiwan time, whatever the build machine's time zone.
 const year = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Taipei", year: "numeric" }).format(new Date());
 
@@ -172,16 +169,18 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
           <div class="flex items-center gap-1">
             <nav class="hidden xl:flex items-center gap-1" aria-label="Main navigation" data-i18n-aria-en="Main navigation" data-i18n-aria-zh="主要導覽">
               {
-                nav.map((item) => (
+                nav.map((group, i) => (
                   <>
-                    {item.sep && <span class="w-px h-5 mx-1 bg-gray-300" />}
-                    <a
-                      href={item.href}
-                      aria-current={item.active ? "page" : undefined}
-                      class:list={["px-2.5 py-2 text-sm font-medium rounded-lg transition-colors duration-200", item.state]}
-                    >
-                      <LangText k={item.key} />
-                    </a>
+                    {i > 0 && <span class="w-px h-5 mx-1 bg-gray-300" />}
+                    {group.items.map((item) => (
+                      <a
+                        href={item.href}
+                        aria-current={item.active ? "page" : undefined}
+                        class:list={["px-2.5 py-2 text-sm font-medium rounded-lg transition-colors duration-200", item.state]}
+                      >
+                        <LangText k={item.key} />
+                      </a>
+                    ))}
                   </>
                 ))
               }
@@ -214,16 +213,18 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
       >
         <div class="px-4 py-3 space-y-1">
           {
-            nav.map((item) => (
+            nav.map((group, i) => (
               <>
-                {item.sep && <div class="h-px my-2 bg-gray-300" />}
-                <a
-                  href={item.href}
-                  aria-current={item.active ? "page" : undefined}
-                  class:list={["block px-4 py-3 text-sm font-medium rounded-lg transition-colors", item.state]}
-                >
-                  <LangText k={item.key} />
-                </a>
+                {i > 0 && <div class="h-px my-2 bg-gray-300" />}
+                {group.items.map((item) => (
+                  <a
+                    href={item.href}
+                    aria-current={item.active ? "page" : undefined}
+                    class:list={["block px-4 py-3 text-sm font-medium rounded-lg transition-colors", item.state]}
+                  >
+                    <LangText k={item.key} />
+                  </a>
+                ))}
               </>
             ))
           }
@@ -258,7 +259,7 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
           </div>
 
           <div class="flex gap-8">
-            {footerGroups.map((group) => (
+            {nav.filter((group) => group.en).map((group) => (
               <div>
                 <h2 class="font-heading font-semibold text-lg mb-4">
                   <LangText en={group.en} zh={group.zh} />
@@ -382,9 +383,10 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
         }
       });
 
+      // A click outside the header or on a menu link (Contact may stay on /joinus/)
       document.addEventListener("click", (e) => {
         const header = menuBtn?.closest("header");
-        if (e.target instanceof Node && header && !header.contains(e.target)) {
+        if (e.target instanceof Element && ((header && !header.contains(e.target)) || mobileMenu?.contains(e.target.closest("a")))) {
           setMenuOpen(false);
         }
       });

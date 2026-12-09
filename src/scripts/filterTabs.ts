@@ -50,15 +50,19 @@ export function initFacets(
   function update() {
     const filters = current.map((get) => get());
     groups.forEach(([selector], i) => {
-      for (const button of document.querySelectorAll<HTMLElement>(selector))
-        button.querySelector(".filter-count")!.textContent = String(matching(filters.with(i, button.dataset.filter!)).length);
+      for (const count of document.querySelectorAll(`${selector} .filter-count`))
+        count.textContent = String(matching(filters.map((f, j) => (j === i ? count.closest<HTMLElement>(selector)!.dataset.filter ?? "" : f))).length);
     });
     const shown = matching(filters);
     for (const item of items) item.classList.toggle("hidden", !shown.includes(item));
     onUpdate(shown.length);
   }
-  for (const name of location.hash.slice(1).split("&"))
-    for (const [selector] of groups) document.querySelector<HTMLElement>(`${selector}[data-filter="${CSS.escape(name)}"]`)?.click();
+  function fromHash() {
+    for (const name of (location.hash.slice(1) || "all").split("&"))
+      for (const [selector] of groups) document.querySelector<HTMLElement>(`${selector}[data-filter="${CSS.escape(name)}"]`)?.click();
+  }
+  fromHash();
+  addEventListener("hashchange", fromHash);
   return update;
 }
 
@@ -71,7 +75,7 @@ export function showMatching<T extends Element>(
 ): T[] {
   const shown: T[] = [];
   for (const item of items) {
-    const show = filter === "all" || item.getAttribute(`data-${attr}`) === filter;
+    const show = filter === "all" || (item as HTMLElement).dataset[attr] === filter;
     item.classList.toggle("hidden", !show);
     if (show) shown.push(item);
   }

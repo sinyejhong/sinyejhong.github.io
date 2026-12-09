@@ -36,7 +36,7 @@ const rows = [
                 en: pillars[k].label,
                 zh: pillars[k].labelZh,
                 icon: pillars[k].icon,
-                class: "max-sm:[&>svg]:hidden", // phones: two pillars per line
+                class: "gap-x-1 max-sm:[&>svg]:hidden", // gap as in Type; phones: two pillars per line
                 count: sortedPubs.filter((p) => areaKey(p.researchArea) === k).length,
             })),
         ],

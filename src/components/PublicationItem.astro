@@ -131,7 +131,7 @@ const hasLink = !!link && link !== "#";
 
             {
                 highlight && (
-                    <span class="badge bg-amber-100 text-amber-800 font-semibold ring-1 ring-amber-200">
+                    <span class="badge gap-1 bg-amber-100 text-amber-800 font-semibold ring-1 ring-amber-200">
                         ★ <LangText en="Featured" zh="精選" />
                     </span>
                 )
@@ -157,6 +157,7 @@ const hasLink = !!link && link !== "#";
             }
         </h3>
 
+        {/* One line per author, or a space shows before the comma */}
         <p class="text-sm text-gray-text mb-2">
             {
                 authors.map((author, index) => (
