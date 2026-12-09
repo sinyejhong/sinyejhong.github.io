@@ -17,12 +17,12 @@ function coverThumbs() {
       'astro:config:setup': async ({ logger }) => {
         const covers = new Set(['news', 'engagements', 'gallery', 'awards'].flatMap((name) =>
           JSON.parse(fs.readFileSync(`src/data/${name}.json`, 'utf8')).map((item) => item.images?.[0])));
-        await Promise.all([...covers].filter((src) => /\.(jpe?g|png|webp)$/i.test(src)).map(async (src) => {
-          const from = path.join('public', src);
-          const to = path.join('public/thumbs', `${src}.webp`);
+        await Promise.all([...covers].filter((src) => /^\/images\/.*\.(jpe?g|png|webp)$/i.test(src) && !src.includes('..')).map(async (src) => {
           try {
+            const from = path.join('public', src);
+            const to = path.join('public/thumbs', `${src}.webp`);
             const { mtime, size } = fs.statSync(from);
-            if (fs.statSync(to, { throwIfNoEntry: false })?.mtime.getTime() === mtime.getTime()) return;
+            if (Math.abs((fs.statSync(to, { throwIfNoEntry: false })?.mtimeMs ?? 0) - mtime.getTime()) < 1000) return;
             fs.mkdirSync(path.dirname(to), { recursive: true });
             const out = await sharp(from)
               .rotate()
@@ -30,7 +30,8 @@ function coverThumbs() {
               .keepIccProfile()
               .webp({ quality: 80 })
               .toFile(to);
-            // Kept only if smaller; the original's time stamp marks it up to date
+            // Kept only if smaller; the original's time stamp marks it up to date (to the
+            // second: some file systems round it)
             if (out.size < size) fs.utimesSync(to, mtime, mtime);
             else fs.rmSync(to);
           } catch (e) {

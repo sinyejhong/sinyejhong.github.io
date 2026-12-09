@@ -38,7 +38,7 @@ function applyLanguage(lang: Lang): void {
     });
   }
 
-  document.dispatchEvent(new CustomEvent("langchange", { detail: { lang } }));
+  document.dispatchEvent(new Event("langchange"));
 }
 
 function toggleLanguage(): void {
@@ -49,10 +49,13 @@ function toggleLanguage(): void {
   applyLanguage(next);
 }
 
-// Called once, by BaseLayout. The head is:inline script already set
-// html[data-lang] before paint (no FOUC). Here we sync the rest (aria,
-// listeners, islands) on load.
+let initialized = false;
+
 export function initLanguage(): void {
+  if (initialized) return;
+  initialized = true;
+  // The head is:inline script already set html[data-lang] before paint (no
+  // FOUC). Here we sync the rest (aria, listeners, islands) on load.
   document.addEventListener("click", (e) => {
     if (e.target instanceof Element && e.target.closest("[data-lang-toggle]")) {
       e.preventDefault();

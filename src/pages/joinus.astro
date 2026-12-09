@@ -8,10 +8,13 @@ import LangBlock from "../components/i18n/LangBlock.astro";
 import { contact } from "../i18n/ui";
 import { getImageSize } from "../utils/imageSize";
 import type { IconName } from "../utils/icons";
+import { checkList } from "../utils/checkData";
 import joinus from "../data/joinus.json";
 
-// Why join, the open positions and what we look for
-const { benefits, positions, requirements } = joinus;
+const zh = ["title_zh", "text_zh"];
+const benefits = checkList("joinus.json benefits", joinus.benefits, ["icon", "color", "title", "text"], zh);
+const positions = checkList("joinus.json positions", joinus.positions, ["icon", "title", "text", "tags{}"], zh);
+const requirements = checkList("joinus.json requirements", joinus.requirements, ["title", "items{}"], ["title_zh"]);
 
 // A 1024 px copy of Logo2.png sized for this watermark (Logo2.png itself is also
 // the lab logo of the home page JSON-LD, a gallery cover and a news image).
@@ -111,30 +114,27 @@ const mailtoEn = mailto("Interested in Joining ASI² Lab");
 
                         {
                             places.map((place) => (
-                                <>
-                                    {" "}
-                                    <div class="flex items-start gap-3 text-navy">
-                                        <div class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center flex-shrink-0 mt-1">
-                                            <Icon name={place.icon} class="w-4 h-4 text-accent" />
-                                        </div>
-                                        <div class="flex-grow text-sm">
-                                            <p class="font-medium text-base text-navy mb-1">
-                                                <LangText en={place.en} zh={place.zh} />
-                                            </p>
-                                            <LangBlock as="p" class="text-gray-600 leading-relaxed">
-                                                <Fragment slot="en">{place.room}, 2F, General Education Building<br />
-                                                <span class="font-medium text-navy">TaiwanTech Hwa Hsia Campus</span>{place.street && <><br />
-                                                No.111, Gongzhuan Rd., Zhonghe Dist.,<br />
-                                                New Taipei City, Taiwan</>}<br />
-                                                Tel: <a href={contact.tel} class="hover:text-accent transition-colors">{contact.phone}</a> ext. {place.ext}</Fragment>
-                                                <Fragment slot="zh">新北市 <span class="font-medium text-navy">國立臺灣科技大學 華夏校區</span><br />
-                                                教學大樓 2 樓 {place.room}{place.street && <><br />
-                                                中和區公專路 111 號</>}<br />
-                                                電話：<a href={contact.tel} class="hover:text-accent transition-colors">{contact.phone}</a> 分機 {place.ext}</Fragment>
-                                            </LangBlock>
-                                        </div>
+                                <div class="flex items-start gap-3 text-navy">
+                                    <div class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center flex-shrink-0 mt-1">
+                                        <Icon name={place.icon} class="w-4 h-4 text-accent" />
                                     </div>
-                                </>
+                                    <div class="flex-grow text-sm">
+                                        <p class="font-medium text-base text-navy mb-1">
+                                            <LangText en={place.en} zh={place.zh} />
+                                        </p>
+                                        <LangBlock as="p" class="text-gray-600 leading-relaxed">
+                                            <Fragment slot="en">{place.room}, 2F, General Education Building<br />
+                                            <span class="font-medium text-navy">TaiwanTech Hwa Hsia Campus</span>{place.street && <><br />
+                                            No.111, Gongzhuan Rd., Zhonghe Dist.,<br />
+                                            New Taipei City, Taiwan</>}<br />
+                                            Tel: <a href={contact.tel} class="hover:text-accent transition-colors">{contact.phone}</a> ext. {place.ext}</Fragment>
+                                            <Fragment slot="zh">新北市 <span class="font-medium text-navy">國立臺灣科技大學 華夏校區</span><br />
+                                            教學大樓 2 樓 {place.room}{place.street && <><br />
+                                            中和區公專路 111 號</>}<br />
+                                            電話：<a href={contact.tel} class="hover:text-accent transition-colors">{contact.phone}</a> 分機 {place.ext}</Fragment>
+                                        </LangBlock>
+                                    </div>
+                                </div>
                             ))
                         }
                     </div>
@@ -213,7 +213,7 @@ const mailtoEn = mailto("Interested in Joining ASI² Lab");
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {
-                    positions.map((p) => (
+                    positions.map((p, i) => (
                         <div class="p-8 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden">
                             <div class="absolute top-0 right-0 w-24 h-24 bg-accent/5 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-150"></div>
                             <div class="relative z-10">
@@ -227,7 +227,7 @@ const mailtoEn = mailto("Interested in Joining ASI² Lab");
                                     <LangText en={p.text} zh={p.text_zh} />
                                 </p>
                                 <div class="flex flex-wrap gap-2 mt-auto">
-                                    {p.tags.map((tag) => (
+                                    {checkList(`joinus.json positions[${i}].tags`, p.tags, ["color", "text"], ["text_zh"]).map((tag) => (
                                         <span
                                             class:list={[
                                                 "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium",
@@ -256,13 +256,13 @@ const mailtoEn = mailto("Interested in Joining ASI² Lab");
 
             <div class="grid md:grid-cols-2 gap-8">
                 {
-                    requirements.map((group) => (
+                    requirements.map((group, i) => (
                         <div class="space-y-4">
                             <h3 class="text-lg font-semibold text-navy mb-4">
                                 <LangText en={group.title} zh={group.title_zh} />
                             </h3>
                             <ul class="space-y-3">
-                                {group.items.map((item) => (
+                                {checkList(`joinus.json requirements[${i}].items`, group.items, ["text"], ["text_zh"]).map((item) => (
                                     <li class="flex items-start gap-4 p-3 rounded-xl hover:bg-gray-50 transition-colors border border-transparent hover:border-gray-100">
                                         <div class="flex-shrink-0 w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center mt-0.5 text-accent">
                                             <Icon name="check" class="w-3.5 h-3.5" sw={3} />

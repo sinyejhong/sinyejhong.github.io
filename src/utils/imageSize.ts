@@ -8,6 +8,7 @@ interface ImageSize {
     height: number;
 }
 
+const publicDir = path.join(process.cwd(), "public");
 const cache = new Map<string, Promise<ImageSize | undefined>>();
 const warnedPaths = new Set<string>();
 
@@ -20,19 +21,16 @@ function isInside(root: string, file: string): boolean {
 export function getImageSize(src?: string | null): Promise<ImageSize | undefined> {
     const pathname = src?.split(/[?#]/, 1)[0] ?? "";
     let key = `invalid:${pathname}`;
-    let location: { publicDir: string; filePath: string } | undefined;
+    let filePath: string | undefined;
 
     if (pathname.startsWith("/images/")) {
         try {
             const decoded = decodeURIComponent(pathname);
             key = `invalid:${path.posix.normalize(decoded)}`;
-            if (!/[\\:\0]/.test(decoded)) {
-                const publicDir = path.join(process.cwd(), "public");
-                const filePath = path.join(publicDir, ...decoded.slice(1).split("/"));
-                if (isInside(publicDir, filePath)) {
-                    key = filePath;
-                    location = { publicDir, filePath };
-                }
+            const file = path.join(publicDir, ...decoded.slice(1).split("/"));
+            if (!/[\\:\0]/.test(decoded) && isInside(publicDir, file)) {
+                key = file;
+                filePath = file;
             }
         } catch {
             // The path could not be decoded or resolved.
@@ -45,15 +43,15 @@ export function getImageSize(src?: string | null): Promise<ImageSize | undefined
     }
 
     const result = Promise.resolve().then(async () => {
-        if (location) {
+        if (filePath) {
             try {
                 // Also check the real paths so symlinks cannot escape public.
-                const [publicDir, filePath] = await Promise.all([
-                    fs.promises.realpath(location.publicDir),
-                    fs.promises.realpath(location.filePath),
+                const [realDir, realFile] = await Promise.all([
+                    fs.promises.realpath(publicDir),
+                    fs.promises.realpath(filePath),
                 ]);
-                if (isInside(publicDir, filePath)) {
-                    const buffer = await fs.promises.readFile(filePath);
+                if (isInside(realDir, realFile)) {
+                    const buffer = await fs.promises.readFile(realFile);
                     const { width, height } = await imageMetadata(new Uint8Array(buffer), src ?? undefined);
                     return { width, height };
                 }
@@ -71,8 +69,9 @@ export function getImageSize(src?: string | null): Promise<ImageSize | undefined
     return result;
 }
 
-// The card copy of a cover made by astro.config.mjs, or the original if there is none.
+// The card copy of a cover made by astro.config.mjs (never for a path with ".."), or
+// the original if there is none.
 export function thumbOf(src: string): string {
     const thumb = `/thumbs${src}.webp`;
-    return fs.existsSync(path.join("public", thumb)) ? thumb : src;
+    return !src.includes("..") && fs.existsSync(path.join("public", thumb)) ? thumb : src;
 }
