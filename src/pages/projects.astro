@@ -9,32 +9,55 @@ import LangText from "../components/i18n/LangText.astro";
 import projects from "../data/projects.json";
 import partnerGroups from "../data/partners.json";
 import { getImageSize } from "../utils/imageSize";
+import { checkFields } from "../utils/checkData";
+import { pillarOf } from "../utils/pillars";
 
-// duration is "YYYY.MM - YYYY.MM" and its end may be "Present".
-// "YYYY.MM" -> YYYYMM; "Present" comes after every date.
-const ym = (s = "") => {
-    if (s.toLowerCase() === "present") return Number.MAX_SAFE_INTEGER;
-    const [year, month] = s.split(".").map(Number);
-    return (year || 0) * 100 + (month || 0);
+// Filter tabs after "All Projects", one per project type.
+const tabs = [
+    { filter: "industry", emoji: "🏭", en: "Industry", zh: "產業" },
+    { filter: "government", emoji: "🏛️", en: "Government / Research Center", zh: "政府機構 / 研究中心" },
+    { filter: "university", emoji: "🎓", en: "University", zh: "校內" },
+];
+
+// duration is "YYYY.MM - YYYY.MM" (the dash may also be "–"). An end left out
+// or "Present" means the project is still running: it sorts after every date.
+// "YYYY.MM" -> YYYYMM, undefined when it is not a year and month.
+const ym = (s: string) => {
+    const m = s.match(/^(\d{4})\.(0?[1-9]|1[0-2])$/);
+    return m ? Number(m[1]) * 100 + Number(m[2]) : undefined;
 };
 
 // A project is ongoing through its last month, counted in Taiwan time
-// whatever the build machine's time zone (CI runs on UTC). Without an end
-// date it counts as ongoing.
+// whatever the build machine's time zone (CI runs on UTC).
 const now = Object.fromEntries(
     new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Taipei", year: "numeric", month: "numeric" })
         .formatToParts()
         .map((part) => [part.type, part.value]),
 );
-const thisMonth = ym(`${now.year}.${now.month}`);
-const statusOf = (end?: string): "ongoing" | "completed" =>
-    end === undefined || ym(end) >= thisMonth ? "ongoing" : "completed";
+const thisMonth = Number(now.year) * 100 + Number(now.month);
+const statusOf = (end: number): "ongoing" | "completed" => (end >= thisMonth ? "ongoing" : "completed");
 
-// Latest end first, then latest start.
+// Latest end first, then latest start. An entry typed wrong fails the build.
 const sortedProjects = projects
     .map((project) => {
-        const [start, end] = project.duration.split("-").map((s) => s.trim());
-        return { ...project, status: statusOf(end), start: ym(start), end: ym(end) };
+        const where = `projects.json (id=${project.id})`;
+        checkFields(
+            where,
+            project,
+            ["id", "title", "funder", "duration", "role", "type"],
+            // status is not read: it follows from duration.
+            ["funder_zh", "role_zh", "description", "description_zh", "pillar", "logo", "status"],
+        );
+        if (!tabs.some((t) => t.filter === project.type))
+            throw new Error(`${where}: type "${project.type}" is not industry, government or university`);
+        if (project.pillar && !pillarOf(project.pillar))
+            throw new Error(`${where}: pillar "${project.pillar}" is not a key in src/utils/pillars.ts`);
+        const [from, to = "", ...rest] = project.duration.trim().split(/\s*[-–]\s*/);
+        const start = ym(from);
+        const end = to === "" || to.toLowerCase() === "present" ? Number.MAX_SAFE_INTEGER : ym(to);
+        if (!start || !end || rest.length)
+            throw new Error(`${where}: duration "${project.duration}" is not "YYYY.MM - YYYY.MM", "YYYY.MM - Present" or "YYYY.MM"`);
+        return { ...project, status: statusOf(end), start, end };
     })
     .sort((a, b) => b.end - a.end || b.start - a.start);
 
@@ -48,13 +71,12 @@ const stats = [
     { value: typeCount("university"), color: "text-purple-400", en: "University", zh: "校內" },
 ];
 
-// Filter tabs after "All Projects", one per project type.
-const tabs = [
-    { filter: "industry", emoji: "🏭", en: "Industry", zh: "產業" },
-    { filter: "government", emoji: "🏛️", en: "Government / Research Center", zh: "政府機構 / 研究中心" },
-    { filter: "university", emoji: "🎓", en: "University", zh: "校內" },
-];
-
+partnerGroups.forEach((group, i) => {
+    checkFields(`partners.json [${i}]`, group, ["title", "partners"], ["emoji", "title_zh"]);
+    group.partners.forEach((partner, j) =>
+        checkFields(`partners.json [${i}].partners[${j}]`, partner, ["name", "logo"], ["url"]),
+    );
+});
 const logoSizes = await Promise.all(
     partnerGroups.map((group) => Promise.all(group.partners.map((partner) => getImageSize(partner.logo)))),
 );
@@ -102,27 +124,30 @@ const logoSizes = await Promise.all(
                             {" "}
                             <div>
                                 <h3 class="text-lg font-semibold text-navy mb-6 flex items-center gap-2">
-                                    <span class="text-2xl">{group.emoji}</span> <LangText en={group.title} zh={group.title_zh} />
+                                    {group.emoji && <span class="text-2xl">{group.emoji}</span>} <LangText en={group.title} zh={group.title_zh} />
                                 </h3>
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                                    {group.partners.map((partner, j) => (
-                                        <a
-                                            href={partner.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            class="group flex items-center justify-center p-4 bg-white border border-gray-100 rounded-xl hover:border-navy/30 hover:shadow-lg hover:shadow-navy/5 transition-all duration-300 aspect-square relative overflow-hidden"
-                                            title={partner.name}
-                                        >
-                                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-gray-50 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                                            <img
-                                                src={partner.logo}
-                                                width={logoSizes[i][j]?.width}
-                                                height={logoSizes[i][j]?.height}
-                                                alt={partner.name}
-                                                class="w-full h-full object-contain filter grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100 transform group-hover:scale-110 transition-all duration-500 relative z-10"
-                                            />
-                                        </a>
-                                    ))}
+                                    {group.partners.map((partner, j) => {
+                                        // Without a url the logo sits in the same box, not a link.
+                                        const Tag = partner.url ? "a" : "div";
+                                        const link = partner.url ? { href: partner.url, target: "_blank", rel: "noopener noreferrer" } : {};
+                                        return (
+                                            <Tag
+                                                {...link}
+                                                class="group flex items-center justify-center p-4 bg-white border border-gray-100 rounded-xl hover:border-navy/30 hover:shadow-lg hover:shadow-navy/5 transition-all duration-300 aspect-square relative overflow-hidden"
+                                                title={partner.name}
+                                            >
+                                                <div class="absolute inset-0 bg-gradient-to-br from-transparent to-gray-50 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                                                <img
+                                                    src={partner.logo}
+                                                    width={logoSizes[i][j]?.width}
+                                                    height={logoSizes[i][j]?.height}
+                                                    alt={partner.name}
+                                                    class="w-full h-full object-contain filter grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100 transform group-hover:scale-110 transition-all duration-500 relative z-10"
+                                                />
+                                            </Tag>
+                                        );
+                                    })}
                                 </div>
                             </div>
                         </>

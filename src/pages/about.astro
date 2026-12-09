@@ -13,6 +13,7 @@ import AwardCard from "../components/AwardCard.astro";
 import awards from "../data/awards.json";
 import service from "../data/service.json";
 import { getImageSize } from "../utils/imageSize";
+import { checkFields } from "../utils/checkData";
 import type { IconName } from "../utils/icons";
 
 const profilePhoto = "/images/members/sinyejhong.jpg";
@@ -52,11 +53,67 @@ const linkButton =
 // Chinese; the punctuation between fields is written in the templates below.
 // A tabbed list shows its first tab on load; #reviewer-<tab> and #pa-<tab> open
 // the others (script at the end).
-const reviewerTabs = [
-    { filter: "journal", en: "Journal", zh: "期刊", border: "border-l-blue-500" },
-    { filter: "conference", en: "Conference", zh: "會議", border: "border-l-teal-500" },
-].map((t) => ({ ...t, items: service.reviewer.filter((r) => r.category === t.filter) }));
-const activityTabs = [
+interface ReviewerEntry {
+    category: string;
+    role: string;
+    role_zh?: string;
+    venue: string;
+    venue_zh?: string;
+}
+interface MembershipEntry {
+    role: string;
+    role_zh?: string;
+    org: string;
+    org_zh?: string;
+}
+// Which of these an activity fills depends on its tab (`required` below).
+interface ActivityEntry {
+    category: string;
+    date: string;
+    role?: string;
+    role_zh?: string;
+    title?: string;
+    title_zh?: string;
+    session?: string;
+    session_zh?: string;
+    venue?: string;
+    venue_zh?: string;
+    org?: string;
+    org_zh?: string;
+    note?: string;
+    note_zh?: string;
+    url?: string;
+}
+const reviewer: ReviewerEntry[] = service.reviewer;
+const memberships: MembershipEntry[] = service.memberships;
+const activities: ActivityEntry[] = service.activities;
+
+// Splits a list into its tabs. Each tab names the fields its entries must fill
+// and may add; an entry with another category or other fields fails the build.
+function byTab<T extends { category: string }, Tab extends { filter: string; required: string[]; optional: string[] }>(
+    list: string,
+    entries: T[],
+    tabs: Tab[],
+) {
+    entries.forEach((entry, i) => {
+        const where = `service.json ${list}[${i}]`;
+        const tab = tabs.find((t) => t.filter === entry.category);
+        if (!tab) {
+            const known = tabs.map((t) => t.filter).join(", ");
+            throw new Error(`${where}: unknown category "${entry.category}" (use ${known}) in ${JSON.stringify(entry)}`);
+        }
+        checkFields(where, entry, ["category", ...tab.required], tab.optional);
+    });
+    return tabs.map((t) => ({ ...t, items: entries.filter((e) => e.category === t.filter) }));
+}
+
+const reviewerFields = { required: ["role", "venue"], optional: ["role_zh", "venue_zh"] };
+const reviewerTabs = byTab("reviewer", reviewer, [
+    { filter: "journal", en: "Journal", zh: "期刊", border: "border-l-blue-500", ...reviewerFields },
+    { filter: "conference", en: "Conference", zh: "會議", border: "border-l-teal-500", ...reviewerFields },
+]);
+memberships.forEach((m, i) => checkFields(`service.json memberships[${i}]`, m, ["role", "org"], ["role_zh", "org_zh"]));
+const activityTabs = byTab("activities", activities, [
     {
         filter: "thesis",
         en: "Thesis Committee",
@@ -64,6 +121,8 @@ const activityTabs = [
         border: "border-l-purple-500",
         date: "text-purple-600 font-bold text-sm whitespace-nowrap min-w-20",
         lead: "text-accent font-semibold",
+        required: ["date", "role", "org"],
+        optional: ["role_zh", "org_zh", "note", "note_zh", "url"],
     },
     {
         filter: "conference",
@@ -72,6 +131,8 @@ const activityTabs = [
         border: "border-l-amber-500",
         date: "text-amber-600 font-bold text-sm whitespace-nowrap min-w-16",
         lead: "font-semibold text-accent",
+        required: ["date", "role", "venue"],
+        optional: ["role_zh", "venue_zh", "session", "session_zh", "note", "note_zh", "url"],
     },
     {
         filter: "talks",
@@ -80,11 +141,13 @@ const activityTabs = [
         border: "border-l-rose-500",
         date: "text-rose-600 font-bold text-sm whitespace-nowrap min-w-16",
         lead: "font-semibold",
+        required: ["date", "title", "org"],
+        optional: ["title_zh", "org_zh", "note", "note_zh", "url"],
     },
-].map((t) => ({ ...t, items: service.activities.filter((a) => a.category === t.filter) }));
-// Activity entries read: role (a talk: "title"), "session", venue or org (note).
-// An entry with a url links out; the spaces it adds around its text do not
-// show and keep the markup as it was.
+]);
+// An activity reads: role (talks: "title"), "session", venue (thesis and
+// talks: org) (note). An entry with a url links out; the spaces it adds
+// around its text do not show and keep the markup as it was.
 const linkTitle = "group-hover:text-rose-600 group-hover:underline decoration-rose-400 transition-colors";
 const linkIcon =
     "w-4 h-4 text-gray-400 group-hover:text-rose-500 transition-colors inline-block align-text-bottom mx-1";
@@ -577,7 +640,7 @@ const jsonLd = {
                                         data-category={tab.filter}
                                     >
                                         <span class="text-gray-700"
-                                            ><LangText en={`${r.role},`} zh={`${r.role_zh}，`} /> <LangText
+                                            ><LangText en={`${r.role},`} zh={r.role_zh && `${r.role_zh}，`} /> <LangText
                                                 en={r.venue}
                                                 zh={r.venue_zh}
                                             /></span
@@ -593,14 +656,14 @@ const jsonLd = {
             <ServicePanel emoji="🏛️" title="Professional Memberships" titleZh="學會會員資格">
                 <div class="p-4 space-y-2">
                     {
-                        service.memberships.map((m) => (
+                        memberships.map((m) => (
                             <>
                                 {" "}
                                 <div
                                     class="py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-indigo-500 hover:bg-gray-100 transition-colors"
                                 >
                                     <span class="text-gray-700"
-                                        ><LangText en={`${m.role},`} zh={`${m.role_zh}，`} /> <LangText
+                                        ><LangText en={`${m.role},`} zh={m.role_zh && `${m.role_zh}，`} /> <LangText
                                             en={m.org}
                                             zh={m.org_zh}
                                         /></span
@@ -637,13 +700,15 @@ const jsonLd = {
                         activityTabs.map((tab, i) =>
                             tab.items.map((a) => {
                                 const Tag = a.url ? "a" : "div";
+                                const link = a.url ? { href: a.url, target: "_blank", rel: "noopener noreferrer" } : {};
+                                // byTab has made sure the fields of the entry's tab are filled.
+                                const talk = tab.filter === "talks";
+                                const venue = tab.filter === "conference";
                                 return (
                                     <>
                                         {" "}
                                         <Tag
-                                            href={a.url}
-                                            target={a.url && "_blank"}
-                                            rel={a.url && "noopener noreferrer"}
+                                            {...link}
                                             class:list={[
                                                 "pa-item",
                                                 i > 0 && "hidden",
@@ -658,17 +723,17 @@ const jsonLd = {
                                             <span class="text-gray-700 flex-1 sm:text-justify"
                                                 >{a.url && " "}<span class:list={[tab.lead, a.url && linkTitle]}
                                                     ><LangText
-                                                        en={a.title ? `"${a.title}"` : a.role}
-                                                        zh={a.title ? a.title_zh && `「${a.title_zh}」` : a.role_zh}
+                                                        en={talk ? `"${a.title}"` : a.role!}
+                                                        zh={talk ? a.title_zh && `「${a.title_zh}」` : a.role_zh}
                                                     /></span
                                                 >{a.url && <>{" "}<Icon name="external-link-v2" class={linkIcon} /></>}, {a.session && (
                                                     <LangText en={`"${a.session}", `} zh={a.session_zh && `"${a.session_zh}", `} />
                                                 )}<LangText
-                                                    en={a.venue ?? a.org}
-                                                    zh={a.venue_zh ?? a.org_zh}
+                                                    en={venue ? a.venue! : a.org!}
+                                                    zh={venue ? a.venue_zh : a.org_zh}
                                                 />{a.note && (
                                                     <>{" "}<span class="text-accent font-medium"
-                                                        ><LangText en={`(${a.note})`} zh={`（${a.note_zh}）`} /></span
+                                                        ><LangText en={`(${a.note})`} zh={a.note_zh && `（${a.note_zh}）`} /></span
                                                     ></>
                                                 )}{a.url && " "}</span
                                             >

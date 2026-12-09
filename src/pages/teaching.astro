@@ -6,6 +6,16 @@ import Icon from "../components/Icon.astro";
 import LangText from "../components/i18n/LangText.astro";
 import LangBlock from "../components/i18n/LangBlock.astro";
 import courses from "../data/teaching.json";
+import { checkFields } from "../utils/checkData";
+
+courses.forEach((course, i) =>
+    checkFields(
+        `teaching.json [${i}]`,
+        course,
+        ["code", "name", "level", "semester"],
+        ["nameZh", "levelZh", "semesterZh", "description", "descriptionZh", "tags"],
+    ),
+);
 
 const badge ="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium";
 
@@ -86,16 +96,20 @@ const values = [
                                         </h3>
                                     </div>
 
-                                    <LangBlock as="p" class="text-gray-600 mb-4 leading-relaxed group-hover:text-gray-700">
-                                        <Fragment slot="en">{course.description}</Fragment>
-                                        <Fragment slot="zh">{course.descriptionZh}</Fragment>
-                                    </LangBlock>
+                                    {course.description && (
+                                        <LangBlock as="p" class="text-gray-600 mb-4 leading-relaxed group-hover:text-gray-700">
+                                            <Fragment slot="en">{course.description}</Fragment>
+                                            <Fragment slot="zh">{course.descriptionZh || course.description}</Fragment>
+                                        </LangBlock>
+                                    )}
 
-                                    <div class="flex flex-wrap items-center gap-2">
-                                        {course.tags.map((tag) => (
-                                            <span class="text-xs font-medium text-gray-500 bg-gray-50 px-2 py-1 rounded hover:bg-gray-100 transition-colors italic">#{tag}</span>
-                                        ))}
-                                    </div>
+                                    {course.tags?.length > 0 && (
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            {course.tags.map((tag) => (
+                                                <span class="text-xs font-medium text-gray-500 bg-gray-50 px-2 py-1 rounded hover:bg-gray-100 transition-colors italic">#{tag}</span>
+                                            ))}
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         </div>

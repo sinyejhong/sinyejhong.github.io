@@ -6,7 +6,9 @@ import LangText from "../components/i18n/LangText.astro";
 import research from "../data/research.json";
 import { pillars, type PillarKey } from "../utils/pillars";
 import { getImageSize } from "../utils/imageSize";
+import { checkResearch } from "../utils/checkData";
 
+checkResearch(research);
 const researchImageSizes = await Promise.all(research.map((area) => getImageSize(area.image)));
 
 // Colours and the short Chinese nav names used only on this page, keyed by
@@ -49,6 +51,9 @@ const themes = {
     tag: "text-purple-700 bg-purple-100/50 hover:bg-purple-600 hover:text-white",
   },
 };
+research.forEach(({ id }, i) => {
+  if (!Object.hasOwn(themes, id)) throw new Error(`research.json [${i}]: id "${id}" has no theme in src/pages/research.astro`);
+});
 const themeOf = (id: string) => themes[id as keyof typeof themes];
 ---
 
@@ -107,7 +112,7 @@ const themeOf = (id: string) => themes[id as keyof typeof themes];
                       src={area.image}
                       alt={area.title}
                       data-i18n-alt-en={area.title}
-                      data-i18n-alt-zh={area.title_zh}
+                      data-i18n-alt-zh={area.title_zh || area.title}
                       width={imageSize?.width}
                       height={imageSize?.height}
                       loading={index === 0 ? "eager" : "lazy"}
@@ -158,22 +163,24 @@ const themeOf = (id: string) => themes[id as keyof typeof themes];
                     ))}
                   </div>
 
-                  <div class="mt-8">
-                    <h3
-                      class={`text-xs font-bold uppercase tracking-widest mb-4 ${theme.subtext}`}
-                    >
-                      <LangText en="Key Technologies" zh="關鍵技術" />
-                    </h3>
-                    <div class="flex flex-wrap gap-2">
-                      {area.keywords.map((keyword) => (
-                        <span
-                          class={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-300 cursor-default border border-transparent grow text-center ${theme.tag}`}
-                        >
-                          {keyword}
-                        </span>
-                      ))}
+                  {area.keywords?.length > 0 && (
+                    <div class="mt-8">
+                      <h3
+                        class={`text-xs font-bold uppercase tracking-widest mb-4 ${theme.subtext}`}
+                      >
+                        <LangText en="Key Technologies" zh="關鍵技術" />
+                      </h3>
+                      <div class="flex flex-wrap gap-2">
+                        {area.keywords.map((keyword) => (
+                          <span
+                            class={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-300 cursor-default border border-transparent grow text-center ${theme.tag}`}
+                          >
+                            {keyword}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
