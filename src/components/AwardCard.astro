@@ -1,205 +1,154 @@
 ---
+import Icon from "./Icon.astro";
+import Lightbox from "./Lightbox.astro";
+import LangText from "./i18n/LangText.astro";
 import { getImageSize } from "../utils/imageSize";
+import type awards from "../data/awards.json";
 
 interface Props {
-    id: number;
-    title: string;
-    titleZh?: string;
-    event: string;
-    eventZh?: string;
-    year: number;
-    category: string;
-    description?: string;
-    descriptionZh?: string;
-    images?: string[];
+    award: (typeof awards)[number];
+    // "pi": the PI's honors list on /about, with its own colors and no
+    // description, certificate or lightbox (awards.json feeds both pages)
+    variant?: "pi";
 }
 
+const { award, variant } = Astro.props;
 const {
     id,
     title,
-    titleZh,
+    title_zh: titleZh,
     event,
-    eventZh,
+    event_zh: eventZh,
     year,
     category,
     description,
-    descriptionZh,
-    images = [],
-} = Astro.props;
-
+    description_zh: descriptionZh,
+} = award;
+const pi = variant === "pi";
+const images = pi ? [] : (award.images ?? []);
 const photoCount = images.length;
-const coverImage = images[0];
-const imageSizes = await Promise.all(images.map(getImageSize));
-const coverSize = imageSizes[0];
-const uniqueId = `award-${id}`;
+const coverSize = photoCount ? await getImageSize(images[0]) : undefined;
+const dialogId = `award-${id}`;
+const zhTitle = titleZh || title;
+const viewLabel = `View certificate${photoCount > 1 ? "s" : ""} — ${title}`;
 
-// Enhanced category configuration with richer colors
-const categoryConfig: Record<
-    string,
-    {
-        icon: string;
-        borderColor: string;
-        bgGradient: string;
-        badgeBg: string;
-        badgeText: string;
-        iconBg: string;
-    }
-> = {
-    paper: {
-        icon: "📄",
-        borderColor: "border-l-blue-500",
-        bgGradient: "bg-gradient-to-br from-white via-white to-blue-50/30",
-        badgeBg: "bg-blue-100",
-        badgeText: "text-blue-700",
-        iconBg: "bg-blue-50",
-    },
-    competition: {
-        icon: "🏆",
-        borderColor: "border-l-amber-500",
-        bgGradient: "bg-gradient-to-br from-white via-white to-amber-50/30",
-        badgeBg: "bg-amber-100",
-        badgeText: "text-amber-700",
-        iconBg: "bg-amber-50",
-    },
-    personal: {
-        icon: "🎓",
-        borderColor: "border-l-emerald-500",
-        bgGradient: "bg-gradient-to-br from-white via-white to-emerald-50/30",
-        badgeBg: "bg-emerald-100",
-        badgeText: "text-emerald-700",
-        iconBg: "bg-emerald-50",
-    },
-    student_merit: {
-        icon: "🏅",
-        borderColor: "border-l-purple-500",
-        bgGradient: "bg-gradient-to-br from-white via-white to-purple-50/30",
-        badgeBg: "bg-purple-100",
-        badgeText: "text-purple-700",
-        iconBg: "bg-purple-50",
-    },
+// Alt text [en, zh] of certificate i of n; the cover reads like a single one
+const certAlt = (i: number, n: number): [string, string] =>
+    n > 1
+        ? [
+              `${title} — certificate ${i} of ${n}`,
+              `${zhTitle} — 獎狀 ${i}／共 ${n} 張`,
+          ]
+        : [`${title} — certificate`, `${zhTitle} — 獎狀`];
+const [coverAlt, coverAltZh] = certAlt(1, 1);
+
+// Badge [icon, en, zh] per category; any other category shows its name. The
+// lightbox writes its badge spans out by hand because LangText would drop the
+// spaces inside them.
+const badges: Record<string, string[]> = {
+    merit: ["🏅", "Merit Award", "榮譽獎"],
+    student_merit: ["🏅", "Student Merit", "學生榮譽獎"],
+    paper: ["📄", "Paper Award", "論文獎"],
+    competition: ["🏆", "Competition", "競賽獎"],
 };
+const name = category.replace("_", " ");
+const [icon, badgeEn, badgeZh] = badges[category] ?? ["🏅", name, name];
 
-const config = categoryConfig[category] || categoryConfig.student_merit;
-
-// Category labels
-const categoryLabels: Record<string, string> = {
-    paper: "Paper Award",
-    competition: "Competition",
-    personal: "Honor",
-    student_merit: "Student Merit",
+// Colors [card, icon box, badge], written out in full for Tailwind
+const amber = [
+    "border-l-amber-500 bg-gradient-to-br from-white via-white to-amber-50/30",
+    "bg-amber-50",
+    "bg-amber-100 text-amber-700",
+];
+const blue = [
+    "border-l-blue-500 bg-gradient-to-br from-white via-white to-blue-50/30",
+    "bg-blue-50",
+    "bg-blue-100 text-blue-700",
+];
+const emerald = [
+    "border-l-emerald-500 bg-gradient-to-br from-white via-white to-emerald-50/30",
+    "bg-emerald-50",
+    "bg-emerald-100 text-emerald-700",
+];
+const purple = [
+    "border-l-purple-500 bg-gradient-to-br from-white via-white to-purple-50/30",
+    "bg-purple-50",
+    "bg-purple-100 text-purple-700",
+];
+// Paper awards are blue; competitions amber on /awards but emerald on the PI's
+// list; anything else (merit, student merit) amber there, purple on /awards.
+const palette: Record<string, string[]> = {
+    paper: blue,
+    competition: pi ? emerald : amber,
 };
-
-const categoryLabelsZh: Record<string, string> = {
-    paper: "論文獎",
-    competition: "競賽獎",
-    personal: "榮譽",
-    student_merit: "學生榮譽獎",
-};
+const [cardColors, iconBox, badgeColors] =
+    palette[category] ?? (pi ? amber : purple);
 ---
 
 <div
     class:list={[
         "group p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 cursor-default",
+        pi && "h-full",
         "border-l-4",
-        config.borderColor,
-        config.bgGradient,
+        cardColors,
     ]}
 >
     <div class="flex items-start gap-4">
-        <!-- Icon with background -->
         <div
             class:list={[
                 "flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-2xl",
-                config.iconBg,
+                iconBox,
             ]}
         >
-            <span role="img" aria-hidden="true">{config.icon}</span>
+            <span role="img" aria-hidden="true">{icon}</span>
         </div>
 
         <div class="flex-1 min-w-0">
-            <!-- Meta badges -->
             <div class="flex items-center gap-2 mb-2 flex-wrap">
                 <span class="text-sm font-bold text-accent">{year}</span>
                 <span
                     class:list={[
                         "text-xs font-semibold px-2.5 py-0.5 rounded-full",
-                        config.badgeBg,
-                        config.badgeText,
+                        badgeColors,
                     ]}
                 >
-                    <span data-lang-en
-                        >{categoryLabels[category] ||
-                            category.replace("_", " ")}</span
-                    ><span data-lang-zh
-                        >{categoryLabelsZh[category] ||
-                            categoryLabels[category] ||
-                            category.replace("_", " ")}</span
-                    >
+                    <LangText en={badgeEn} zh={badgeZh} />
                 </span>
             </div>
 
-            <!-- Title with hover effect -->
             <h3
                 class="text-lg font-semibold text-navy mb-1.5 group-hover:text-accent transition-colors duration-200"
             >
-                {
-                    titleZh ? (
-                        <>
-                            <span data-lang-en>{title}</span>
-                            <span data-lang-zh>{titleZh}</span>
-                        </>
-                    ) : (
-                        title
-                    )
-                }
+                <LangText en={title} zh={titleZh} />
             </h3>
 
-            <!-- Event -->
-            <p class="text-sm text-gray-600 mb-2">
-                {
-                    eventZh ? (
-                        <>
-                            <span data-lang-en>{event}</span>
-                            <span data-lang-zh>{eventZh}</span>
-                        </>
-                    ) : (
-                        event
-                    )
-                }
+            <p class:list={["text-sm text-gray-600", !pi && "mb-2"]}>
+                <LangText en={event} zh={eventZh} />
             </p>
 
-            <!-- Description -->
             {
-                description && (
+                !pi && description && (
                     <p class="text-sm text-gray-500 italic border-t border-gray-100 pt-2 mt-2">
-                        {descriptionZh ? (
-                            <>
-                                <span data-lang-en>{description}</span>
-                                <span data-lang-zh>{descriptionZh}</span>
-                            </>
-                        ) : (
-                            description
-                        )}
+                        <LangText en={description} zh={descriptionZh} />
                     </p>
                 )
             }
 
-            <!-- Certificate thumbnail (opens lightbox) -->
             {
                 photoCount > 0 && (
                     <button
                         type="button"
                         class="award-thumb group/thumb relative block w-full mt-3 rounded-lg overflow-hidden border border-gray-200 bg-gray-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                        aria-label={`View certificate${photoCount > 1 ? "s" : ""} — ${title}`}
-                        data-i18n-aria-en={`View certificate${photoCount > 1 ? "s" : ""} — ${title}`}
-                        data-i18n-aria-zh={`檢視獎狀 — ${titleZh || title}`}
-                        onclick={`document.getElementById('${uniqueId}').showModal(); document.body.style.overflow = 'hidden';`}
+                        aria-label={viewLabel}
+                        data-i18n-aria-en={viewLabel}
+                        data-i18n-aria-zh={`檢視獎狀 — ${zhTitle}`}
+                        data-lightbox={dialogId}
                     >
                         <img
-                            src={coverImage}
-                            alt={`${title} — certificate`}
-                            data-i18n-alt-en={`${title} — certificate`}
-                            data-i18n-alt-zh={`${titleZh || title} — 獎狀`}
+                            src={images[0]}
+                            alt={coverAlt}
+                            data-i18n-alt-en={coverAlt}
+                            data-i18n-alt-zh={coverAltZh}
                             width={coverSize?.width}
                             height={coverSize?.height}
                             class="w-full h-28 object-cover object-top transition-transform duration-500 group-hover/thumb:scale-105"
@@ -207,26 +156,11 @@ const categoryLabelsZh: Record<string, string> = {
                         />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-300" />
                         <div class="absolute bottom-1.5 right-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-black/55 text-white backdrop-blur-sm border border-white/20">
-                            <svg
-                                class="w-3 h-3"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="2"
-                                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                                />
-                            </svg>
+                            <Icon name="photograph" class="w-3 h-3" />
                             {photoCount > 1 ? (
                                 photoCount
                             ) : (
-                                <>
-                                    <span data-lang-en>Certificate</span>
-                                    <span data-lang-zh>獎狀</span>
-                                </>
+                                <LangText en="Certificate" zh="獎狀" />
                             )}
                         </div>
                     </button>
@@ -238,145 +172,34 @@ const categoryLabelsZh: Record<string, string> = {
 
 {
     photoCount > 0 && (
-        <dialog
-            id={uniqueId}
-            aria-labelledby={`${uniqueId}-title`}
-            class="award-lightbox fixed inset-0 m-auto bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] p-0 overflow-hidden backdrop:bg-navy/90 backdrop:backdrop-blur-sm"
-            onclick="var rect = this.getBoundingClientRect(); var isInDialog = (rect.top <= event.clientY && event.clientY <= rect.top + rect.height && rect.left <= event.clientX && event.clientX <= rect.left + rect.width); if (!isInDialog) { this.close(); }"
-            onclose="document.body.style.overflow = ''"
-        >
-            <button
-                type="button"
-                onclick={`document.getElementById('${uniqueId}').close()`}
-                aria-label="Close"
-                data-i18n-aria-en="Close"
-                data-i18n-aria-zh="關閉"
-                class="absolute top-4 right-4 z-20 p-2 bg-gray-100 hover:bg-gray-200 rounded-full text-gray-600 hover:text-navy transition-colors"
-            >
-                <svg
-                    class="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
+        <Lightbox id={dialogId} images={images} alt={certAlt}>
+            <div class="flex items-center gap-2 mb-4 flex-wrap">
+                <span class="text-sm font-bold text-accent">{year}</span>
+                <span
+                    class:list={[
+                        "text-xs font-semibold px-2.5 py-0.5 rounded-full",
+                        badgeColors,
+                    ]}
                 >
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M6 18L18 6M6 6l12 12"
-                    />
-                </svg>
-            </button>
-
-            <div class="overflow-y-auto max-h-[90vh] p-8 custom-scrollbar">
-                <div class="flex items-center gap-2 mb-4 flex-wrap">
-                    <span class="text-sm font-bold text-accent">{year}</span>
-                    <span
-                        class:list={[
-                            "text-xs font-semibold px-2.5 py-0.5 rounded-full",
-                            config.badgeBg,
-                            config.badgeText,
-                        ]}
-                    >
-                        <span data-lang-en>
-                            {categoryLabels[category] ||
-                                category.replace("_", " ")}
-                        </span>
-                        <span data-lang-zh>
-                            {categoryLabelsZh[category] ||
-                                categoryLabels[category] ||
-                                category.replace("_", " ")}
-                        </span>
+                    <span data-lang-en>
+                        {badgeEn}
                     </span>
-                </div>
-
-                <h3 id={`${uniqueId}-title`} class="text-2xl font-heading font-bold text-navy mb-2 leading-tight">
-                    {titleZh ? (
-                        <>
-                            <span data-lang-en>{title}</span>
-                            <span data-lang-zh>{titleZh}</span>
-                        </>
-                    ) : (
-                        title
-                    )}
-                </h3>
-
-                <p class="text-gray-600 mb-6">
-                    {eventZh ? (
-                        <>
-                            <span data-lang-en>{event}</span>
-                            <span data-lang-zh>{eventZh}</span>
-                        </>
-                    ) : (
-                        event
-                    )}
-                </p>
-
-                <div class="space-y-4">
-                    {images.map((img, i) => (
-                        <div class="rounded-xl overflow-hidden bg-gray-50 border border-gray-100 shadow-sm">
-                            <img
-                                src={img}
-                                width={imageSizes[i]?.width}
-                                height={imageSizes[i]?.height}
-                                alt={
-                                    photoCount > 1
-                                        ? `${title} — certificate ${i + 1} of ${photoCount}`
-                                        : `${title} — certificate`
-                                }
-                                data-i18n-alt-en={
-                                    photoCount > 1
-                                        ? `${title} — certificate ${i + 1} of ${photoCount}`
-                                        : `${title} — certificate`
-                                }
-                                data-i18n-alt-zh={
-                                    photoCount > 1
-                                        ? `${titleZh ?? title} — 獎狀 ${i + 1}／共 ${photoCount} 張`
-                                        : `${titleZh ?? title} — 獎狀`
-                                }
-                                class="w-full h-auto max-h-[70vh] object-contain mx-auto"
-                                loading="lazy"
-                            />
-                        </div>
-                    ))}
-                </div>
+                    <span data-lang-zh>
+                        {badgeZh}
+                    </span>
+                </span>
             </div>
-        </dialog>
+
+            <h3
+                id={`${dialogId}-title`}
+                class="text-2xl font-heading font-bold text-navy mb-2 leading-tight"
+            >
+                <LangText en={title} zh={titleZh} />
+            </h3>
+
+            <p class="text-gray-600 mb-6">
+                <LangText en={event} zh={eventZh} />
+            </p>
+        </Lightbox>
     )
 }
-
-<style>
-    .award-lightbox[open] {
-        animation: awardFadeInScale 0.3s ease-out forwards;
-    }
-
-    .award-lightbox::backdrop {
-        background-color: rgba(16, 27, 57, 0.9);
-        backdrop-filter: blur(4px);
-    }
-
-    @keyframes awardFadeInScale {
-        from {
-            opacity: 0;
-            transform: scale(0.95);
-        }
-        to {
-            opacity: 1;
-            transform: scale(1);
-        }
-    }
-
-    .custom-scrollbar::-webkit-scrollbar {
-        width: 8px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-track {
-        background: #f3f4f6;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-        background: #cbd5e1;
-        border-radius: 4px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-        background: #94a3b8;
-    }
-</style>

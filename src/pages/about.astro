@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import LangBlock from "../components/i18n/LangBlock.astro";
-import PIAwardCard from "../components/PIAwardCard.astro";
+import AwardCard from "../components/AwardCard.astro";
 import TimelineCard from "../components/TimelineCard.astro";
 import awards from "../data/awards.json";
 import { getImageSize } from "../utils/imageSize";
@@ -479,7 +479,6 @@ const jsonLd = {
                     location="Tainan, Taiwan"
                     locationZh="臺灣臺南"
                     iconType="phd"
-                    category="education"
                     watermarkLogo="/images/Logo/NCKU.png"
                 />
 
@@ -493,7 +492,6 @@ const jsonLd = {
                     location="Taipei, Taiwan"
                     locationZh="臺灣臺北"
                     iconType="masters"
-                    category="education"
                     watermarkLogo="/images/Logo/NTUT.png"
                     watermarkOffset={{ bottom: "0.25rem", right: "0.75rem" }}
                 />
@@ -508,7 +506,6 @@ const jsonLd = {
                     location="Taipei, Taiwan"
                     locationZh="臺灣臺北"
                     iconType="bachelors"
-                    category="education"
                     watermarkLogo="/images/Logo/PCCU.png"
                     watermarkOffset={{ bottom: "0.5rem", right: "0rem" }}
                 />
@@ -537,7 +534,6 @@ const jsonLd = {
                     iconType="professor"
                     isCurrent={true}
                     watermarkLogo="/images/Logo/NTUST.png"
-                    category="work"
                 />
 
                 <TimelineCard
@@ -552,7 +548,6 @@ const jsonLd = {
                     iconType="leadership"
                     isCurrent={true}
                     watermarkLogo="/images/Logo/IET.png"
-                    category="work"
                 />
 
                 <TimelineCard
@@ -572,7 +567,6 @@ const jsonLd = {
                     certificateLabelZh="聘書"
                     iconType="industry"
                     watermarkLogo="/images/Logo/PowerData.png"
-                    category="work"
                 />
 
                 <TimelineCard
@@ -588,7 +582,6 @@ const jsonLd = {
                     departmentZh="人工智慧學系"
                     iconType="professor"
                     watermarkLogo="/images/Logo/TKU.png"
-                    category="work"
                 />
 
                 <TimelineCard
@@ -604,7 +597,6 @@ const jsonLd = {
                     departmentZh="智慧電動車 (SEV) 研究中心"
                     iconType="research"
                     watermarkLogo="/images/Logo/NTUST.png"
-                    category="work"
                 />
 
                 <TimelineCard
@@ -620,7 +612,6 @@ const jsonLd = {
                     departmentZh="電機工程學系"
                     iconType="visiting"
                     watermarkLogo="/images/Logo/USF.png"
-                    category="work"
                 />
 
                 <TimelineCard
@@ -635,7 +626,6 @@ const jsonLd = {
                     departmentZh="青年專業人士組 (Young Professionals Group)"
                     iconType="leadership"
                     watermarkLogo="/images/Logo/IET.png"
-                    category="work"
                 />
 
                 <TimelineCard
@@ -649,7 +639,6 @@ const jsonLd = {
                     department="Product R&D Department"
                     departmentZh="產品研發部"
                     iconType="industry"
-                    category="work"
                 />
             </div>
         </div>
@@ -1892,13 +1881,9 @@ const jsonLd = {
                                                 class="pi-award-item"
                                                 data-category={award.category}
                                             >
-                                                <PIAwardCard
-                                                    title={award.title}
-                                                    titleZh={award.title_zh}
-                                                    event={award.event}
-                                                    eventZh={award.event_zh}
-                                                    year={award.year}
-                                                    category={award.category}
+                                                <AwardCard
+                                                    award={award}
+                                                    variant="pi"
                                                 />
                                             </div>
                                         ))}

@@ -147,18 +147,7 @@ const competitionAwards = sortedAwards.filter(
                                         class="award-item"
                                         data-category={award.category}
                                     >
-                                        <AwardCard
-                                            id={award.id}
-                                            title={award.title}
-                                            titleZh={award.title_zh}
-                                            event={award.event}
-                                            eventZh={award.event_zh}
-                                            year={award.year}
-                                            category={award.category}
-                                            description={award.description}
-                                            descriptionZh={award.description_zh}
-                                            images={award.images}
-                                        />
+                                        <AwardCard award={award} />
                                     </div>
                                 ))}
                             </div>
