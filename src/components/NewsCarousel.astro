@@ -1,6 +1,9 @@
 ---
-import defaultNews from "../data/news.json";
+import Icon from "./Icon.astro";
+import LangText from "./i18n/LangText.astro";
 import { getImageSize } from "../utils/imageSize";
+import { pillarOf } from "../utils/pillars";
+import { dateInfo } from "../i18n/format";
 
 interface NewsItem {
     text: string;
@@ -19,24 +22,16 @@ interface NewsItem {
 }
 
 interface Props {
-    data?: NewsItem[];
-    title?: string;
+    data: NewsItem[];
+    title: string;
     titleZh?: string;
-    subtitle?: string;
+    subtitle: string;
     subtitleZh?: string;
-    idPrefix?: string;
-    bg?: string;
+    idPrefix: string;
+    bg: string;
 }
 
-const {
-    data = defaultNews as NewsItem[],
-    title = "Latest News",
-    titleZh,
-    subtitle = "Recent breakthroughs, publications, and lab announcements",
-    subtitleZh,
-    idPrefix = "news",
-    bg = "bg-gray-50/50",
-} = Astro.props;
+const { data, title, titleZh, subtitle, subtitleZh, idPrefix, bg } = Astro.props;
 
 // Config: 3 items per page for a "Grid" feel
 const itemsPerPage = 3;
@@ -121,203 +116,54 @@ function highlightItem(item: NewsItem, lang: "en" | "zh"): string {
     return highlightText(item.text, item.highlights, item.links, item.emphasis);
 }
 
-// Helper: Pillar Config
-const pillarConfig: Record<
-    string,
-    {
-        label: string;
-        labelZh: string;
-        text: string;
-        href: string;
-        spacingClass?: string;
-        spacing: string;
-    }
-> = {
-    perception: {
-        label: "Resilient Perception",
-        labelZh: "韌性感知",
-        text: "text-blue-700",
-        href: "/research/#perception",
-        spacingClass: "space-y-1",
-        spacing: "pr-1 pb-1 -mt-2",
-    },
-    inspection: {
-        label: "Industrial AIoT",
-        labelZh: "工業 AIoT",
-        text: "text-emerald-700",
-        href: "/research/#inspection",
-        spacingClass: "space-y-1",
-        spacing: "pr-1 pb-0 -mt-3",
-    },
-    robotics: {
-        label: "Embodied AI",
-        labelZh: "具身智慧 AI",
-        text: "text-purple-700",
-        href: "/research/#robotics",
-        spacingClass: "space-y-1",
-        spacing: "pr-1 pb-1 -mt-2",
-    },
-    academic: {
-        label: "Academic",
-        labelZh: "學術動態",
-        text: "text-orange-700",
-        href: "/about/",
-        spacingClass: "space-y-1",
-        spacing: "pr-1 pb-1 -mt-2",
-    },
-    invited_talk: {
-        label: "Invited Talk",
-        labelZh: "受邀演講",
-        text: "text-rose-700",
-        href: "/about/#pa-talks",
-        spacingClass: "space-y-1",
-        spacing: "pr-1 pb-1 -mt-2",
-    },
-    session_chair: {
-        label: "Session Chair",
-        labelZh: "議程主持",
-        text: "text-amber-700",
-        href: "/about/#pa-conference",
-        spacingClass: "space-y-1",
-        spacing: "pr-1 pb-1 -mt-2",
-    },
-    thesis_committee: {
-        label: "Thesis Committee",
-        labelZh: "口試委員",
-        text: "text-sky-700",
-        href: "/about/#pa-thesis",
-        spacingClass: "space-y-1",
-        spacing: "pr-1 pb-1 -mt-2",
-    },
-    lab_visit: {
-        label: "Lab Visit",
-        labelZh: "實驗室參訪",
-        text: "text-indigo-700",
-        href: "/about/#professional-activities",
-        spacingClass: "space-y-1",
-        spacing: "pr-1 pb-1 -mt-2",
-    },
-    editorial_service: {
-        label: "Editorial Service",
-        labelZh: "編輯與審稿",
-        text: "text-teal-700",
-        href: "/about/#reviewer-conference",
-        spacingClass: "space-y-1",
-        spacing: "pr-1 pb-1 -mt-2",
-    },
-};
-
-// Helper: Date Formatting
-function getMonthAndDay(dateStr: string) {
-    // Parse as UTC to avoid the date shifting a day in negative-offset timezones
-    const [y, m, d] = dateStr.split("-").map(Number);
-    const date = new Date(Date.UTC(y, m - 1, d));
-    return {
-        month: date
-            .toLocaleDateString("en-US", { timeZone: "UTC", month: "short" })
-            .toUpperCase(),
-        monthZh: `${m}月`,
-        day: date.getUTCDate(),
-        year: date.getUTCFullYear(),
-        fullEn: date.toLocaleDateString("en-US", {
-            timeZone: "UTC",
-            year: "numeric",
-            month: "short",
-            day: "numeric",
-        }),
-        fullZh: `${y}年${m}月${d}日`,
-    };
-}
+const navButtonClass =
+    "w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/95 backdrop-blur-sm shadow-md border-2 border-gray-200/80 flex items-center justify-center text-navy hover:bg-accent hover:text-white hover:border-accent hover:shadow-xl hover:scale-110 active:scale-95 transition-all duration-300 disabled:opacity-30 disabled:hover:bg-white disabled:hover:text-navy disabled:hover:scale-100 cursor-pointer";
 ---
 
 <section class:list={["section-padding", bg]} data-carousel-id={idPrefix} data-total-pages={totalPages}>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Header -->
         <div class="flex flex-col md:flex-row items-center md:items-end justify-between mb-10 gap-4">
-            <!-- Left Spacer for centering balance -->
+            {/* Left spacer: balances the controls so the title stays centred */}
             <div class="hidden md:block flex-1"></div>
 
-            <!-- Center Title -->
             <div class="text-center flex-none">
                 <h2
                     class="text-3xl md:text-4xl font-heading font-bold text-navy mb-3"
                 >
-                    {
-                        titleZh ? (
-                            <>
-                                <span data-lang-en>{title}</span>
-                                <span data-lang-zh>{titleZh}</span>
-                            </>
-                        ) : (
-                            title
-                        )
-                    }
+                    <LangText en={title} zh={titleZh} />
                 </h2>
                 <div class="w-20 h-1 bg-accent rounded-full mb-4 mx-auto"></div>
                 <p class="text-gray-600 text-lg max-w-2xl">
-                    {
-                        subtitleZh ? (
-                            <>
-                                <span data-lang-en>{subtitle}</span>
-                                <span data-lang-zh>{subtitleZh}</span>
-                            </>
-                        ) : (
-                            subtitle
-                        )
-                    }
+                    <LangText en={subtitle} zh={subtitleZh} />
                 </p>
             </div>
 
-            <!-- Right Controls -->
             <div class="flex items-center gap-3 w-full md:w-auto md:flex-1 justify-center md:justify-end mt-4 md:mt-0">
                 <button
                     type="button"
                     id={`${idPrefix}-prev`}
                     disabled
-                    class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/95 backdrop-blur-sm shadow-md border-2 border-gray-200/80 flex items-center justify-center text-navy hover:bg-accent hover:text-white hover:border-accent hover:shadow-xl hover:scale-110 active:scale-95 transition-all duration-300 disabled:opacity-30 disabled:hover:bg-white disabled:hover:text-navy disabled:hover:scale-100 cursor-pointer"
+                    class={navButtonClass}
                     aria-label="Previous page"
                     data-i18n-aria-en="Previous page"
                     data-i18n-aria-zh="上一頁"
                 >
-                    <svg
-                        class="w-6 h-6"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M15 19l-7-7 7-7"></path>
-                    </svg>
+                    <Icon name="chevron-left" class="w-6 h-6" />
                 </button>
                 <button
                     type="button"
                     id={`${idPrefix}-next`}
                     disabled={totalPages <= 1}
-                    class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/95 backdrop-blur-sm shadow-md border-2 border-gray-200/80 flex items-center justify-center text-navy hover:bg-accent hover:text-white hover:border-accent hover:shadow-xl hover:scale-110 active:scale-95 transition-all duration-300 disabled:opacity-30 disabled:hover:bg-white disabled:hover:text-navy disabled:hover:scale-100 cursor-pointer"
+                    class={navButtonClass}
                     aria-label="Next page"
                     data-i18n-aria-en="Next page"
                     data-i18n-aria-zh="下一頁"
                 >
-                    <svg
-                        class="w-6 h-6"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M9 5l7 7-7 7"></path>
-                    </svg>
+                    <Icon name="chevron-right" class="w-6 h-6" />
                 </button>
             </div>
         </div>
 
-        <!-- News Grid Carousel -->
         <div class="relative min-h-[400px] scroll-mt-20" id={`${idPrefix}-container`}>
             {
                 Array.from({ length: totalPages }).map((_, pageIndex) => (
@@ -337,34 +183,25 @@ function getMonthAndDay(dateStr: string) {
                                 (pageIndex + 1) * itemsPerPage,
                             )
                             .map((item, i) => {
-                                const {
-                                    month,
-                                    monthZh,
-                                    day,
-                                    year,
-                                    fullEn,
-                                    fullZh,
-                                } = getMonthAndDay(item.date);
-                                const [iy, im, idd] = item.date
-                                    .split("-")
-                                    .map(Number);
-                                const ageMs =
-                                    Date.now() -
-                                    Date.UTC(iy, im - 1, idd);
-                                const isRecent =
-                                    ageMs >= 0 && ageMs < 60 * 86400000;
-                                const hasImage =
-                                    item.images && item.images.length > 0;
-                                const coverImage = hasImage
-                                    ? item.images![0]
-                                    : null;
-                                const containCover = item.coverFit === "contain";
+                                const date = dateInfo(item.date);
+                                const p = pillarOf(item.pillar);
                                 const sizes = imageSizes[pageIndex * itemsPerPage + i];
-                                const coverSize = sizes[0];
+                                const coverImage = item.images?.[0];
+                                const containCover = item.coverFit === "contain";
+                                const readMore = `Read more: ${item.text.slice(0, 70)}`;
+                                // For the detail modal: [src, width, height] of every image
+                                const images = (item.images ?? [])
+                                    .map((src, k) => [src, sizes[k]?.width, sizes[k]?.height])
+                                    .filter(([src]) => src);
 
                                 return (
                                     <article
                                         class="group relative bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden flex flex-col h-full hover:-translate-y-1 read-more-btn cursor-pointer"
+                                        data-date-en={date.shortEn}
+                                        data-date-zh={date.zh}
+                                        data-pillar={item.pillar}
+                                        data-pillar-class={item.pillar && (p?.badge ?? "bg-orange-100 text-orange-700")}
+                                        data-images={JSON.stringify(images)}
                                     >
                                         {/* Cover Image or Color Block */}
                                         <div class={`h-48 overflow-hidden relative ${coverImage && containCover ? "bg-white" : "bg-navy/5"}`}>
@@ -372,8 +209,8 @@ function getMonthAndDay(dateStr: string) {
                                                 <img
                                                     src={coverImage}
                                                     alt=""
-                                                    width={coverSize?.width}
-                                                    height={coverSize?.height}
+                                                    width={sizes[0]?.width}
+                                                    height={sizes[0]?.height}
                                                     loading="lazy"
                                                     decoding="async"
                                                     style={item.coverPosition ? `object-position: ${item.coverPosition}` : undefined}
@@ -381,259 +218,54 @@ function getMonthAndDay(dateStr: string) {
                                                 />
                                             ) : (
                                                 <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-200">
-                                                    <svg
-                                                        class="w-12 h-12 text-gray-300"
-                                                        fill="none"
-                                                        stroke="currentColor"
-                                                        viewBox="0 0 24 24"
-                                                    >
-                                                        <path
-                                                            stroke-linecap="round"
-                                                            stroke-linejoin="round"
-                                                            stroke-width="1.5"
-                                                            d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"
-                                                        />
-                                                    </svg>
+                                                    <Icon name="newspaper" class="w-12 h-12 text-gray-300" sw={1.5} />
                                                 </div>
                                             )}
 
-                                            {/* Date Block (Absolute) */}
                                             <div class="absolute top-4 left-4 bg-white/95 backdrop-blur shadow-md rounded-xl p-2 text-center min-w-[3.5rem] border border-gray-100">
                                                 <div class="text-xs font-bold text-gray-500 uppercase tracking-wider">
-                                                    <span data-lang-en
-                                                        >{month}</span
-                                                    ><span data-lang-zh
-                                                        >{monthZh}</span
-                                                    >
+                                                    <LangText en={date.monthEn} zh={date.monthZh} />
                                                 </div>
                                                 <div class="text-xl font-bold text-navy leading-none mt-0.5">
-                                                    {day}
+                                                    {date.d}
                                                 </div>
                                             </div>
 
 
                                         </div>
 
-                                        {/* Content */}
                                         <div class="p-6 flex flex-col flex-grow relative z-10">
                                             {/* Watermark Pillar Graphic */}
-                                            {item.pillar &&
-                                                pillarConfig[item.pillar] && (
-                                                    <a
-                                                        href={
-                                                            pillarConfig[
-                                                                item.pillar
-                                                            ].href
-                                                        }
+                                            {p && (
+                                                <a
+                                                    href={p.href}
+                                                    class={`absolute bottom-0 right-0 flex flex-col items-end opacity-50 group-hover:opacity-100 transition-all duration-500 pointer-events-auto z-30 ${p.text} space-y-1`}
+                                                    onclick="event.stopPropagation()"
+                                                    title={`Go to ${p.label}`}
+                                                    data-i18n-title-en={`Go to ${p.label}`}
+                                                    data-i18n-title-zh={`前往${p.labelZh}`}
+                                                >
+                                                    <div class="w-20 h-20 transform rotate-12 transition-transform duration-500 group-hover:rotate-0 group-hover:scale-110">
+                                                        <Icon name={p.icon} class="w-full h-full" />
+                                                    </div>
+                                                    <span
                                                         class:list={[
-                                                            "absolute bottom-0 right-0 flex flex-col items-end opacity-50 group-hover:opacity-100 transition-all duration-500 pointer-events-auto z-30",
-                                                            pillarConfig[
-                                                                item.pillar
-                                                            ].text,
-                                                            pillarConfig[
-                                                                item.pillar
-                                                            ].spacingClass,
+                                                            "text-[0.6rem] font-bold tracking-widest uppercase text-right opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0",
+                                                            item.pillar === "inspection" ? "pr-1 pb-0 -mt-3" : "pr-1 pb-1 -mt-2",
                                                         ]}
-                                                        onclick="event.stopPropagation()"
-                                                        title={`Go to ${pillarConfig[item.pillar].label}`}
-                                                        data-i18n-title-en={`Go to ${pillarConfig[item.pillar].label}`}
-                                                        data-i18n-title-zh={`前往${pillarConfig[item.pillar].labelZh}`}
                                                     >
-                                                        <div class="w-20 h-20 transform rotate-12 transition-transform duration-500 group-hover:rotate-0 group-hover:scale-110">
-                                                            {item.pillar ===
-                                                                "perception" && (
-                                                                <svg
-                                                                    class="w-full h-full"
-                                                                    fill="none"
-                                                                    stroke="currentColor"
-                                                                    viewBox="0 0 24 24"
-                                                                >
-                                                                    <path
-                                                                        stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        stroke-width="2"
-                                                                        d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"
-                                                                    />
-                                                                </svg>
-                                                            )}
-                                                            {item.pillar ===
-                                                                "inspection" && (
-                                                                <svg
-                                                                    class="w-full h-full"
-                                                                    fill="none"
-                                                                    stroke="currentColor"
-                                                                    viewBox="0 0 24 24"
-                                                                >
-                                                                    <path
-                                                                        stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        stroke-width="2"
-                                                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                                                                    />
-                                                                    <path
-                                                                        stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        stroke-width="2"
-                                                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                                                                    />
-                                                                </svg>
-                                                            )}
-                                                            {item.pillar ===
-                                                                "robotics" && (
-                                                                <svg
-                                                                    class="w-full h-full"
-                                                                    fill="none"
-                                                                    stroke="currentColor"
-                                                                    viewBox="0 0 24 24"
-                                                                >
-                                                                    <path
-                                                                        stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        stroke-width="2"
-                                                                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                                                                    />
-                                                                </svg>
-                                                            )}
-                                                            {item.pillar ===
-                                                                "academic" && (
-                                                                <svg
-                                                                    class="w-full h-full"
-                                                                    fill="none"
-                                                                    stroke="currentColor"
-                                                                    viewBox="0 0 24 24"
-                                                                >
-                                                                    <path
-                                                                        stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        stroke-width="2"
-                                                                        d="M12 14l9-5-9-5-9 5 9 5z"
-                                                                    />
-                                                                    <path
-                                                                        stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        stroke-width="2"
-                                                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
-                                                                    />
-                                                                </svg>
-                                                            )}
-                                                            {item.pillar ===
-                                                                "invited_talk" && (
-                                                                <svg
-                                                                    class="w-full h-full"
-                                                                    fill="none"
-                                                                    stroke="currentColor"
-                                                                    viewBox="0 0 24 24"
-                                                                >
-                                                                    <path
-                                                                        stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        stroke-width="2"
-                                                                        d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"
-                                                                    />
-                                                                </svg>
-                                                            )}
-                                                            {item.pillar ===
-                                                                "session_chair" && (
-                                                                <svg
-                                                                    class="w-full h-full"
-                                                                    fill="none"
-                                                                    stroke="currentColor"
-                                                                    viewBox="0 0 24 24"
-                                                                >
-                                                                    <path
-                                                                        stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        stroke-width="2"
-                                                                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
-                                                                    />
-                                                                </svg>
-                                                            )}
-                                                            {item.pillar ===
-                                                                "thesis_committee" && (
-                                                                <svg
-                                                                    class="w-full h-full"
-                                                                    fill="none"
-                                                                    stroke="currentColor"
-                                                                    viewBox="0 0 24 24"
-                                                                >
-                                                                    <path
-                                                                        stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        stroke-width="2"
-                                                                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                                                                    />
-                                                                </svg>
-                                                            )}
-                                                            {item.pillar ===
-                                                                "lab_visit" && (
-                                                                <svg
-                                                                    class="w-full h-full"
-                                                                    fill="none"
-                                                                    stroke="currentColor"
-                                                                    viewBox="0 0 24 24"
-                                                                >
-                                                                    <path
-                                                                        stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        stroke-width="2"
-                                                                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                                                                    />
-                                                                </svg>
-                                                            )}
-                                                            {item.pillar ===
-                                                                "editorial_service" && (
-                                                                <svg
-                                                                    class="w-full h-full"
-                                                                    fill="none"
-                                                                    stroke="currentColor"
-                                                                    viewBox="0 0 24 24"
-                                                                >
-                                                                    <path
-                                                                        stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        stroke-width="2"
-                                                                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                                                                    />
-                                                                </svg>
-                                                            )}
-                                                        </div>
-                                                        <span
-                                                            class:list={[
-                                                                "text-[0.6rem] font-bold tracking-widest uppercase text-right opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0",
-                                                                pillarConfig[
-                                                                    item.pillar
-                                                                ].spacing,
-                                                            ]}
-                                                        >
-                                                            <span data-lang-en>
-                                                                {
-                                                                    pillarConfig[
-                                                                        item
-                                                                            .pillar
-                                                                    ].label
-                                                                }
-                                                            </span>
-                                                            <span data-lang-zh>
-                                                                {
-                                                                    pillarConfig[
-                                                                        item
-                                                                            .pillar
-                                                                    ].labelZh
-                                                                }
-                                                            </span>
-                                                        </span>
-                                                    </a>
-                                                )}
+                                                        {/* Each label keeps a space on both sides; the modal script trims them */}
+                                                        <span data-lang-en> {p.label} </span>
+                                                        <span data-lang-zh> {p.labelZh} </span>
+                                                    </span>
+                                                </a>
+                                            )}
                                             <div class="text-xs text-gray-500 mb-3 font-medium flex items-center gap-2">
-                                                <span>{year}</span>
+                                                <span>{date.y}</span>
                                                 {/* NEW badge for items dated within the last 60 days (computed at build time) */}
-                                                {isRecent && (
+                                                {date.isRecent && (
                                                     <span class="px-2 py-0.5 bg-accent/10 text-accent rounded-full font-bold animate-pulse">
-                                                        <span data-lang-en
-                                                            >NEW</span
-                                                        ><span data-lang-zh
-                                                            >最新</span
-                                                        >
+                                                        <LangText en="NEW" zh="最新" />
                                                     </span>
                                                 )}
                                             </div>
@@ -659,55 +291,13 @@ function getMonthAndDay(dateStr: string) {
                                             <button
                                                 type="button"
                                                 class="news-open-detail self-start inline-flex items-center gap-1 text-sm font-bold text-accent hover:gap-2 transition-all mb-4"
-                                                aria-label={`Read more: ${item.text.slice(0, 70)}`}
-                                                data-i18n-aria-en={`Read more: ${item.text.slice(0, 70)}`}
+                                                aria-label={readMore}
+                                                data-i18n-aria-en={readMore}
                                                 data-i18n-aria-zh={`閱讀更多：${(item.text_zh ?? item.text).slice(0, 40)}`}
                                             >
-                                                <span data-lang-en>Read more</span><span data-lang-zh>閱讀更多</span>
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                                                </svg>
+                                                <LangText en="Read more" zh="閱讀更多" />
+                                                <Icon name="chevron-right" class="w-4 h-4" />
                                             </button>
-
-                                            <!-- Hidden Full Content for Modal (bilingual payload copied verbatim into modal; CSS handles language) -->
-                                            <div class="hidden news-full-content">
-                                                <div class="news-raw-text">
-                                                    <div
-                                                        data-lang-en
-                                                        set:html={highlightItem(
-                                                            item,
-                                                            "en",
-                                                        )}
-                                                    />
-                                                    <div
-                                                        data-lang-zh
-                                                        set:html={highlightItem(
-                                                            item,
-                                                            "zh",
-                                                        )}
-                                                    />
-                                                </div>
-                                                <div class="news-meta-date">
-                                                    <span data-lang-en>{fullEn}</span><span data-lang-zh>{fullZh}</span>
-                                                </div>
-                                                <div class="news-meta-pillar" data-pillar={item.pillar}>
-                                                    {item.pillar && pillarConfig[item.pillar] && (
-                                                        <>
-                                                            <span data-lang-en>{pillarConfig[item.pillar].label}</span>
-                                                            <span data-lang-zh>{pillarConfig[item.pillar].labelZh}</span>
-                                                        </>
-                                                    )}
-                                                </div>
-                                                <div class="news-images">
-                                                    {item.images && item.images.map((img, index) => (
-                                                        <span class="hidden-news-img" data-src={img} data-width={sizes[index]?.width} data-height={sizes[index]?.height}></span>
-                                                    ))}
-                                                </div>
-                                            </div>
-
-
-
-
                                         </div>
                                     </article>
                                 );
@@ -717,7 +307,6 @@ function getMonthAndDay(dateStr: string) {
             }
         </div>
 
-        <!-- Pagination Dots (Desktop & Mobile) -->
         <div class="flex justify-center mt-8 gap-3">
             {
                 Array.from({ length: totalPages }).map((_, i) => (
@@ -737,7 +326,6 @@ function getMonthAndDay(dateStr: string) {
         </div>
     </div>
 
-    <!-- News Detail Modal -->
     <div
         id={`${idPrefix}-detail-modal`}
         class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-navy/90 backdrop-blur-sm opacity-0 transition-opacity duration-300 px-4"
@@ -750,7 +338,6 @@ function getMonthAndDay(dateStr: string) {
         <div
             class="detail-content bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative transform scale-95 transition-transform duration-300 flex flex-col"
         >
-             <!-- Close Button -->
             <button
                 type="button"
                 class="detail-close absolute top-4 right-4 p-2 bg-gray-100 hover:bg-gray-200 rounded-full text-gray-600 hover:text-navy transition-colors z-20"
@@ -758,22 +345,19 @@ function getMonthAndDay(dateStr: string) {
                 data-i18n-aria-en="Close news detail"
                 data-i18n-aria-zh="關閉最新消息詳情"
             >
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
+                <Icon name="close" class="w-5 h-5" />
             </button>
 
-            <!-- Modal Content -->
+            {/* Filled by the script from the card that was opened */}
             <div class="p-8">
                 <div class="flex items-center gap-3 mb-6">
                      <span class="modal-date px-3 py-1 bg-gray-100 text-gray-600 rounded-lg text-sm font-semibold"></span>
                      <span class="modal-pillar hidden px-3 py-1 rounded-lg text-sm font-bold uppercase tracking-wide"></span>
                 </div>
 
-                <div class="modal-text prose prose-blue max-w-none text-lg leading-relaxed text-gray-700 mb-8">
+                <div class="modal-text max-w-none text-lg leading-relaxed text-gray-700 mb-8">
                 </div>
 
-                <!-- Image Gallery in Modal -->
                 <div class="modal-gallery space-y-4">
                 </div>
             </div>
@@ -789,77 +373,54 @@ function getMonthAndDay(dateStr: string) {
             "(prefers-reduced-motion: reduce)",
         ).matches;
 
-        const detailModal = root.querySelector<HTMLDivElement>(`#${idPrefix}-detail-modal`);
-        const detailContent = detailModal?.querySelector<HTMLDivElement>(".detail-content");
-        const detailClose = detailModal?.querySelector<HTMLButtonElement>(".detail-close");
+        const detailModal = root.querySelector<HTMLDivElement>(`#${idPrefix}-detail-modal`)!;
+        const detailContent = detailModal.querySelector<HTMLDivElement>(".detail-content")!;
+        const detailClose = detailModal.querySelector<HTMLButtonElement>(".detail-close")!;
+        const [modalDate, modalPillar, modalText, modalGallery] = ["date", "pillar", "text", "gallery"].map(
+            (part) => detailModal.querySelector<HTMLElement>(`.modal-${part}`)!,
+        );
+        const pillarBaseClass = modalPillar.className;
+        const isDetailOpen = () => !detailModal.classList.contains("hidden");
 
         let currentPage = 0;
         let lastFocused: HTMLElement | null = null;
         let detailHideTimeout: ReturnType<typeof setTimeout> | null = null;
         let detailOpeningFrame: number | null = null;
 
+        // The modal is built from the card: its two text spans, the pillar label of
+        // its watermark link, and the date / badge colours / images in data-*.
+        // html[data-lang] CSS shows the active language, so switching while the
+        // modal is open just works.
         function openDetailModal(article: HTMLElement) {
-            if (!detailModal) return;
-            const fullContentDiv = article.querySelector<HTMLDivElement>(".news-full-content");
-            if (!fullContentDiv) return;
+            const d = article.dataset;
+            const [textEn, textZh] = article.querySelector(".line-clamp-4")!.children;
+            modalText.innerHTML = ` <div data-lang-en>${textEn.innerHTML}</div> <div data-lang-zh>${textZh.innerHTML}</div> `;
+            modalDate.innerHTML = ` <span data-lang-en>${d.dateEn}</span><span data-lang-zh>${d.dateZh}</span> `;
 
-            const rawText =
-                fullContentDiv.querySelector<HTMLDivElement>(".news-raw-text")?.innerHTML ?? "";
-            const dateDiv = fullContentDiv.querySelector<HTMLDivElement>(".news-meta-date");
-            const pillarDiv = fullContentDiv.querySelector<HTMLDivElement>(".news-meta-pillar");
-            const pillar = pillarDiv?.dataset.pillar;
-            const images = fullContentDiv.querySelectorAll<HTMLSpanElement>(".hidden-news-img");
-
-            // Copy bilingual payloads verbatim; html[data-lang] CSS shows the
-            // active language, so switching while the modal is open just works.
-            detailModal.querySelector<HTMLDivElement>(".modal-text")!.innerHTML = rawText;
-            detailModal.querySelector<HTMLSpanElement>(".modal-date")!.innerHTML =
-                dateDiv?.innerHTML ?? "";
-
-            const pillarSpan = detailModal.querySelector<HTMLSpanElement>(".modal-pillar")!;
-            pillarSpan.className =
-                "modal-pillar hidden px-3 py-1 rounded-lg text-sm font-bold uppercase tracking-wide";
-            if (pillar) {
-                pillarSpan.classList.remove("hidden");
-                pillarSpan.innerHTML = pillarDiv!.innerHTML || pillar;
-                const pillarColors: Record<string, string[] | undefined> = {
-                    perception: ["bg-blue-100", "text-blue-700"],
-                    inspection: ["bg-emerald-100", "text-emerald-700"],
-                    robotics: ["bg-purple-100", "text-purple-700"],
-                    academic: ["bg-orange-100", "text-orange-700"],
-                    invited_talk: ["bg-rose-100", "text-rose-700"],
-                    session_chair: ["bg-amber-100", "text-amber-700"],
-                    thesis_committee: ["bg-sky-100", "text-sky-700"],
-                    lab_visit: ["bg-indigo-100", "text-indigo-700"],
-                    editorial_service: ["bg-teal-100", "text-teal-700"],
-                };
-                const colors = pillarColors[pillar] || [
-                    "bg-orange-100",
-                    "text-orange-700",
-                ];
-                pillarSpan.classList.add(...colors);
-            } else {
-                pillarSpan.classList.add("hidden");
+            modalPillar.className = pillarBaseClass;
+            if (d.pillar) {
+                const [labelEn, labelZh] = article.querySelectorAll("a[title] [data-lang-en], a[title] [data-lang-zh]");
+                modalPillar.classList.remove("hidden");
+                // An unknown pillar has no watermark: show its key instead
+                modalPillar.innerHTML = labelEn
+                    ? `  <span data-lang-en>${labelEn.innerHTML.trim()}</span> <span data-lang-zh>${labelZh.innerHTML.trim()}</span>  `
+                    : d.pillar;
+                modalPillar.classList.add(...d.pillarClass!.split(" "));
             }
 
-            const gallery = detailModal.querySelector<HTMLDivElement>(".modal-gallery")!;
-            gallery.innerHTML = "";
-            images.forEach((el) => {
-                const src = el.dataset.src;
-                if (!src) return;
-                const newImg = document.createElement("img");
-                newImg.src = src;
-                newImg.alt = "";
-                newImg.loading = "lazy";
-                const { width, height } = el.dataset;
+            modalGallery.innerHTML = "";
+            for (const [src, width, height] of JSON.parse(d.images!)) {
+                const img = document.createElement("img");
+                img.src = src;
+                img.alt = "";
+                img.loading = "lazy";
                 if (width && height) {
-                    newImg.width = Number(width);
-                    newImg.height = Number(height);
+                    img.width = width;
+                    img.height = height;
                 }
-                newImg.className =
-                    "w-full rounded-xl shadow-md border border-gray-100";
-                gallery.appendChild(newImg);
-            });
+                img.className = "w-full rounded-xl shadow-md border border-gray-100";
+                modalGallery.appendChild(img);
+            }
 
             clearTimeout(detailHideTimeout!);
             detailHideTimeout = null;
@@ -870,55 +431,44 @@ function getMonthAndDay(dateStr: string) {
             detailOpeningFrame = requestAnimationFrame(() => {
                 detailOpeningFrame = null;
                 detailModal.classList.remove("opacity-0");
-                detailContent?.classList.remove("scale-95");
-                detailContent?.classList.add("scale-100");
-                detailClose?.focus();
+                detailContent.classList.remove("scale-95");
+                detailContent.classList.add("scale-100");
+                detailClose.focus();
             });
         }
 
         function closeDetailModal() {
-            if (!detailModal || detailModal.classList.contains("hidden")) return;
+            if (!isDetailOpen()) return;
             clearTimeout(detailHideTimeout!);
             cancelAnimationFrame(detailOpeningFrame!);
             detailOpeningFrame = null;
             detailModal.classList.add("opacity-0");
-            if (detailContent) {
-                detailContent.classList.remove("scale-100");
-                detailContent.classList.add("scale-95");
-            }
+            detailContent.classList.remove("scale-100");
+            detailContent.classList.add("scale-95");
             detailHideTimeout = setTimeout(() => {
                 detailHideTimeout = null;
                 detailModal.classList.add("hidden");
                 document.body.style.overflow = "";
                 // Restore focus only after the dialog is fully hidden (a11y timing)
-                if (lastFocused && typeof lastFocused.focus === "function") {
-                    lastFocused.focus();
-                    lastFocused = null;
-                }
+                lastFocused?.focus();
+                lastFocused = null;
             }, 300);
         }
 
-        detailClose?.addEventListener("click", closeDetailModal);
-
-        // Open detail modal on card click (scoped to this carousel)
+        // Close button, backdrop, or a card (except an inline link in it)
         root.addEventListener("click", (e) => {
-            if (!(e.target instanceof Element)) return;
-            // Skip if click landed on an inline link inside the card
-            if (e.target.closest("a")) return;
-            const btn = e.target.closest(".read-more-btn");
-            if (btn && root.contains(btn)) {
-                const article = btn.closest<HTMLElement>("article");
+            const target = e.target as Element;
+            if (target === detailModal || target.closest(".detail-close")) {
+                closeDetailModal();
+            } else if (!target.closest("a")) {
+                const article = target.closest<HTMLElement>(".read-more-btn");
                 if (article) openDetailModal(article);
             }
         });
 
-        detailModal?.addEventListener("click", (e) => {
-            if (e.target === detailModal) closeDetailModal();
-        });
-
         // Focus trap: keep Tab within the open modal
-        detailModal?.addEventListener("keydown", (e) => {
-            if (e.key !== "Tab" || !detailModal) return;
+        detailModal.addEventListener("keydown", (e) => {
+            if (e.key !== "Tab") return;
             const focusables = [
                 ...detailModal.querySelectorAll<HTMLElement>(
                     'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
@@ -937,20 +487,14 @@ function getMonthAndDay(dateStr: string) {
         });
 
         document.addEventListener("keydown", (e) => {
-            if (
-                e.key === "Escape" &&
-                detailModal &&
-                !detailModal.classList.contains("hidden")
-            ) {
-                closeDetailModal();
-            }
+            if (e.key === "Escape" && isDetailOpen()) closeDetailModal();
         });
 
         // Carousel navigation (scoped to this carousel)
-        const container = root.querySelector<HTMLDivElement>(`#${idPrefix}-container`);
+        const container = root.querySelector<HTMLDivElement>(`#${idPrefix}-container`)!;
         const pages = root.querySelectorAll<HTMLDivElement>(".carousel-page");
-        const prevBtn = root.querySelector<HTMLButtonElement>(`#${idPrefix}-prev`);
-        const nextBtn = root.querySelector<HTMLButtonElement>(`#${idPrefix}-next`);
+        const prevBtn = root.querySelector<HTMLButtonElement>(`#${idPrefix}-prev`)!;
+        const nextBtn = root.querySelector<HTMLButtonElement>(`#${idPrefix}-next`)!;
         const mobileDots = root.querySelectorAll<HTMLButtonElement>(".mobile-dot");
 
         function updateView(newIndex: number) {
@@ -958,65 +502,40 @@ function getMonthAndDay(dateStr: string) {
             currentPage = newIndex;
 
             pages.forEach((page, i) => {
-                const isCurrent = i === currentPage;
-                if (isCurrent) {
-                    page.classList.remove(
-                        "opacity-0",
-                        "absolute",
-                        "z-0",
-                        "pointer-events-none",
-                    );
-                    page.classList.add("opacity-100", "relative", "z-10");
-                    page.removeAttribute("inert");
-                } else {
-                    page.classList.remove("opacity-100", "relative", "z-10");
-                    page.classList.add(
-                        "opacity-0",
-                        "absolute",
-                        "z-0",
-                        "pointer-events-none",
-                    );
-                    page.setAttribute("inert", "");
-                }
+                const shown = i === currentPage;
+                for (const c of ["opacity-100", "relative", "z-10"]) page.classList.toggle(c, shown);
+                for (const c of ["opacity-0", "absolute", "z-0", "pointer-events-none"]) page.classList.toggle(c, !shown);
+                page.toggleAttribute("inert", !shown);
             });
 
-            if (prevBtn) prevBtn.disabled = currentPage === 0;
-            if (nextBtn) nextBtn.disabled = currentPage === totalPages - 1;
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage === totalPages - 1;
 
             mobileDots.forEach((dot, i) => {
                 if (i === currentPage) dot.setAttribute("aria-current", "true");
                 else dot.removeAttribute("aria-current");
-                const span = dot.querySelector("span");
-                if (span) {
-                    span.setAttribute("data-active", i === currentPage ? "true" : "false");
-                }
+                dot.querySelector("span")!.dataset.active = String(i === currentPage);
             });
         }
 
-        prevBtn?.addEventListener("click", () => {
-            handleUserInteraction();
-            updateView(currentPage - 1);
-        });
-        nextBtn?.addEventListener("click", () => {
-            handleUserInteraction();
-            updateView(currentPage + 1);
-        });
+        // Prev / next, the dots and a swipe: a user's choice stops the auto-cycle for good.
+        function go(page: number) {
+            clearInterval(autoPlayTimer!);
+            autoPlayTimer = null;
+            updateView(page);
+        }
 
+        prevBtn.addEventListener("click", () => go(currentPage - 1));
+        nextBtn.addEventListener("click", () => go(currentPage + 1));
         mobileDots.forEach((dot) => {
             dot.addEventListener("click", (e) => {
-                const btn = (e.target as Element).closest<HTMLButtonElement>(".mobile-dot");
-                if (btn) {
-                    const index = parseInt(btn.dataset.index!);
-                    if (!isNaN(index)) {
-                        handleUserInteraction();
-                        updateView(index);
-                        if (e.detail > 0 && window.innerWidth < 768 && container && container.getBoundingClientRect().top < 0) {
-                            container.scrollIntoView({
-                                block: "start",
-                                behavior: prefersReducedMotion ? "auto" : "smooth",
-                            });
-                        }
-                    }
+                go(Number(dot.dataset.index));
+                // A tap on a phone with the cards scrolled out of view brings them back
+                if (e.detail > 0 && window.innerWidth < 768 && container.getBoundingClientRect().top < 0) {
+                    container.scrollIntoView({
+                        block: "start",
+                        behavior: prefersReducedMotion ? "auto" : "smooth",
+                    });
                 }
             });
         });
@@ -1025,31 +544,13 @@ function getMonthAndDay(dateStr: string) {
         const AUTO_CYCLE_INTERVAL = 10000;
         const AUTO_CYCLE_MAX_PAGE = 1;
         let autoPlayTimer: ReturnType<typeof setInterval> | null = null;
-        let hovering = container?.matches(":hover") ?? false;
+        let hovering = container.matches(":hover");
         let focusWithin = root.contains(document.activeElement);
-        let userStopped = false;
 
-        function startAutoCycle() {
-            if (autoPlayTimer) clearInterval(autoPlayTimer);
-            autoPlayTimer = setInterval(() => {
-                const isDetailOpen = detailModal && !detailModal.classList.contains("hidden");
-                if (hovering || focusWithin || userStopped || isDetailOpen) return;
-                const nextPage =
-                    currentPage >= AUTO_CYCLE_MAX_PAGE ? 0 : currentPage + 1;
-                updateView(nextPage);
-            }, AUTO_CYCLE_INTERVAL);
-        }
-
-        function handleUserInteraction() {
-            userStopped = true;
-            clearInterval(autoPlayTimer!);
-            autoPlayTimer = null;
-        }
-
-        container?.addEventListener("mouseenter", () => {
+        container.addEventListener("mouseenter", () => {
             hovering = true;
         });
-        container?.addEventListener("mouseleave", () => {
+        container.addEventListener("mouseleave", () => {
             hovering = false;
         });
         root.addEventListener("focusin", () => {
@@ -1059,7 +560,12 @@ function getMonthAndDay(dateStr: string) {
             focusWithin = e.relatedTarget instanceof Node && root.contains(e.relatedTarget);
         });
 
-        if (totalPages > 1 && !prefersReducedMotion) startAutoCycle();
+        if (totalPages > 1 && !prefersReducedMotion) {
+            autoPlayTimer = setInterval(() => {
+                if (hovering || focusWithin || isDetailOpen()) return;
+                updateView(currentPage >= AUTO_CYCLE_MAX_PAGE ? 0 : currentPage + 1);
+            }, AUTO_CYCLE_INTERVAL);
+        }
 
         // Touch swipe support
         let touchStartX = 0;
@@ -1075,7 +581,7 @@ function getMonthAndDay(dateStr: string) {
             { passive: true, capture: true },
         );
 
-        container?.addEventListener(
+        container.addEventListener(
             "touchstart",
             (e) => {
                 if (e.touches.length !== 1) {
@@ -1090,27 +596,23 @@ function getMonthAndDay(dateStr: string) {
             { passive: true },
         );
 
-        container?.addEventListener("touchend", (e) => {
+        container.addEventListener("touchend", (e) => {
             const touch = Array.from(e.changedTouches).find((touch) => touch.identifier === touchId);
             if (e.touches.length === 0) touchId = null;
             if (!touch) return;
             const dx = touchStartX - touch.screenX;
             const dy = touchStartY - touch.screenY;
             if (Math.abs(dx) > SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.5) {
-                handleUserInteraction();
-                if (dx > 0) updateView(currentPage + 1);
-                else updateView(currentPage - 1);
+                go(dx > 0 ? currentPage + 1 : currentPage - 1);
             }
         });
 
-        container?.addEventListener(
+        container.addEventListener(
             "touchcancel",
             () => {
                 touchId = null;
             },
             { passive: true },
         );
-
-        updateView(0);
     });
 </script>
