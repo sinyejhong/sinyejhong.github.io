@@ -1,0 +1,411 @@
+{
+    "reviewer": [
+        {
+            "category": "journal",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "IEEE Transactions on Consumer Electronics (TCE)"
+        },
+        {
+            "category": "journal",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "IEEE Transactions on Semiconductor Manufacturing (TSM)"
+        },
+        {
+            "category": "journal",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "ACM Transactions on Multimedia Computing, Communications, and Applications (TOMM)"
+        },
+        {
+            "category": "journal",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "Journal of Field Robotics (JFR)"
+        },
+        {
+            "category": "journal",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "International Journal of Intelligent Systems (IJIS)"
+        },
+        {
+            "category": "journal",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "Applied Computational Intelligence and Soft Computing (ACISC)"
+        },
+        {
+            "category": "journal",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "Sensors"
+        },
+        {
+            "category": "journal",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "Service Oriented Computing and Applications (SOCA)"
+        },
+        {
+            "category": "journal",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "Journal of Information Science and Engineering (JISE)"
+        },
+        {
+            "category": "journal",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "Sensors and Materials (SM)"
+        },
+        {
+            "category": "journal",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "Journal of Imaging Science and Technology (JIST)"
+        },
+        {
+            "category": "conference",
+            "role": "Associate Editor",
+            "role_zh": "副主編",
+            "venue": "IEEE International Conference on Systems, Man, and Cybernetics (SMC)"
+        },
+        {
+            "category": "conference",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "IEEE International Conference on Systems, Man, and Cybernetics (SMC)"
+        },
+        {
+            "category": "conference",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "IEEE International Conference on Robotics and Automation (ICRA)"
+        },
+        {
+            "category": "conference",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "International Conference on Automation Technology (Automation)"
+        },
+        {
+            "category": "conference",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "International Automatic Control Conference (CACS)"
+        },
+        {
+            "category": "conference",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "IEEE International Conference on Consumer Electronics – Taiwan (ICCE-TW)"
+        },
+        {
+            "category": "conference",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "International Symposium on Intelligent Signal Processing and Communication Systems (ISPACS)"
+        },
+        {
+            "category": "conference",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "IET International Conference on Engineering Technologies and Applications (ICETA)"
+        }
+    ],
+    "memberships": [
+        {
+            "role": "Member",
+            "role_zh": "會員",
+            "org": "IEEE – Institute of Electrical and Electronics Engineers"
+        },
+        {
+            "role": "Member",
+            "role_zh": "會員",
+            "org": "ACM – Association for Computing Machinery"
+        },
+        {
+            "role": "Life Member",
+            "role_zh": "永久會員",
+            "org": "CACS – Chinese Automatic Control Society (中華民國自動控制學會)"
+        },
+        {
+            "role": "Life Member",
+            "role_zh": "永久會員",
+            "org": "TASSE – Taiwan Association of Systems Science and Engineering (中華民國系統學會)"
+        },
+        {
+            "role": "Life Member",
+            "role_zh": "永久會員",
+            "org": "CIAE – Chinese Institute of Automation Engineers (中華民國自動化科技學會)"
+        },
+        {
+            "role": "Member",
+            "role_zh": "會員",
+            "org": "TCES – Taiwan Consumer Electronics Society (中華民國消費電子學會)"
+        }
+    ],
+    "activities": [
+        {
+            "category": "thesis",
+            "date": "2026.10.15",
+            "role": "Ph.D. Thesis Committee Member",
+            "role_zh": "博士論文口試委員",
+            "org": "Dept. of Electronic and Computer Engineering, National Taiwan University of Science and Technology (NTUST)",
+            "org_zh": "國立臺灣科技大學 (NTUST) 電子工程系"
+        },
+        {
+            "category": "thesis",
+            "date": "2026.07.23",
+            "role": "Master's Thesis Committee Member",
+            "role_zh": "碩士論文口試委員",
+            "org": "Dept. of Electronic and Computer Engineering, National Taiwan University of Science and Technology (NTUST)",
+            "org_zh": "國立臺灣科技大學 (NTUST) 電子工程系"
+        },
+        {
+            "category": "thesis",
+            "date": "2026.07.22",
+            "role": "Master's Thesis Committee Member",
+            "role_zh": "碩士論文口試委員",
+            "org": "Graduate Institute of Intelligent Manufacturing Technology, National Taiwan University of Science and Technology (NTUST)",
+            "org_zh": "國立臺灣科技大學 (NTUST) 智慧製造科技研究所"
+        },
+        {
+            "category": "thesis",
+            "date": "2026.06.18",
+            "role": "Master's Thesis Committee Member",
+            "role_zh": "碩士論文口試委員",
+            "org": "Dept. of Computer Science and Information Engineering, National Ilan University (NIU)",
+            "org_zh": "國立宜蘭大學 (NIU) 資訊工程學系"
+        },
+        {
+            "category": "thesis",
+            "date": "2025.07.21",
+            "role": "Master's Thesis Committee Member",
+            "role_zh": "碩士論文口試委員",
+            "org": "Dept. of Electronic and Computer Engineering, National Taiwan University of Science and Technology (NTUST)",
+            "org_zh": "國立臺灣科技大學 (NTUST) 電子工程系"
+        },
+        {
+            "category": "thesis",
+            "date": "2025.07.09",
+            "role": "Master's Thesis Committee Member",
+            "role_zh": "碩士論文口試委員",
+            "org": "Dept. of Electronic and Computer Engineering, National Taiwan University of Science and Technology (NTUST)",
+            "org_zh": "國立臺灣科技大學 (NTUST) 電子工程系"
+        },
+        {
+            "category": "thesis",
+            "date": "2025.07.07",
+            "role": "Master's Thesis Committee Member",
+            "role_zh": "碩士論文口試委員",
+            "org": "Dept. of Electronic and Computer Engineering, National Taiwan University of Science and Technology (NTUST)",
+            "org_zh": "國立臺灣科技大學 (NTUST) 電子工程系"
+        },
+        {
+            "category": "thesis",
+            "date": "2025.06.09",
+            "role": "Master's Thesis Committee Member",
+            "role_zh": "碩士論文口試委員",
+            "org": "Dept. of Computer Science and Information Engineering, National Ilan University (NIU)",
+            "org_zh": "國立宜蘭大學 (NIU) 資訊工程學系"
+        },
+        {
+            "category": "conference",
+            "date": "2027",
+            "role": "Technical Program Chair",
+            "role_zh": "技術議程主席",
+            "venue": "IET International Conference on Engineering Technologies and Applications (ICETA)"
+        },
+        {
+            "category": "conference",
+            "date": "2027",
+            "role": "Publication Chair",
+            "role_zh": "出版主席",
+            "venue": "International Conference on Mobile Computing and Ubiquitous Networking (ICMU)"
+        },
+        {
+            "category": "conference",
+            "date": "2026",
+            "role": "Special Session Chair",
+            "role_zh": "特別議程主持人",
+            "session": "Smart System and Its Applications",
+            "venue": "International Conference on Automation Technology (Automation)"
+        },
+        {
+            "category": "conference",
+            "date": "2026",
+            "role": "Session Chair",
+            "role_zh": "議程主持人",
+            "session": "Advanced Automation Technologies and Applications",
+            "venue": "International Conference on Automation Technology (Automation)"
+        },
+        {
+            "category": "conference",
+            "date": "2026",
+            "role": "Special Session Chair",
+            "role_zh": "特別議程主持人",
+            "session": "AI, Computer Vision, and Intelligent Analytics",
+            "venue": "International Symposium on Intelligent Signal Processing and Communication Systems (ISPACS)"
+        },
+        {
+            "category": "conference",
+            "date": "2026",
+            "role": "Special Session Chair",
+            "role_zh": "特別議程主持人",
+            "session": "Smart System and Its Applications",
+            "venue": "International Automatic Control Conference (CACS)"
+        },
+        {
+            "category": "conference",
+            "date": "2026",
+            "role": "Special Session Chair",
+            "role_zh": "特別議程主持人",
+            "session": "Advanced Multimodal AI and Foundation Models for Visual Perception and Understanding",
+            "venue": "Conference on Computer Vision, Graphics and Image Processing (CVGIP)"
+        },
+        {
+            "category": "conference",
+            "date": "2026",
+            "role": "Special Session Chair",
+            "role_zh": "特別議程主持人",
+            "session": "Smart System and Its Applications",
+            "venue": "International Conference on Advanced Robotics and Intelligent Systems (ARIS)"
+        },
+        {
+            "category": "conference",
+            "date": "2026",
+            "role": "Special Session Chair",
+            "role_zh": "特別議程主持人",
+            "session": "Smart Systems and Their Applications",
+            "venue": "IEEE International Conference on Consumer Electronics – Taiwan (ICCE-TW)"
+        },
+        {
+            "category": "conference",
+            "date": "2026",
+            "role": "Session Chair",
+            "role_zh": "議程主持人",
+            "session": "Best Paper Award Contest",
+            "venue": "Information Technology and Applications Conference (ITAC)"
+        },
+        {
+            "category": "conference",
+            "date": "2025",
+            "role": "Special Session Chair",
+            "role_zh": "特別議程主持人",
+            "session": "Intelligent System and Its Application",
+            "venue": "International Conference on Automation Technology (Automation)"
+        },
+        {
+            "category": "conference",
+            "date": "2025",
+            "role": "Special Session Chair",
+            "role_zh": "特別議程主持人",
+            "session": "Smart Systems and Their Applications",
+            "venue": "IEEE International Conference on Consumer Electronics – Taiwan (ICCE-TW)"
+        },
+        {
+            "category": "conference",
+            "date": "2024",
+            "role": "Special Session Chair",
+            "role_zh": "特別議程主持人",
+            "session": "Intelligent System and Its Application",
+            "venue": "International Conference on Automation Technology (Automation)"
+        },
+        {
+            "category": "conference",
+            "date": "2023",
+            "role": "Special Session Chair",
+            "role_zh": "特別議程主持人",
+            "session": "Advanced Signal Processing in Consumer and Industrial Electronics",
+            "venue": "IEEE International Conference on Consumer Electronics – Taiwan (ICCE-TW)"
+        },
+        {
+            "category": "conference",
+            "date": "2021",
+            "role": "Public Announcement Chair",
+            "role_zh": "公開宣傳主持人",
+            "venue": "IET International Conference on Engineering Technologies and Applications (ICETA)",
+            "note": "Best Service Award",
+            "note_zh": "最佳服務獎"
+        },
+        {
+            "category": "conference",
+            "date": "2019",
+            "role": "Special Session Chair",
+            "role_zh": "特別議程主持人",
+            "session": "Deep Learning and Its Application",
+            "venue": "International Symposium on Intelligent Signal Processing and Communication Systems (ISPACS)"
+        },
+        {
+            "category": "talks",
+            "date": "2026",
+            "title": "Compounding Research from Sophomore Year: Choosing the Right Mentor, Planning Strategically, and Turning Each Step into the Next Opportunity",
+            "title_zh": "從大二開始複利研究：選對指導教授、策略規劃，讓每一步成為下一個機會的跳板",
+            "org": "College of Electrical Engineering and Computer Science, National Ilan University (NIU)",
+            "org_zh": "國立宜蘭大學 (NIU) 電機資訊學院"
+        },
+        {
+            "category": "talks",
+            "date": "2026",
+            "title": "From Perception to Decision: How Generative AI and AI Agents Are Pioneering the New Era of Autonomous Driving",
+            "org": "Dept. of Electronic and Computer Engineering, National Taiwan University of Science and Technology (NTUST)",
+            "org_zh": "國立臺灣科技大學 (NTUST) 電子工程系"
+        },
+        {
+            "category": "talks",
+            "date": "2025",
+            "title": "From Perception to Decision: How Generative AI and AI Agents Are Pioneering the New Era of Autonomous Driving",
+            "org": "Dept. of Computer Science and Information Engineering, National Ilan University (NIU)",
+            "org_zh": "國立宜蘭大學 (NIU) 資訊工程學系"
+        },
+        {
+            "category": "talks",
+            "date": "2025",
+            "title": "Building Research Capacity during R&D Substitute Service: Strategies for Early Career Preparation",
+            "org": "Tech Nice (科技島)",
+            "url": "https://www.technice.com.tw/work-place/rd_alternativer_service/164449/"
+        },
+        {
+            "category": "talks",
+            "date": "2025",
+            "title": "The Evolution Path and Future Challenges of Autonomous Driving Technology",
+            "org": "Dept. of Electrical Engineering, National Ilan University (NIU)",
+            "org_zh": "國立宜蘭大學 (NIU) 電機工程系"
+        },
+        {
+            "category": "talks",
+            "date": "2024",
+            "title": "Practical Experience Sharing on Key Technologies for Autonomous Vehicles",
+            "org": "Dept. of Electrical Engineering, National Ilan University (NIU)",
+            "org_zh": "國立宜蘭大學 (NIU) 電機工程系"
+        },
+        {
+            "category": "talks",
+            "date": "2023",
+            "title": "Efficient Project Thinking Under AI Innovation Technology",
+            "org": "Dept. of Electrical Engineering, National Ilan University (NIU)",
+            "org_zh": "國立宜蘭大學 (NIU) 電機工程系"
+        },
+        {
+            "category": "talks",
+            "date": "2021",
+            "title": "Python Workshop for Beginners",
+            "org": "Dept. of Health, Taipei City Government (臺北市衛生局)"
+        },
+        {
+            "category": "talks",
+            "date": "2020",
+            "title": "AI Practices and Applications",
+            "org": "Directorate General of Budget, Accounting & Statistics, Executive Yuan (行政院主計總處)"
+        },
+        {
+            "category": "talks",
+            "date": "2020",
+            "title": "AI Computer Vision in Practice",
+            "org": "Taiwan Network Information Center (TWNIC; 財團法人台灣網路資訊中心)"
+        }
+    ]
+}

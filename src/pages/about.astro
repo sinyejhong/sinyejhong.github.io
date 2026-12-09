@@ -2,23 +2,108 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import LangBlock from "../components/i18n/LangBlock.astro";
-import AwardCard from "../components/AwardCard.astro";
+import LangText from "../components/i18n/LangText.astro";
+import Icon from "../components/Icon.astro";
+import Hl from "../components/Hl.astro";
 import TimelineCard from "../components/TimelineCard.astro";
+import ServicePanel from "../components/ServicePanel.astro";
+import FilterButton from "../components/FilterButton.astro";
+import YearHeader from "../components/YearHeader.astro";
+import AwardCard from "../components/AwardCard.astro";
 import awards from "../data/awards.json";
+import service from "../data/service.json";
 import { getImageSize } from "../utils/imageSize";
+import type { IconName } from "../utils/icons";
 
 const profilePhoto = "/images/members/sinyejhong.jpg";
 const profilePhotoSize = await getImageSize(profilePhoto);
 
-// Sort awards by year descending and exclude student merit awards
+// Online profiles: hero buttons and the JSON-LD sameAs (in this order).
+const email = "sinyejhong@mail.ntust.edu.tw";
+const profiles = {
+    scholar: "https://scholar.google.com/citations?user=0aR6RcIAAAAJ&hl=zh-TW",
+    faculty: "https://innc.ntust.edu.tw/p/405-1111-137656,c11515.php?Lang=zh-tw",
+    nstc: "https://arspb.nstc.gov.tw/NSCWebFront/modules/talentSearch/talentSearch.do?action=initBasic&rsNo=8ef9a4d44c0245c09942f8aa25de49df&LANG=chi",
+    orcid: "https://orcid.org/0000-0003-4481-1633",
+    linkedin: "https://www.linkedin.com/in/sin-ye-jhong-864593128",
+};
+
+// Hero buttons in two rows: Contact (mailto) in accent, the others open a new tab.
+const heroLinks: { href: string; icon: IconName; en: string; zh?: string }[][] = [
+    [
+        { href: `mailto:${email}`, icon: "mail", en: "Contact", zh: "聯絡" },
+        { href: "/document/CV.pdf", icon: "document-download", en: "Download CV", zh: "下載 CV" },
+        { href: profiles.faculty, icon: "office-building", en: "Faculty Profile", zh: "教師簡介" },
+    ],
+    [
+        { href: profiles.scholar, icon: "google-scholar", en: "Google Scholar" },
+        { href: profiles.linkedin, icon: "linkedin", en: "LinkedIn" },
+        { href: profiles.orcid, icon: "orcid", en: "ORCID" },
+    ],
+];
+const contactButton =
+    "inline-flex items-center gap-2 px-5 py-2.5 bg-accent hover:bg-accent-light text-white rounded-lg transition-all duration-200 cursor-pointer hover:shadow-lg";
+const linkButton =
+    "inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/30 transition-all duration-200 cursor-pointer";
+
+// Professional Activities: the lists are in src/data/service.json. `category`
+// picks an entry's tab; within a tab entries keep their order in the file
+// (newest first). A field shows in both languages unless its _zh twin gives the
+// Chinese; the punctuation between fields is written in the templates below.
+// A tabbed list shows its first tab on load; #reviewer-<tab> and #pa-<tab> open
+// the others (script at the end).
+const reviewerTabs = [
+    { filter: "journal", en: "Journal", zh: "期刊", border: "border-l-blue-500" },
+    { filter: "conference", en: "Conference", zh: "會議", border: "border-l-teal-500" },
+].map((t) => ({ ...t, items: service.reviewer.filter((r) => r.category === t.filter) }));
+const activityTabs = [
+    {
+        filter: "thesis",
+        en: "Thesis Committee",
+        zh: "口試委員",
+        border: "border-l-purple-500",
+        date: "text-purple-600 font-bold text-sm whitespace-nowrap min-w-20",
+        lead: "text-accent font-semibold",
+    },
+    {
+        filter: "conference",
+        en: "Conference Organization",
+        zh: "會議籌辦",
+        border: "border-l-amber-500",
+        date: "text-amber-600 font-bold text-sm whitespace-nowrap min-w-16",
+        lead: "font-semibold text-accent",
+    },
+    {
+        filter: "talks",
+        en: "Invited Talks",
+        zh: "受邀演講",
+        border: "border-l-rose-500",
+        date: "text-rose-600 font-bold text-sm whitespace-nowrap min-w-16",
+        lead: "font-semibold",
+    },
+].map((t) => ({ ...t, items: service.activities.filter((a) => a.category === t.filter) }));
+// Activity entries read: role (a talk: "title"), "session", venue or org (note).
+// An entry with a url links out; the spaces it adds around its text do not
+// show and keep the markup as it was.
+const linkTitle = "group-hover:text-rose-600 group-hover:underline decoration-rose-400 transition-colors";
+const linkIcon =
+    "w-4 h-4 text-gray-400 group-hover:text-rose-500 transition-colors inline-block align-text-bottom mx-1";
+
+// Personal honors: every award except student merit, newest year first.
 const sortedAwards = [...awards]
     .filter((a) => a.category !== "student_merit")
     .sort((a, b) => b.year - a.year);
-const meritAwards = sortedAwards.filter((a) => a.category === "merit");
-const paperAwards = sortedAwards.filter((a) => a.category === "paper");
-const competitionAwards = sortedAwards.filter(
-    (a) => a.category === "competition",
-);
+const honorTabs = (
+    [
+        { filter: "merit", icon: "badge-check", en: "Merit Awards", zh: "榮譽獎" },
+        { filter: "paper", icon: "document-text-alt", en: "Paper Awards", zh: "論文獎" },
+        { filter: "competition", icon: "gift", en: "Competition Awards", zh: "競賽獎" },
+    ] as const
+).map((t) => ({ ...t, count: sortedAwards.filter((a) => a.category === t.filter).length }));
+const honorYears = [...new Set(sortedAwards.map((a) => a.year))].map((year) => ({
+    year,
+    items: sortedAwards.filter((a) => a.year === year),
+}));
 
 // Structured data: profile page for the PI
 const siteUrl = "https://sinyejhong.github.io";
@@ -30,7 +115,7 @@ const jsonLd = {
         name: "Sin-Ye Jhong",
         alternateName: "鍾昕燁",
         jobTitle: "Assistant Professor",
-        email: "sinyejhong@mail.ntust.edu.tw",
+        email,
         url: `${siteUrl}/about/`,
         image: `${siteUrl}/images/members/sinyejhong2.jpg`,
         affiliation: {
@@ -42,13 +127,7 @@ const jsonLd = {
             "@type": "ResearchOrganization",
             name: "ASI² Lab",
         },
-        sameAs: [
-            "https://scholar.google.com/citations?user=0aR6RcIAAAAJ&hl=zh-TW",
-            "https://innc.ntust.edu.tw/p/405-1111-137656,c11515.php?Lang=zh-tw",
-            "https://arspb.nstc.gov.tw/NSCWebFront/modules/talentSearch/talentSearch.do?action=initBasic&rsNo=8ef9a4d44c0245c09942f8aa25de49df&LANG=chi",
-            "https://orcid.org/0000-0003-4481-1633",
-            "https://www.linkedin.com/in/sin-ye-jhong-864593128",
-        ],
+        sameAs: Object.values(profiles),
     },
 };
 ---
@@ -58,11 +137,9 @@ const jsonLd = {
     description="Dr. Sin-Ye Jhong, Assistant Professor at NTUST and director of ASI² Lab — biography, research vision, honors, patents, and academic service in AI and robotics."
     jsonLd={jsonLd}
 >
-    <!-- Hero Section -->
     <section
         class="relative bg-gradient-to-br from-navy via-navy to-navy-light text-white py-16 md:py-24 overflow-hidden"
     >
-        <!-- Decorative Background Elements -->
         <div class="absolute inset-0 overflow-hidden pointer-events-none">
             <div
                 class="absolute -top-20 -right-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl"
@@ -78,7 +155,6 @@ const jsonLd = {
             <div
                 class="flex flex-col md:flex-row items-center justify-center gap-10 md:gap-16"
             >
-                <!-- Photo (Left) -->
                 <div class="flex-shrink-0">
                     <div
                         class="relative w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden border-4 border-accent shadow-2xl group"
@@ -90,7 +166,6 @@ const jsonLd = {
                             height={profilePhotoSize?.height}
                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
-                        <!-- Subtle overlay on hover -->
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-navy/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                         >
@@ -98,7 +173,6 @@ const jsonLd = {
                     </div>
                 </div>
 
-                <!-- Info (Right) -->
                 <div class="text-center md:text-left">
                     <h1
                         class="text-4xl md:text-5xl font-heading font-bold mb-3 text-white"
@@ -117,142 +191,42 @@ const jsonLd = {
                             ></span
                         >
                     </p>
-
-                    <!-- Action Buttons -->
-                    <div
-                        class="flex flex-wrap justify-center md:justify-start gap-3 mb-4"
-                    >
-                        <a
-                            href="mailto:sinyejhong@mail.ntust.edu.tw"
-                            class="inline-flex items-center gap-2 px-5 py-2.5 bg-accent hover:bg-accent-light text-white rounded-lg transition-all duration-200 cursor-pointer hover:shadow-lg"
-                        >
-                            <svg
-                                class="w-5 h-5"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="2"
-                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                                ></path>
-                            </svg>
-                            <span data-lang-en>Contact</span><span
-                                data-lang-zh>聯絡</span
-                            >
-                        </a>
-                        <a
-                            href="/document/CV.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/30 transition-all duration-200 cursor-pointer"
-                        >
-                            <svg
-                                class="w-5 h-5"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="2"
-                                    d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                                ></path>
-                            </svg>
-                            <span data-lang-en>Download CV</span><span
-                                data-lang-zh>下載 CV</span
-                            >
-                        </a>
-                        <a
-                            href="https://innc.ntust.edu.tw/p/405-1111-137656,c11515.php?Lang=zh-tw"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/30 transition-all duration-200 cursor-pointer"
-                        >
-                            <svg
-                                class="w-5 h-5"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="2"
-                                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                                ></path>
-                            </svg>
-                            <span data-lang-en>Faculty Profile</span><span
-                                data-lang-zh>教師簡介</span
-                            >
-                        </a>
-                    </div>
-
-                    <!-- Social & Academic Links -->
-                    <div
-                        class="flex flex-wrap justify-center md:justify-start gap-3"
-                    >
-                        <a
-                            href="https://scholar.google.com/citations?user=0aR6RcIAAAAJ&hl=zh-TW"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/30 transition-all duration-200 cursor-pointer"
-                        >
-                            <svg
-                                class="w-5 h-5"
-                                viewBox="0 0 24 24"
-                                fill="currentColor"
-                            >
-                                <path
-                                    d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"
-                                ></path>
-                            </svg>
-                            Google Scholar
-                        </a>
-                        <a
-                            href="https://www.linkedin.com/in/sin-ye-jhong-864593128"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/30 transition-all duration-200 cursor-pointer"
-                        >
-                            <svg
-                                class="w-5 h-5"
-                                viewBox="0 0 24 24"
-                                fill="currentColor"
-                            >
-                                <path
-                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                                ></path>
-                            </svg>
-                            LinkedIn
-                        </a>
-                        <a
-                            href="https://orcid.org/0000-0003-4481-1633"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/30 transition-all duration-200 cursor-pointer"
-                        >
-                            <svg
-                                class="w-5 h-5"
-                                viewBox="0 0 24 24"
-                                fill="currentColor"
-                            >
-                                <path
-                                    d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"
-                                ></path>
-                            </svg>
-                            ORCID
-                        </a>
-                    </div>
+                    {
+                        heroLinks.map((row, i) => (
+                            <>
+                                {" "}
+                                <div
+                                    class:list={[
+                                        "flex flex-wrap justify-center md:justify-start gap-3",
+                                        i === 0 && "mb-4",
+                                    ]}
+                                >
+                                    {row.map((link) => {
+                                        const mail = link.href.startsWith("mailto:");
+                                        return (
+                                            <>
+                                                {" "}
+                                                <a
+                                                    href={link.href}
+                                                    target={mail ? undefined : "_blank"}
+                                                    rel={mail ? undefined : "noopener noreferrer"}
+                                                    class={mail ? contactButton : linkButton}
+                                                >
+                                                    <Icon name={link.icon} class="w-5 h-5" />
+                                                    <LangText en={link.en} zh={link.zh} />
+                                                </a>
+                                            </>
+                                        );
+                                    })}
+                                </div>
+                            </>
+                        ))
+                    }
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Biography -->
     <section class="section-padding bg-gray-bg">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader title="Biography" titleZh="個人簡介" />
@@ -261,209 +235,116 @@ const jsonLd = {
                 class="bg-white rounded-2xl p-8 shadow-sm text-base leading-relaxed text-gray-700 space-y-2 sm:text-justify"
             >
                 <p data-lang-en>
-                    <span class="font-bold text-navy">Sin-Ye Jhong</span> received
-                    the Ph.D. degree in Engineering Science from National Cheng Kung
-                    University (NCKU), Tainan, Taiwan, in <span
-                        class="text-blue-600 font-semibold">2024</span
-                    >. From <span class="text-blue-600 font-semibold">2023</span
-                    > to <span class="text-blue-600 font-semibold">2024</span>,
-                    he was a Research Fellow with the Smart Electric Vehicle
-                    (SEV) Research Center, National Taiwan University of Science and Technology
-                    (NTUST), Taipei, Taiwan. In <span
-                        class="text-blue-600 font-semibold">2024</span
-                    >, he was also a Visiting Scholar with the University of
-                    South Florida (USF), Tampa, FL, USA, supported by the <span
-                        class="text-[#d83d70] font-bold"
-                        >Graduate Students Study Abroad Fellowship (千里馬計畫)</span
-                    > from the National Science and Technology Council (國科會). He
-                    previously served as an Assistant Professor with the Department
-                    of Artificial Intelligence at Tamkang University in <span
-                        class="text-blue-600 font-semibold">2025</span
-                    >. Currently, he is an Assistant Professor with the Graduate
-                    Institute of Intelligent Manufacturing Technology at NTUST.
-                    His research interests include computer vision, deep
-                    learning, multimodal learning, artificial intelligence of
-                    things (AIoT), robot perception & navigation, and
-                    human-robot interaction.
+                    <span class="font-bold text-navy">Sin-Ye Jhong</span>
+                    received the Ph.D. degree in Engineering Science from
+                    National Cheng Kung University (NCKU), Tainan, Taiwan, in
+                    <Hl year>2024</Hl>. From <Hl year>2023</Hl> to
+                    <Hl year>2024</Hl>, he was a Research Fellow with the Smart
+                    Electric Vehicle (SEV) Research Center, National Taiwan
+                    University of Science and Technology (NTUST), Taipei,
+                    Taiwan. In <Hl year>2024</Hl>, he was also a Visiting
+                    Scholar with the University of South Florida (USF), Tampa,
+                    FL, USA, supported by the
+                    <Hl>Graduate Students Study Abroad Fellowship (千里馬計畫)</Hl>
+                    from the National Science and Technology Council (國科會). He
+                    previously served as an Assistant Professor with the
+                    Department of Artificial Intelligence at Tamkang University
+                    in <Hl year>2025</Hl>. Currently, he is an Assistant
+                    Professor with the Graduate Institute of Intelligent
+                    Manufacturing Technology at NTUST. His research interests
+                    include computer vision, deep learning, multimodal learning,
+                    artificial intelligence of things (AIoT), robot perception &
+                    navigation, and human-robot interaction.
                 </p>
                 <p data-lang-zh>
-                    <span class="font-bold text-navy">Sin-Ye Jhong</span> 於 <span
-                        class="text-blue-600 font-semibold">2024</span
-                    > 年取得國立成功大學（NCKU）工程科學博士學位。<span
-                        class="text-blue-600 font-semibold">2023</span
-                    >–<span class="text-blue-600 font-semibold">2024</span> 年間於國立臺灣科技大學（NTUST）智慧電動車研究中心擔任研究員；<span
-                        class="text-blue-600 font-semibold">2024</span
-                    > 年並在國科會<span class="text-[#d83d70] font-bold">千里馬計畫</span
-                    >支持下，赴南佛羅里達大學（USF）擔任訪問學者。先前於 <span
-                        class="text-blue-600 font-semibold">2025</span
-                    > 年於淡江大學人工智慧學系擔任助理教授，現為國立臺灣科技大學智慧製造科技研究所助理教授。研究興趣涵蓋
-                    computer vision、deep learning、multimodal learning、artificial
-                    intelligence of things (AIoT)、robot perception & navigation
-                    與 human-robot interaction。
+                    <span class="font-bold text-navy">Sin-Ye Jhong</span> 於 <Hl year>2024</Hl>
+                    年取得國立成功大學（NCKU）工程科學博士學位。<Hl year>2023</Hl>–<Hl year>2024</Hl>
+                    年間於國立臺灣科技大學（NTUST）智慧電動車研究中心擔任研究員；<Hl year>2024</Hl>
+                    年並在國科會<Hl>千里馬計畫</Hl>支持下，赴南佛羅里達大學（USF）擔任訪問學者。先前於 <Hl year>2025</Hl>
+                    年於淡江大學人工智慧學系擔任助理教授，現為國立臺灣科技大學智慧製造科技研究所助理教授。研究興趣涵蓋 computer vision、deep learning、multimodal
+                    learning、artificial intelligence of things (AIoT)、robot perception & navigation 與
+                    human-robot interaction。
                 </p>
                 <p class="indent-8" data-lang-en>
                     Dr. Jhong's research excellence has been widely recognized.
-                    In <span class="text-blue-600 font-semibold">2025</span>, he
-                    was the recipient of <span class="text-[#d83d70] font-bold"
-                        >four prestigious Best Ph.D. Thesis Awards</span
-                    >, conferred by the IEEE Tainan Section, the IET Taipei
-                    Local Network, the Taiwan Association of Systems Science and
-                    Engineering (中華民國系統學會), and the Taiwan Consumer
-                    Electronics Society (中華民國消費電子學會). He has
-                    established a prolific publication record with <span
-                        class="text-[#d83d70] font-bold">over 15 papers</span
-                    > in top-tier SCI journals, including <span class="italic"
-                        >IEEE Trans. Consumer Electronics</span
-                    >, <span class="italic"
-                        >IEEE Trans. Instrumentation and Measurement</span
-                    >, and <span class="italic"
-                        >ACM Trans. Multimedia Computing, Communications, and
-                        Applications</span
-                    >. His co-authored paper in <span class="italic"
-                        >IEEE MultiMedia</span
-                    > was selected by the IEEE Computer Society Publications
-                    Board as the Winner of the journal's <span
-                        class="text-[#d83d70] font-bold"
-                        >2025 Best Paper Award</span
-                    > — the sole winning paper of the entire year. In addition
-                    to journal publications, Dr. Jhong has received numerous
-                    accolades at international conferences.
-                    His recent achievements in <span
-                        class="text-blue-600 font-semibold">2026</span
-                    > include the <span class="text-[#d83d70] font-bold"
-                        >Best Paper Award</span
-                    > at ITAC, the <span class="text-[#d83d70] font-bold"
-                        >Second Prize Best Paper</span
-                    > at ARIS, the <span class="text-[#d83d70] font-bold"
-                    >Best Presentation Award</span
-                    > at CACS, and the <span class="text-[#d83d70] font-bold"
-                        >Third Prize Best Paper</span
-                    > and <span class="text-[#d83d70] font-bold"
-                        >Second Prize Best Student Paper</span
-                    > at Automation. In <span
-                        class="text-blue-600 font-semibold">2025</span
-                    >, he received the <span class="text-[#d83d70] font-bold"
-                        >Outstanding Presentation Award</span
-                    > at IEEE AVSS, the <span class="text-[#d83d70] font-bold"
-                        >First Prize Best Student Paper</span
-                    > and <span class="text-[#d83d70] font-bold"
-                        >Second Prize Best Paper</span
-                    > at Automation, the <span class="text-[#d83d70] font-bold"
-                        >Second Prize Best Paper</span
-                    > at CACS, and the <span class="text-[#d83d70] font-bold"
-                        >Best Paper Honorable Mention</span
-                    > at ARIS.
+                    In <Hl year>2025</Hl>, he was the recipient of
+                    <Hl>four prestigious Best Ph.D. Thesis Awards</Hl>,
+                    conferred by the IEEE Tainan Section, the IET Taipei Local
+                    Network, the Taiwan Association of Systems Science and
+                    Engineering (中華民國系統學會), and the Taiwan Consumer Electronics
+                    Society (中華民國消費電子學會). He has established a prolific
+                    publication record with <Hl>over 15 papers</Hl> in top-tier
+                    SCI journals, including
+                    <span class="italic">IEEE Trans. Consumer Electronics</span>,
+                    <span class="italic">IEEE Trans. Instrumentation and Measurement</span>,
+                    and
+                    <span class="italic">ACM Trans. Multimedia Computing, Communications, and Applications</span>.
+                    His co-authored paper in
+                    <span class="italic">IEEE MultiMedia</span> was selected by
+                    the IEEE Computer Society Publications Board as the Winner
+                    of the journal's <Hl>2025 Best Paper Award</Hl> — the sole
+                    winning paper of the entire year. In addition to journal
+                    publications, Dr. Jhong has received numerous accolades at
+                    international conferences. His recent achievements in
+                    <Hl year>2026</Hl> include the <Hl>Best Paper Award</Hl> at
+                    ITAC, the <Hl>Second Prize Best Paper</Hl> at ARIS, the
+                    <Hl>Best Presentation Award</Hl> at CACS, and the
+                    <Hl>Third Prize Best Paper</Hl> and
+                    <Hl>Second Prize Best Student Paper</Hl> at Automation. In
+                    <Hl year>2025</Hl>, he received the
+                    <Hl>Outstanding Presentation Award</Hl> at IEEE AVSS, the
+                    <Hl>First Prize Best Student Paper</Hl> and
+                    <Hl>Second Prize Best Paper</Hl> at Automation, the
+                    <Hl>Second Prize Best Paper</Hl> at CACS, and the
+                    <Hl>Best Paper Honorable Mention</Hl> at ARIS.
                 </p>
                 <p class="indent-8" data-lang-zh>
-                    Dr. Jhong 曾獲多項研究獎項。<span
-                        class="text-blue-600 font-semibold">2025</span
-                    > 年榮獲 <span class="text-[#d83d70] font-bold"
-                        >四項最佳博士論文獎</span
-                    >，分別由 IEEE Tainan Section、IET Taipei Local Network、中華民國系統學會（TASSE）與中華民國消費電子學會（TCES）頒授。已於頂尖
-                    SCI 期刊發表 <span class="text-[#d83d70] font-bold"
-                        >逾 15 篇論文</span
-                    >，包括 <span class="italic">IEEE Trans. Consumer Electronics</span
-                    >、<span class="italic"
-                        >IEEE Trans. Instrumentation and Measurement</span
-                    > 與 <span class="italic"
-                        >ACM Trans. Multimedia Computing, Communications, and
-                        Applications</span
-                    >；發表於 <span class="italic">IEEE MultiMedia</span
-                    > 之合著論文更獲 IEEE Computer Society Publications Board
-                    評選為該刊 <span class="text-[#d83d70] font-bold"
-                        >2025 年度最佳論文獎（Winner）</span
-                    >，為全年唯一獲獎論文；並於多個國際會議獲獎，<span
-                        class="text-blue-600 font-semibold">2026</span
-                    > 年榮獲 ITAC 的 <span class="text-[#d83d70] font-bold"
-                        >最佳論文獎</span
-                    >、ARIS 的 <span class="text-[#d83d70] font-bold"
-                        >最佳論文獎第二名</span
-                    >、CACS 的 <span class="text-[#d83d70] font-bold"
-                        >最佳報告獎</span
-                    >，以及 Automation 的 <span class="text-[#d83d70] font-bold"
-                        >最佳論文獎第三名</span
-                    > 與 <span class="text-[#d83d70] font-bold"
-                        >最佳學生論文獎第二名</span
-                    >；<span
-                        class="text-blue-600 font-semibold">2025</span
-                    > 年成果包括 IEEE AVSS 的 <span class="text-[#d83d70] font-bold"
-                        >傑出報告獎</span
-                    >、Automation 的 <span class="text-[#d83d70] font-bold"
-                        >最佳學生論文獎第一名</span
-                    > 與 <span class="text-[#d83d70] font-bold"
-                        >最佳論文獎第二名</span
-                    >、CACS 的 <span class="text-[#d83d70] font-bold"
-                        >最佳論文獎第二名</span
-                    >，以及 ARIS 的 <span class="text-[#d83d70] font-bold"
-                        >最佳論文獎佳作</span
-                    >。
+                    Dr. Jhong 曾獲多項研究獎項。<Hl year>2025</Hl> 年榮獲 <Hl>四項最佳博士論文獎</Hl>，分別由 IEEE Tainan Section、IET
+                    Taipei Local Network、中華民國系統學會（TASSE）與中華民國消費電子學會（TCES）頒授。已於頂尖 SCI 期刊發表 <Hl>逾 15 篇論文</Hl>，包括
+                    <span class="italic">IEEE Trans. Consumer Electronics</span>、<span class="italic">IEEE Trans. Instrumentation and Measurement</span>
+                    與
+                    <span class="italic">ACM Trans. Multimedia Computing, Communications, and Applications</span>；發表於
+                    <span class="italic">IEEE MultiMedia</span> 之合著論文更獲 IEEE Computer Society Publications
+                    Board 評選為該刊 <Hl>2025 年度最佳論文獎（Winner）</Hl>，為全年唯一獲獎論文；並於多個國際會議獲獎，<Hl year>2026</Hl> 年榮獲 ITAC
+                    的 <Hl>最佳論文獎</Hl>、ARIS 的 <Hl>最佳論文獎第二名</Hl>、CACS 的 <Hl>最佳報告獎</Hl>，以及 Automation 的 <Hl>最佳論文獎第三名</Hl> 與 <Hl>最佳學生論文獎第二名</Hl>；<Hl year>2025</Hl>
+                    年成果包括 IEEE AVSS 的 <Hl>傑出報告獎</Hl>、Automation 的 <Hl>最佳學生論文獎第一名</Hl> 與 <Hl>最佳論文獎第二名</Hl>、CACS
+                    的 <Hl>最佳論文獎第二名</Hl>，以及 ARIS 的 <Hl>最佳論文獎佳作</Hl>。
                 </p>
                 <p class="indent-8" data-lang-en>
                     Dedicated to bridging the gap between theoretical research
                     and practical application, Dr. Jhong has guided his research
-                    team to win <span class="text-[#d83d70] font-bold"
-                        >over 30 awards</span
-                    > in major national competitions. These include <span
-                        class="text-[#d83d70] font-bold">top prizes</span
-                    > in the NCHU Capstone Competition for AI Empowerment and Robotics
-                    Applications in Manufacturing (<span
-                        class="text-blue-600 font-semibold">2025</span
-                    >), the International ICT Innovative Services Awards (<span
-                        class="text-blue-600 font-semibold">2025</span
-                    >), the National Electronic Design Creative Competition (<span
-                        class="text-blue-600 font-semibold">2018</span
-                    >–<span class="text-blue-600 font-semibold">2026</span>),
-                    and the Intel® DevCup x OpenVINO™ Toolkit Competition (<span
-                        class="text-blue-600 font-semibold">2021</span
-                    >, <span class="text-blue-600 font-semibold">2022</span>).
-                    He has participated in <span
-                        class="text-[#d83d70] font-bold"
-                        >over 20 industry-academic and NSTC projects</span
-                    >, holding <span class="text-[#d83d70] font-bold"
-                        >2 U.S. patents</span
-                    >, <span class="text-[#d83d70] font-bold"
-                        >10 Taiwan patents</span
-                    >, and <span class="text-[#d83d70] font-bold"
-                        >1 China patent</span
-                    >. He is also an active member of the academic community,
-                    having served as a Session Chair for conferences such as
-                    ARIS, CACS, Automation, and ICCE-TW, and as the Public
-                    Announcement Chair at ICETA 2021, where he was honored
-                    with the <span class="text-[#d83d70] font-bold"
-                        >Best Service Award</span
-                    >.
+                    team to win <Hl>over 30 awards</Hl> in major national
+                    competitions. These include <Hl>top prizes</Hl> in the NCHU
+                    Capstone Competition for AI Empowerment and Robotics
+                    Applications in Manufacturing (<Hl year>2025</Hl>), the
+                    International ICT Innovative Services Awards
+                    (<Hl year>2025</Hl>), the National Electronic Design
+                    Creative Competition
+                    (<Hl year>2018</Hl>–<Hl year>2026</Hl>), and the Intel®
+                    DevCup x OpenVINO™ Toolkit Competition (<Hl year>2021</Hl>,
+                    <Hl year>2022</Hl>). He has participated in
+                    <Hl>over 20 industry-academic and NSTC projects</Hl>,
+                    holding <Hl>2 U.S. patents</Hl>, <Hl>10 Taiwan patents</Hl>,
+                    and <Hl>1 China patent</Hl>. He is also an active member of
+                    the academic community, having served as a Session Chair for
+                    conferences such as ARIS, CACS, Automation, and ICCE-TW, and
+                    as the Public Announcement Chair at ICETA 2021, where he was
+                    honored with the <Hl>Best Service Award</Hl>.
                 </p>
                 <p class="indent-8" data-lang-zh>
-                    Dr. Jhong 致力於銜接理論研究與實務應用，指導研究團隊在重要全國性競賽中獲得 <span
-                        class="text-[#d83d70] font-bold">逾 30 項獎項</span
-                    >，包括 NCHU Capstone Competition for AI Empowerment
-                    and Robotics Applications in Manufacturing（<span
-                        class="text-blue-600 font-semibold">2025</span
-                    >）、International ICT Innovative Services Awards（<span
-                        class="text-blue-600 font-semibold">2025</span
-                    >）、National Electronic Design Creative Competition（<span
-                        class="text-blue-600 font-semibold">2018</span
-                    >–<span class="text-blue-600 font-semibold">2026</span>）與
-                    Intel® DevCup x OpenVINO™ Toolkit Competition（<span
-                        class="text-blue-600 font-semibold">2021</span
-                    >、<span class="text-blue-600 font-semibold">2022</span>）等競賽的 <span
-                        class="text-[#d83d70] font-bold">前三名獎項</span
-                    >。參與 <span class="text-[#d83d70] font-bold"
-                        >逾 20 項產學與國科會計畫</span
-                    >，持有 <span class="text-[#d83d70] font-bold"
-                        >2 項美國專利</span
-                    >、<span class="text-[#d83d70] font-bold">10 項臺灣專利</span
-                    > 與 <span class="text-[#d83d70] font-bold">1 項中國專利</span
-                    >。亦活躍於學術社群，曾於 ARIS、CACS、Automation、ICCE-TW 等會議擔任議程主持人，並於
-                    ICETA 2021 擔任公開宣傳主持人，榮獲 <span class="text-[#d83d70] font-bold"
-                        >最佳服務獎</span
-                    >。
+                    Dr. Jhong 致力於銜接理論研究與實務應用，指導研究團隊在重要全國性競賽中獲得 <Hl>逾 30 項獎項</Hl>，包括 NCHU Capstone Competition
+                    for AI Empowerment and Robotics Applications in
+                    Manufacturing（<Hl year>2025</Hl>）、International ICT Innovative Services
+                    Awards（<Hl year>2025</Hl>）、National Electronic Design Creative
+                    Competition（<Hl year>2018</Hl>–<Hl year>2026</Hl>）與 Intel® DevCup x OpenVINO™ Toolkit
+                    Competition（<Hl year>2021</Hl>、<Hl year>2022</Hl>）等競賽的 <Hl>前三名獎項</Hl>。參與 <Hl>逾 20 項產學與國科會計畫</Hl>，持有
+                    <Hl>2 項美國專利</Hl>、<Hl>10 項臺灣專利</Hl> 與 <Hl>1 項中國專利</Hl>。亦活躍於學術社群，曾於
+                    ARIS、CACS、Automation、ICCE-TW 等會議擔任議程主持人，並於 ICETA 2021 擔任公開宣傳主持人，榮獲 <Hl>最佳服務獎</Hl>。
                 </p>
             </div>
         </div>
     </section>
 
-    <!-- Education -->
     <section class="section-padding bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader title="Education" titleZh="學歷" />
@@ -513,7 +394,6 @@ const jsonLd = {
         </div>
     </section>
 
-    <!-- Work Experience -->
     <section class="section-padding bg-gray-bg">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader title="Work Experience" titleZh="工作經歷" />
@@ -644,1086 +524,165 @@ const jsonLd = {
         </div>
     </section>
 
-    <!-- Professional Activities -->
     <section id="professional-activities" class="section-padding bg-gray-50">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader title="Professional Activities" titleZh="專業服務與學術活動" />
 
             <p class="text-gray-text text-center mb-8 -mt-4">
-                <span data-lang-en
-                    >Contributing to the academic community through editorial
-                    service, conference leadership, invited presentations, and
-                    professional engagement.</span
-                ><span data-lang-zh
-                    >透過期刊編輯服務、會議籌辦、受邀演講與專業參與，持續貢獻於學術社群。</span
-                >
+                <LangText
+                    en="Contributing to the academic community through editorial service, conference leadership, invited presentations, and professional engagement."
+                    zh="透過期刊編輯服務、會議籌辦、受邀演講與專業參與，持續貢獻於學術社群。"
+                />
             </p>
 
-            <!-- Editorial & Reviewer Service (Tabbed Interface) -->
-            <div
-                class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-8"
+            <ServicePanel
+                emoji="📝"
+                title="Editorial & Reviewer Service"
+                titleZh="編輯與審稿服務"
+                subtitle="Editorial and peer-review service for leading academic journals and international conferences"
+                subtitleZh="為頂尖學術期刊與國際會議提供編輯與審稿服務"
             >
-                <div class="p-4 border-b border-gray-100 bg-gray-50">
-                    <h3
-                        class="text-lg font-bold text-primary flex items-center gap-2"
-                    >
-                        <span class="text-xl">📝</span> <span data-lang-en
-                            >Editorial & Reviewer Service</span
-                        ><span data-lang-zh>編輯與審稿服務</span>
-                    </h3>
-                    <p class="text-sm text-gray-500 mt-1">
-                        <span data-lang-en
-                            >Editorial and peer-review service for leading
-                            academic journals and international conferences</span
-                        ><span data-lang-zh
-                            >為頂尖學術期刊與國際會議提供編輯與審稿服務</span
-                        >
-                    </p>
-                </div>
-
-                <!-- Filter Tabs -->
                 <span id="reviewer-journal" class="block scroll-mt-24" aria-hidden="true"></span><span id="reviewer-conference" class="block scroll-mt-24" aria-hidden="true"></span>
-                <div
-                    class="flex flex-wrap gap-2 p-4 border-b border-gray-100"
-                    id="reviewer-filters"
-                >
-                    <button type="button"
-                        class="reviewer-filter-btn active px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-accent text-white shadow-lg shadow-accent/30"
-                        data-filter="journal"
-                        aria-pressed="true"
-                    >
-                        <span data-lang-en>Journal</span><span data-lang-zh
-                            >期刊</span
-                        > <span class="reviewer-count-journal"></span>
-                    </button>
-                    <button type="button"
-                        class="reviewer-filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-gray-100 text-gray-700 hover:bg-gray-200"
-                        data-filter="conference"
-                        aria-pressed="false"
-                    >
-                        <span data-lang-en>Conference</span><span
-                            data-lang-zh>會議</span
-                        > <span class="reviewer-count-conference"></span>
-                    </button>
+                <div class="flex flex-wrap gap-2 p-4 border-b border-gray-100">
+                    {
+                        reviewerTabs.map((tab, i) => (
+                            <>
+                                {" "}
+                                <FilterButton
+                                    hook="reviewer-filter-btn"
+                                    size="sm"
+                                    filter={tab.filter}
+                                    active={i === 0}
+                                    en={tab.en}
+                                    zh={tab.zh}
+                                > <span>({tab.items.length})</span></FilterButton>
+                            </>
+                        ))
+                    }
                 </div>
-
-                <!-- Reviewer List -->
-                <div class="p-4 space-y-2" id="reviewer-list">
-                    <!-- Journal Reviewers -->
-                    <div
-                        class="reviewer-item py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-blue-500 hover:bg-gray-100 transition-colors"
-                        data-category="journal"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> IEEE Transactions on Consumer Electronics
-                            (TCE)</span
-                        >
-                    </div>
-                    <div
-                        class="reviewer-item py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-blue-500 hover:bg-gray-100 transition-colors"
-                        data-category="journal"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> IEEE Transactions on Semiconductor
-                            Manufacturing (TSM)</span
-                        >
-                    </div>
-                    <div
-                        class="reviewer-item py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-blue-500 hover:bg-gray-100 transition-colors"
-                        data-category="journal"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> ACM Transactions on Multimedia Computing,
-                            Communications, and Applications (TOMM)</span
-                        >
-                    </div>
-                    <div
-                        class="reviewer-item py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-blue-500 hover:bg-gray-100 transition-colors"
-                        data-category="journal"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> Journal of Field Robotics (JFR)</span
-                        >
-                    </div>
-                    <div
-                        class="reviewer-item py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-blue-500 hover:bg-gray-100 transition-colors"
-                        data-category="journal"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> International Journal of Intelligent
-                            Systems (IJIS)</span
-                        >
-                    </div>
-                    <div
-                        class="reviewer-item py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-blue-500 hover:bg-gray-100 transition-colors"
-                        data-category="journal"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> Applied Computational Intelligence and
-                            Soft Computing (ACISC)</span
-                        >
-                    </div>
-                    <div
-                        class="reviewer-item py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-blue-500 hover:bg-gray-100 transition-colors"
-                        data-category="journal"
-                    >
-                        <span class="text-gray-700"><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> Sensors</span>
-                    </div>
-                    <div
-                        class="reviewer-item py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-blue-500 hover:bg-gray-100 transition-colors"
-                        data-category="journal"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> Service Oriented Computing and
-                            Applications (SOCA)</span
-                        >
-                    </div>
-                    <div
-                        class="reviewer-item py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-blue-500 hover:bg-gray-100 transition-colors"
-                        data-category="journal"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> Journal of Information Science and
-                            Engineering (JISE)</span
-                        >
-                    </div>
-                    <div
-                        class="reviewer-item py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-blue-500 hover:bg-gray-100 transition-colors"
-                        data-category="journal"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> Sensors and Materials (SM)</span
-                        >
-                    </div>
-                    <div
-                        class="reviewer-item py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-blue-500 hover:bg-gray-100 transition-colors"
-                        data-category="journal"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> Journal of Imaging Science and Technology
-                            (JIST)</span
-                        >
-                    </div>
-
-                    <!-- Conference Reviewers -->
-                    <div
-                        class="reviewer-item hidden py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-teal-500 hover:bg-gray-100 transition-colors"
-                        data-category="conference"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Associate Editor,</span><span data-lang-zh>副主編，</span> IEEE International Conference on
-                            Systems, Man, and Cybernetics (SMC)</span
-                        >
-                    </div>
-                    <div
-                        class="reviewer-item hidden py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-teal-500 hover:bg-gray-100 transition-colors"
-                        data-category="conference"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> IEEE International Conference on
-                            Systems, Man, and Cybernetics (SMC)</span
-                        >
-                    </div>
-                    <div
-                        class="reviewer-item hidden py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-teal-500 hover:bg-gray-100 transition-colors"
-                        data-category="conference"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> IEEE International Conference on Robotics
-                            and Automation (ICRA)</span
-                        >
-                    </div>
-                    <div
-                        class="reviewer-item hidden py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-teal-500 hover:bg-gray-100 transition-colors"
-                        data-category="conference"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> International Conference on Automation
-                            Technology (Automation)</span
-                        >
-                    </div>
-                    <div
-                        class="reviewer-item hidden py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-teal-500 hover:bg-gray-100 transition-colors"
-                        data-category="conference"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> International Automatic Control
-                            Conference (CACS)</span
-                        >
-                    </div>
-                    <div
-                        class="reviewer-item hidden py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-teal-500 hover:bg-gray-100 transition-colors"
-                        data-category="conference"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> IEEE International Conference on Consumer
-                            Electronics – Taiwan (ICCE-TW)</span
-                        >
-                    </div>
-                    <div
-                        class="reviewer-item hidden py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-teal-500 hover:bg-gray-100 transition-colors"
-                        data-category="conference"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> International Symposium on
-                            Intelligent Signal Processing and Communication
-                            Systems (ISPACS)</span
-                        >
-                    </div>
-                    <div
-                        class="reviewer-item hidden py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-teal-500 hover:bg-gray-100 transition-colors"
-                        data-category="conference"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Reviewer,</span><span data-lang-zh>審稿人，</span> IET International Conference on
-                            Engineering Technologies and Applications (ICETA)</span
-                        >
-                    </div>
-                </div>
-            </div>
-
-            <!-- Professional Memberships -->
-            <div
-                class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-8"
-            >
-                <div class="p-4 border-b border-gray-100 bg-gray-50">
-                    <h3
-                        class="text-lg font-bold text-primary flex items-center gap-2"
-                    >
-                        <span class="text-xl">🏛️</span> <span data-lang-en
-                            >Professional Memberships</span
-                        ><span data-lang-zh>學會會員資格</span>
-                    </h3>
-                </div>
-
                 <div class="p-4 space-y-2">
-                    <div
-                        class="py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-indigo-500 hover:bg-gray-100 transition-colors"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Member,</span><span data-lang-zh>會員，</span> IEEE – Institute of Electrical and
-                            Electronics Engineers</span
-                        >
-                    </div>
-                    <div
-                        class="py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-indigo-500 hover:bg-gray-100 transition-colors"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Member,</span><span data-lang-zh>會員，</span> ACM – Association for Computing Machinery</span
-                        >
-                    </div>
-                    <div
-                        class="py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-indigo-500 hover:bg-gray-100 transition-colors"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Life Member,</span><span data-lang-zh>永久會員，</span> CACS – Chinese Automatic Control
-                            Society (中華民國自動控制學會)</span
-                        >
-                    </div>
-                    <div
-                        class="py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-indigo-500 hover:bg-gray-100 transition-colors"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Life Member,</span><span data-lang-zh>永久會員，</span> TASSE – Taiwan Association of Systems
-                            Science and Engineering (中華民國系統學會)</span
-                        >
-                    </div>
-                    <div
-                        class="py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-indigo-500 hover:bg-gray-100 transition-colors"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Life Member,</span><span data-lang-zh>永久會員，</span> CIAE – Chinese Institute of Automation
-                            Engineers (中華民國自動化科技學會)</span
-                        >
-                    </div>
-                    <div
-                        class="py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-indigo-500 hover:bg-gray-100 transition-colors"
-                    >
-                        <span class="text-gray-700"
-                            ><span data-lang-en>Member,</span><span data-lang-zh>會員，</span> TCES – Taiwan Consumer Electronics Society (中華民國消費電子學會)</span
-                        >
-                    </div>
+                    {
+                        reviewerTabs.map((tab, i) =>
+                            tab.items.map((r) => (
+                                <>
+                                    {" "}
+                                    <div
+                                        class:list={[
+                                            "reviewer-item",
+                                            i > 0 && "hidden",
+                                            "py-2 px-3 bg-gray-50 rounded-lg border-l-4",
+                                            tab.border,
+                                            "hover:bg-gray-100 transition-colors",
+                                        ]}
+                                        data-category={tab.filter}
+                                    >
+                                        <span class="text-gray-700"
+                                            ><LangText en={`${r.role},`} zh={`${r.role_zh}，`} /> <LangText
+                                                en={r.venue}
+                                                zh={r.venue_zh}
+                                            /></span
+                                        >
+                                    </div>
+                                </>
+                            )),
+                        )
+                    }
                 </div>
-            </div>
+            </ServicePanel>
 
-            <!-- Service & Engagement (Tabbed Interface) -->
-            <div
-                class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-8"
-            >
-                <div class="p-4 border-b border-gray-100 bg-gray-50">
-                    <h3
-                        class="text-lg font-bold text-primary flex items-center gap-2"
-                    >
-                        <span class="text-xl">🎯</span> <span data-lang-en
-                            >Service & Engagement</span
-                        ><span data-lang-zh>學術服務與參與</span>
-                    </h3>
+            <ServicePanel emoji="🏛️" title="Professional Memberships" titleZh="學會會員資格">
+                <div class="p-4 space-y-2">
+                    {
+                        service.memberships.map((m) => (
+                            <>
+                                {" "}
+                                <div
+                                    class="py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-indigo-500 hover:bg-gray-100 transition-colors"
+                                >
+                                    <span class="text-gray-700"
+                                        ><LangText en={`${m.role},`} zh={`${m.role_zh}，`} /> <LangText
+                                            en={m.org}
+                                            zh={m.org_zh}
+                                        /></span
+                                    >
+                                </div>
+                            </>
+                        ))
+                    }
                 </div>
+            </ServicePanel>
 
-                <!-- Filter Tabs -->
+            <ServicePanel emoji="🎯" title="Service & Engagement" titleZh="學術服務與參與">
                 <span id="pa-thesis" class="block scroll-mt-24" aria-hidden="true"></span><span id="pa-conference" class="block scroll-mt-24" aria-hidden="true"></span><span id="pa-talks" class="block scroll-mt-24" aria-hidden="true"></span>
-                <div
-                    class="flex flex-wrap gap-2 p-4 border-b border-gray-100"
-                    id="pa-filters"
-                >
-                    <button type="button"
-                        class="pa-filter-btn active px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-accent text-white shadow-lg shadow-accent/30"
-                        data-filter="thesis"
-                        aria-pressed="true"
-                    >
-                        <span data-lang-en>Thesis Committee</span><span
-                            data-lang-zh>口試委員</span
-                        ><span class="filter-count"></span>
-                    </button>
-                    <button type="button"
-                        class="pa-filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-gray-100 text-gray-700 hover:bg-gray-200"
-                        data-filter="conference"
-                        aria-pressed="false"
-                    >
-                        <span data-lang-en>Conference Organization</span><span
-                            data-lang-zh>會議籌辦</span
-                        ><span class="filter-count"></span>
-                    </button>
-                    <button type="button"
-                        class="pa-filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-gray-100 text-gray-700 hover:bg-gray-200"
-                        data-filter="talks"
-                        aria-pressed="false"
-                    >
-                        <span data-lang-en>Invited Talks</span><span
-                            data-lang-zh>受邀演講</span
-                        ><span class="filter-count"></span>
-                    </button>
+                <div class="flex flex-wrap gap-2 p-4 border-b border-gray-100">
+                    {
+                        activityTabs.map((tab, i) => (
+                            <>
+                                {" "}
+                                <FilterButton
+                                    hook="pa-filter-btn"
+                                    size="sm"
+                                    filter={tab.filter}
+                                    active={i === 0}
+                                    en={tab.en}
+                                    zh={tab.zh}
+                                    count={tab.items.length}
+                                />
+                            </>
+                        ))
+                    }
                 </div>
-
-                <!-- Activities List -->
-                <div class="p-4 space-y-3" id="pa-list">
-                    <!-- Thesis Committee -->
-                    <div
-                        class="pa-item flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-purple-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="thesis"
-                    >
-                        <span
-                            class="text-purple-600 font-bold text-sm whitespace-nowrap min-w-20"
-                            >2026.10.15</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="text-accent font-semibold"
-                                ><span data-lang-en>Ph.D. Thesis Committee Member</span><span data-lang-zh>博士論文口試委員</span></span
-                            >, <span data-lang-en>Dept. of Electronic and Computer Engineering, National Taiwan University of Science and Technology (NTUST)</span><span data-lang-zh>國立臺灣科技大學 (NTUST) 電子工程系</span></span
-                        >
-                    </div>
-                    <div
-                        class="pa-item flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-purple-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="thesis"
-                    >
-                        <span
-                            class="text-purple-600 font-bold text-sm whitespace-nowrap min-w-20"
-                            >2026.07.23</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="text-accent font-semibold"
-                                ><span data-lang-en>Master's Thesis Committee Member</span><span data-lang-zh>碩士論文口試委員</span></span
-                            >, <span data-lang-en>Dept. of Electronic and Computer Engineering, National Taiwan University of Science and Technology (NTUST)</span><span data-lang-zh>國立臺灣科技大學 (NTUST) 電子工程系</span></span
-                        >
-                    </div>
-                    <div
-                        class="pa-item flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-purple-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="thesis"
-                    >
-                        <span
-                            class="text-purple-600 font-bold text-sm whitespace-nowrap min-w-20"
-                            >2026.07.22</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="text-accent font-semibold"
-                                ><span data-lang-en>Master's Thesis Committee Member</span><span data-lang-zh>碩士論文口試委員</span></span
-                            >, <span data-lang-en>Graduate Institute of Intelligent Manufacturing Technology, National Taiwan University of Science and Technology (NTUST)</span><span data-lang-zh>國立臺灣科技大學 (NTUST) 智慧製造科技研究所</span></span
-                        >
-                    </div>
-                    <div
-                        class="pa-item flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-purple-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="thesis"
-                    >
-                        <span
-                            class="text-purple-600 font-bold text-sm whitespace-nowrap min-w-20"
-                            >2026.06.18</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="text-accent font-semibold"
-                                ><span data-lang-en>Master's Thesis Committee Member</span><span data-lang-zh>碩士論文口試委員</span></span
-                            >, <span data-lang-en>Dept. of Computer Science and Information Engineering, National Ilan University (NIU)</span><span data-lang-zh>國立宜蘭大學 (NIU) 資訊工程學系</span></span
-                        >
-                    </div>
-                    <div
-                        class="pa-item flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-purple-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="thesis"
-                    >
-                        <span
-                            class="text-purple-600 font-bold text-sm whitespace-nowrap min-w-20"
-                            >2025.07.21</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="text-accent font-semibold"
-                                ><span data-lang-en>Master's Thesis Committee Member</span><span data-lang-zh>碩士論文口試委員</span></span
-                            >, <span data-lang-en>Dept. of Electronic and Computer Engineering, National Taiwan University of Science and Technology (NTUST)</span><span data-lang-zh>國立臺灣科技大學 (NTUST) 電子工程系</span></span
-                        >
-                    </div>
-                    <div
-                        class="pa-item flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-purple-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="thesis"
-                    >
-                        <span
-                            class="text-purple-600 font-bold text-sm whitespace-nowrap min-w-20"
-                            >2025.07.09</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="text-accent font-semibold"
-                                ><span data-lang-en>Master's Thesis Committee Member</span><span data-lang-zh>碩士論文口試委員</span></span
-                            >, <span data-lang-en>Dept. of Electronic and Computer Engineering, National Taiwan University of Science and Technology (NTUST)</span><span data-lang-zh>國立臺灣科技大學 (NTUST) 電子工程系</span></span
-                        >
-                    </div>
-                    <div
-                        class="pa-item flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-purple-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="thesis"
-                    >
-                        <span
-                            class="text-purple-600 font-bold text-sm whitespace-nowrap min-w-20"
-                            >2025.07.07</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="text-accent font-semibold"
-                                ><span data-lang-en>Master's Thesis Committee Member</span><span data-lang-zh>碩士論文口試委員</span></span
-                            >, <span data-lang-en>Dept. of Electronic and Computer Engineering, National Taiwan University of Science and Technology (NTUST)</span><span data-lang-zh>國立臺灣科技大學 (NTUST) 電子工程系</span></span
-                        >
-                    </div>
-                    <div
-                        class="pa-item flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-purple-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="thesis"
-                    >
-                        <span
-                            class="text-purple-600 font-bold text-sm whitespace-nowrap min-w-20"
-                            >2025.06.09</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="text-accent font-semibold"
-                                ><span data-lang-en>Master's Thesis Committee Member</span><span data-lang-zh>碩士論文口試委員</span></span
-                            >, <span data-lang-en>Dept. of Computer Science and Information Engineering, National Ilan University (NIU)</span><span data-lang-zh>國立宜蘭大學 (NIU) 資訊工程學系</span></span
-                        >
-                    </div>
-
-                    <!-- Conference Organization -->
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-amber-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="conference"
-                    >
-                        <span
-                            class="text-amber-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2027</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold text-accent"
-                                ><span data-lang-en>Technical Program Chair</span><span data-lang-zh>技術議程主席</span></span
-                            >, IET International Conference on Engineering
-                            Technologies and Applications (ICETA)</span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-amber-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="conference"
-                    >
-                        <span
-                            class="text-amber-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2027</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold text-accent"
-                                ><span data-lang-en>Publication Chair</span><span data-lang-zh>出版主席</span></span
-                            >, International Conference on Mobile Computing
-                            and Ubiquitous Networking (ICMU)</span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-amber-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="conference"
-                    >
-                        <span
-                            class="text-amber-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2026</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold text-accent"
-                                ><span data-lang-en>Special Session Chair</span><span data-lang-zh>特別議程主持人</span></span
-                            >, "Smart System and Its Applications", International
-                            Conference on Automation Technology (Automation)</span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-amber-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="conference"
-                    >
-                        <span
-                            class="text-amber-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2026</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold text-accent"
-                                ><span data-lang-en>Session Chair</span><span data-lang-zh>議程主持人</span></span
-                            >, "Advanced Automation Technologies and Applications",
-                            International Conference on Automation Technology
-                            (Automation)</span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-amber-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="conference"
-                    >
-                        <span
-                            class="text-amber-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2026</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold text-accent"
-                                ><span data-lang-en>Special Session Chair</span><span data-lang-zh>特別議程主持人</span></span
-                            >, "AI, Computer Vision, and Intelligent Analytics",
-                            International Symposium on Intelligent Signal
-                            Processing and Communication Systems (ISPACS)</span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-amber-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="conference"
-                    >
-                        <span
-                            class="text-amber-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2026</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold text-accent"
-                                ><span data-lang-en>Special Session Chair</span><span data-lang-zh>特別議程主持人</span></span
-                            >, "Smart System and Its Applications", International
-                            Automatic Control Conference (CACS)</span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-amber-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="conference"
-                    >
-                        <span
-                            class="text-amber-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2026</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold text-accent"
-                                ><span data-lang-en>Special Session Chair</span><span data-lang-zh>特別議程主持人</span></span
-                            >, "Advanced Multimodal AI and Foundation Models for
-                            Visual Perception and Understanding", Conference on
-                            Computer Vision, Graphics and Image Processing
-                            (CVGIP)</span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-amber-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="conference"
-                    >
-                        <span
-                            class="text-amber-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2026</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold text-accent"
-                                ><span data-lang-en>Special Session Chair</span><span data-lang-zh>特別議程主持人</span></span
-                            >, "Smart System and Its Applications", International
-                            Conference on Advanced Robotics and Intelligent
-                            Systems (ARIS)</span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-amber-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="conference"
-                    >
-                        <span
-                            class="text-amber-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2026</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold text-accent"
-                                ><span data-lang-en>Special Session Chair</span><span data-lang-zh>特別議程主持人</span></span
-                            >, "Smart Systems and Their Applications", IEEE
-                            International Conference on Consumer Electronics –
-                            Taiwan (ICCE-TW)</span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-amber-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="conference"
-                    >
-                        <span
-                            class="text-amber-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2026</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold text-accent"
-                                ><span data-lang-en>Session Chair</span><span data-lang-zh>議程主持人</span></span
-                            >, "Best Paper Award Contest", Information
-                            Technology and Applications Conference (ITAC)</span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-amber-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="conference"
-                    >
-                        <span
-                            class="text-amber-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2025</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold text-accent"
-                                ><span data-lang-en>Special Session Chair</span><span data-lang-zh>特別議程主持人</span></span
-                            >, "Intelligent System and Its Application",
-                            International Conference on Automation Technology
-                            (Automation)</span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-amber-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="conference"
-                    >
-                        <span
-                            class="text-amber-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2025</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold text-accent"
-                                ><span data-lang-en>Special Session Chair</span><span data-lang-zh>特別議程主持人</span></span
-                            >, "Smart Systems and Their Applications", IEEE
-                            International Conference on Consumer Electronics –
-                            Taiwan (ICCE-TW)</span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-amber-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="conference"
-                    >
-                        <span
-                            class="text-amber-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2024</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold text-accent"
-                                ><span data-lang-en>Special Session Chair</span><span data-lang-zh>特別議程主持人</span></span
-                            >, "Intelligent System and Its Application",
-                            International Conference on Automation Technology
-                            (Automation)</span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-amber-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="conference"
-                    >
-                        <span
-                            class="text-amber-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2023</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold text-accent"
-                                ><span data-lang-en>Special Session Chair</span><span data-lang-zh>特別議程主持人</span></span
-                            >, "Advanced Signal Processing in Consumer and
-                            Industrial Electronics", IEEE International
-                            Conference on Consumer Electronics – Taiwan
-                            (ICCE-TW)</span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-amber-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="conference"
-                    >
-                        <span
-                            class="text-amber-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2021</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold text-accent"
-                                ><span data-lang-en>Public Announcement Chair</span><span data-lang-zh>公開宣傳主持人</span></span
-                            >, IET International Conference on Engineering
-                            Technologies and Applications (ICETA) <span
-                                class="text-accent font-medium"
-                                ><span data-lang-en>(Best Service Award)</span><span data-lang-zh>（最佳服務獎）</span></span
-                            ></span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-amber-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="conference"
-                    >
-                        <span
-                            class="text-amber-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2019</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold text-accent"
-                                ><span data-lang-en>Special Session Chair</span><span data-lang-zh>特別議程主持人</span></span
-                            >, "Deep Learning and Its Application",
-                            International Symposium on Intelligent Signal
-                            Processing and Communication Systems (ISPACS)</span
-                        >
-                    </div>
-
-                    <!-- Invited Talks -->
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-rose-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="talks"
-                    >
-                        <span
-                            class="text-rose-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2026</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold"
-                                ><span data-lang-en>"Compounding Research from Sophomore Year:
-                                Choosing the Right Mentor, Planning
-                                Strategically, and Turning Each Step into the
-                                Next Opportunity"</span><span data-lang-zh>「從大二開始複利研究：選對指導教授、策略規劃，讓每一步成為下一個機會的跳板」</span></span
-                            >, <span data-lang-en>College of Electrical Engineering and Computer Science, National Ilan University (NIU)</span><span data-lang-zh>國立宜蘭大學 (NIU) 電機資訊學院</span></span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-rose-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="talks"
-                    >
-                        <span
-                            class="text-rose-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2026</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold"
-                                >"From Perception to Decision: How Generative AI
-                                and AI Agents Are Pioneering the New Era of
-                                Autonomous Driving"</span
-                            >, <span data-lang-en>Dept. of Electronic and Computer Engineering, National Taiwan University of Science and Technology (NTUST)</span><span data-lang-zh>國立臺灣科技大學 (NTUST) 電子工程系</span></span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-rose-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="talks"
-                    >
-                        <span
-                            class="text-rose-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2025</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold"
-                                >"From Perception to Decision: How Generative AI
-                                and AI Agents Are Pioneering the New Era of
-                                Autonomous Driving"</span
-                            >, <span data-lang-en>Dept. of Computer Science and Information Engineering, National Ilan University (NIU)</span><span data-lang-zh>國立宜蘭大學 (NIU) 資訊工程學系</span></span
-                        >
-                    </div>
-                    <a
-                        href="https://www.technice.com.tw/work-place/rd_alternativer_service/164449/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-rose-500 hover:bg-gray-100 transition-all duration-300 group cursor-pointer"
-                        data-category="talks"
-                    >
-                        <span
-                            class="text-rose-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2025</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify">
-                            <span
-                                class="font-semibold group-hover:text-rose-600 group-hover:underline decoration-rose-400 transition-colors"
-                                >"Building Research Capacity during R&D
-                                Substitute Service: Strategies for Early Career
-                                Preparation"</span
-                            >
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke-width="2"
-                                stroke="currentColor"
-                                class="w-4 h-4 text-gray-400 group-hover:text-rose-500 transition-colors inline-block align-text-bottom mx-1"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
-                                ></path>
-                            </svg>, Tech Nice (科技島)
-                        </span>
-                    </a>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-rose-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="talks"
-                    >
-                        <span
-                            class="text-rose-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2025</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold"
-                                >"The Evolution Path and Future Challenges of
-                                Autonomous Driving Technology"</span
-                            >, <span data-lang-en>Dept. of Electrical Engineering, National Ilan University (NIU)</span><span data-lang-zh>國立宜蘭大學 (NIU) 電機工程系</span></span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-rose-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="talks"
-                    >
-                        <span
-                            class="text-rose-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2024</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold"
-                                >"Practical Experience Sharing on Key
-                                Technologies for Autonomous Vehicles"</span
-                            >, <span data-lang-en>Dept. of Electrical Engineering, National Ilan University (NIU)</span><span data-lang-zh>國立宜蘭大學 (NIU) 電機工程系</span></span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-rose-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="talks"
-                    >
-                        <span
-                            class="text-rose-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2023</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold"
-                                >"Efficient Project Thinking Under AI Innovation
-                                Technology"</span
-                            >, <span data-lang-en>Dept. of Electrical Engineering, National Ilan University (NIU)</span><span data-lang-zh>國立宜蘭大學 (NIU) 電機工程系</span></span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-rose-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="talks"
-                    >
-                        <span
-                            class="text-rose-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2021</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold"
-                                >"Python Workshop for Beginners"</span
-                            >, Dept. of Health, Taipei City Government
-                            (臺北市衛生局)</span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-rose-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="talks"
-                    >
-                        <span
-                            class="text-rose-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2020</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold"
-                                >"AI Practices and Applications"</span
-                            >, Directorate General of Budget, Accounting &
-                            Statistics, Executive Yuan (行政院主計總處)</span
-                        >
-                    </div>
-                    <div
-                        class="pa-item hidden flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4 border-l-rose-500 hover:bg-gray-100 transition-all duration-300"
-                        data-category="talks"
-                    >
-                        <span
-                            class="text-rose-600 font-bold text-sm whitespace-nowrap min-w-16"
-                            >2020</span
-                        >
-                        <span class="text-gray-700 flex-1 sm:text-justify"
-                            ><span class="font-semibold"
-                                >"AI Computer Vision in Practice"</span
-                            >, Taiwan Network Information Center (TWNIC;
-                            財團法人台灣網路資訊中心)</span
-                        >
-                    </div>
+                <div class="p-4 space-y-3">
+                    {
+                        activityTabs.map((tab, i) =>
+                            tab.items.map((a) => {
+                                const Tag = a.url ? "a" : "div";
+                                return (
+                                    <>
+                                        {" "}
+                                        <Tag
+                                            href={a.url}
+                                            target={a.url && "_blank"}
+                                            rel={a.url && "noopener noreferrer"}
+                                            class:list={[
+                                                "pa-item",
+                                                i > 0 && "hidden",
+                                                "flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4",
+                                                tab.border,
+                                                "hover:bg-gray-100 transition-all duration-300",
+                                                a.url && "group cursor-pointer",
+                                            ]}
+                                            data-category={tab.filter}
+                                        >
+                                            <span class={tab.date}>{a.date}</span>
+                                            <span class="text-gray-700 flex-1 sm:text-justify"
+                                                >{a.url && " "}<span class:list={[tab.lead, a.url && linkTitle]}
+                                                    ><LangText
+                                                        en={a.title ? `"${a.title}"` : a.role}
+                                                        zh={a.title ? a.title_zh && `「${a.title_zh}」` : a.role_zh}
+                                                    /></span
+                                                >{a.url && <>{" "}<Icon name="external-link-v2" class={linkIcon} /></>}, {a.session && (
+                                                    <LangText en={`"${a.session}", `} zh={a.session_zh && `"${a.session_zh}", `} />
+                                                )}<LangText
+                                                    en={a.venue ?? a.org}
+                                                    zh={a.venue_zh ?? a.org_zh}
+                                                />{a.note && (
+                                                    <>{" "}<span class="text-accent font-medium"
+                                                        ><LangText en={`(${a.note})`} zh={`（${a.note_zh}）`} /></span
+                                                    ></>
+                                                )}{a.url && " "}</span
+                                            >
+                                        </Tag>
+                                    </>
+                                );
+                            }),
+                        )
+                    }
                 </div>
-            </div>
+            </ServicePanel>
         </div>
     </section>
 
-    <script>
-        // Professional Activities Filter (Service & Engagement Section)
-        const paFilterBtns = document.querySelectorAll(".pa-filter-btn");
-        const paItems = document.querySelectorAll(".pa-item");
-
-        // Update counts dynamically
-        function updatePACounts() {
-            const counts: Record<string, number> = {
-                thesis: document.querySelectorAll(
-                    '.pa-item[data-category="thesis"]',
-                ).length,
-                conference: document.querySelectorAll(
-                    '.pa-item[data-category="conference"]',
-                ).length,
-                talks: document.querySelectorAll(
-                    '.pa-item[data-category="talks"]',
-                ).length,
-            };
-
-            // Only update the count span — keep the bilingual .filter-label intact.
-            paFilterBtns.forEach((btn) => {
-                const filter = btn.getAttribute("data-filter");
-                const countEl = btn.querySelector(".filter-count");
-                if (countEl && filter && filter in counts) {
-                    countEl.textContent = ` (${counts[filter]})`;
-                }
-            });
-        }
-        updatePACounts();
-
-        paFilterBtns.forEach((btn) => {
-            btn.addEventListener("click", () => {
-                // Update button styles
-                paFilterBtns.forEach((b) => {
-                    b.classList.remove(
-                        "active",
-                        "bg-accent",
-                        "text-white",
-                        "shadow-lg",
-                        "shadow-accent/30",
-                    );
-                    b.classList.add(
-                        "bg-gray-100",
-                        "text-gray-700",
-                        "hover:bg-gray-200",
-                    );
-                    b.setAttribute("aria-pressed", "false");
-                });
-                btn.classList.add(
-                    "active",
-                    "bg-accent",
-                    "text-white",
-                    "shadow-lg",
-                    "shadow-accent/30",
-                );
-                btn.classList.remove(
-                    "bg-gray-100",
-                    "text-gray-700",
-                    "hover:bg-gray-200",
-                );
-                btn.setAttribute("aria-pressed", "true");
-
-                // Filter items
-                const filter = btn.getAttribute("data-filter");
-                paItems.forEach((item) => {
-                    if (item.getAttribute("data-category") === filter) {
-                        item.classList.remove("hidden");
-                    } else {
-                        item.classList.add("hidden");
-                    }
-                });
-            });
-        });
-    </script>
-
-    <script>
-        // Editorial & Reviewer Service Filter
-        const reviewerFilterBtns = document.querySelectorAll(
-            ".reviewer-filter-btn",
-        );
-        const reviewerItems = document.querySelectorAll(".reviewer-item");
-
-        // Update counts dynamically
-        function updateReviewerCounts() {
-            const journalCount = document.querySelectorAll(
-                '.reviewer-item[data-category="journal"]',
-            ).length;
-            const conferenceCount = document.querySelectorAll(
-                '.reviewer-item[data-category="conference"]',
-            ).length;
-
-            const journalCountEl = document.querySelector(
-                ".reviewer-count-journal",
-            );
-            const conferenceCountEl = document.querySelector(
-                ".reviewer-count-conference",
-            );
-
-            if (journalCountEl)
-                journalCountEl.textContent = `(${journalCount})`;
-            if (conferenceCountEl)
-                conferenceCountEl.textContent = `(${conferenceCount})`;
-        }
-        updateReviewerCounts();
-
-        reviewerFilterBtns.forEach((btn) => {
-            btn.addEventListener("click", () => {
-                // Update button styles
-                reviewerFilterBtns.forEach((b) => {
-                    b.classList.remove(
-                        "active",
-                        "bg-accent",
-                        "text-white",
-                        "shadow-lg",
-                        "shadow-accent/30",
-                    );
-                    b.classList.add(
-                        "bg-gray-100",
-                        "text-gray-700",
-                        "hover:bg-gray-200",
-                    );
-                    b.setAttribute("aria-pressed", "false");
-                });
-                btn.classList.add(
-                    "active",
-                    "bg-accent",
-                    "text-white",
-                    "shadow-lg",
-                    "shadow-accent/30",
-                );
-                btn.classList.remove(
-                    "bg-gray-100",
-                    "text-gray-700",
-                    "hover:bg-gray-200",
-                );
-                btn.setAttribute("aria-pressed", "true");
-
-                // Filter items
-                const filter = btn.getAttribute("data-filter");
-                reviewerItems.forEach((item) => {
-                    if (item.getAttribute("data-category") === filter) {
-                        item.classList.remove("hidden");
-                    } else {
-                        item.classList.add("hidden");
-                    }
-                });
-            });
-        });
-
-        // Wait for both filter scripts and page resources before activating a deep link.
-        function activateActivityHash() {
-            const filters: Record<string, string> = {
-                "#pa-thesis": '.pa-filter-btn[data-filter="thesis"]',
-                "#pa-conference": '.pa-filter-btn[data-filter="conference"]',
-                "#pa-talks": '.pa-filter-btn[data-filter="talks"]',
-                "#reviewer-journal": '.reviewer-filter-btn[data-filter="journal"]',
-                "#reviewer-conference": '.reviewer-filter-btn[data-filter="conference"]',
-            };
-            const selector = filters[window.location.hash];
-            if (!selector) return;
-            document.querySelector<HTMLButtonElement>(selector)?.click();
-            document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "start" });
-        }
-
-        function initActivityHash() {
-            activateActivityHash();
-            window.addEventListener("hashchange", activateActivityHash);
-        }
-
-        if (document.readyState === "complete") {
-            initActivityHash();
-        } else {
-            window.addEventListener("load", initActivityHash, { once: true });
-        }
-    </script>
-
-    <!-- Honors & Awards -->
     <section id="honors" class="section-padding bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader
@@ -1754,257 +713,92 @@ const jsonLd = {
                 >
             </LangBlock>
 
-            <!-- Filter Tabs -->
-            <div
-                class="flex flex-wrap justify-center gap-2 mb-8"
-                id="pi-award-filters"
-            >
-                <button type="button"
-                    class="pi-filter-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-accent text-white shadow-lg shadow-accent/30 cursor-pointer hover:-translate-y-0.5"
-                    data-filter="all"
-                    aria-pressed="true"
-                >
-                    <span class="filter-label"
-                        ><span data-lang-en>All</span><span data-lang-zh
-                            >全部</span
-                        ></span
-                    ><span class="filter-count"> ({sortedAwards.length})</span>
-                </button>
-                <button type="button"
-                    class="pi-filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-gray-100 text-gray-700 hover:bg-gray-200 cursor-pointer hover:-translate-y-0.5 flex items-center gap-1.5"
-                    data-filter="merit"
-                    aria-pressed="false"
-                >
-                    <svg
-                        class="w-4 h-4"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                    >
-                        <path
-                            fill-rule="evenodd"
-                            d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                            clip-rule="evenodd"></path>
-                    </svg>
-                    <span class="filter-label"
-                        ><span data-lang-en>Merit Awards</span><span
-                            data-lang-zh>榮譽獎</span
-                        ></span
-                    ><span class="filter-count"> ({meritAwards.length})</span>
-                </button>
-                <button type="button"
-                    class="pi-filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-gray-100 text-gray-700 hover:bg-gray-200 cursor-pointer hover:-translate-y-0.5 flex items-center gap-1.5"
-                    data-filter="paper"
-                    aria-pressed="false"
-                >
-                    <svg
-                        class="w-4 h-4"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                        ></path>
-                    </svg>
-                    <span class="filter-label"
-                        ><span data-lang-en>Paper Awards</span><span
-                            data-lang-zh>論文獎</span
-                        ></span
-                    ><span class="filter-count"> ({paperAwards.length})</span>
-                </button>
-                <button type="button"
-                    class="pi-filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-gray-100 text-gray-700 hover:bg-gray-200 cursor-pointer hover:-translate-y-0.5 flex items-center gap-1.5"
-                    data-filter="competition"
-                    aria-pressed="false"
-                >
-                    <svg
-                        class="w-4 h-4"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                    >
-                        <path
-                            fill-rule="evenodd"
-                            d="M5 5a3 3 0 015-2.236A3 3 0 0114.83 6H16a2 2 0 110 4h-5V9a1 1 0 10-2 0v1H4a2 2 0 110-4h1.17C5.06 5.687 5 5.35 5 5zm4 1V5a1 1 0 10-1 1h1zm3 0a1 1 0 10-1-1v1h1z"
-                            clip-rule="evenodd"></path>
-                        <path
-                            d="M9 11H3v5a2 2 0 002 2h4v-7zM11 18h4a2 2 0 002-2v-5h-6v7z"
-                        ></path>
-                    </svg>
-                    <span class="filter-label"
-                        ><span data-lang-en>Competition Awards</span><span
-                            data-lang-zh>競賽獎</span
-                        ></span
-                    ><span class="filter-count">
-                        ({competitionAwards.length})</span
-                    >
-                </button>
+            <div class="flex flex-wrap justify-center gap-2 mb-8">
+                <FilterButton
+                    hook="pi-filter-btn"
+                    filter="all"
+                    active
+                    en="All"
+                    zh="全部"
+                    count={sortedAwards.length}
+                    class="cursor-pointer hover:-translate-y-0.5"
+                />
+                {
+                    honorTabs.map((t) => (
+                        <>
+                            {" "}
+                            <FilterButton
+                                hook="pi-filter-btn"
+                                {...t}
+                                class="cursor-pointer hover:-translate-y-0.5 flex items-center gap-1.5"
+                            />
+                        </>
+                    ))
+                }
             </div>
 
-            <!-- Awards List by Year -->
-            <div id="pi-awards-container">
+            <div>
                 {
-                    [...new Set(sortedAwards.map((a) => a.year))].map(
-                        (year) => (
-                            <div
-                                class="pi-year-group mb-12 last:mb-0"
-                                data-year={year}
-                            >
-                                <div class="year-header flex items-center gap-4 mb-6 py-2">
-                                    <div class="text-2xl font-bold text-navy">
-                                        {year}
+                    honorYears.map(({ year, items }) => (
+                        <div class="pi-year-group mb-12 last:mb-0">
+                            <YearHeader
+                                year={year}
+                                count={items.length}
+                                unit={["award", "awards", "個獎項"]}
+                                tag="div"
+                                countClass="pi-year-count"
+                            />
+                            <div class="grid md:grid-cols-2 gap-6">
+                                {items.map((award) => (
+                                    <div class="pi-award-item" data-category={award.category}>
+                                        <AwardCard award={award} variant="pi" />
                                     </div>
-                                    <div class="flex-1 h-px bg-gradient-to-r from-accent/50 to-transparent" />
-                                    <span class="text-sm text-gray-600 font-medium pi-year-count">
-                                        {
-                                            sortedAwards.filter(
-                                                (a) => a.year === year,
-                                            ).length
-                                        }{" "}
-                                        <span data-lang-en>
-                                            {sortedAwards.filter(
-                                                (a) => a.year === year,
-                                            ).length > 1
-                                                ? "awards"
-                                                : "award"}
-                                        </span>
-                                        <span data-lang-zh>個獎項</span>
-                                    </span>
-                                </div>
-                                <div class="grid md:grid-cols-2 gap-6 pi-awards-grid">
-                                    {sortedAwards
-                                        .filter((a) => a.year === year)
-                                        .map((award) => (
-                                            <div
-                                                class="pi-award-item"
-                                                data-category={award.category}
-                                            >
-                                                <AwardCard
-                                                    award={award}
-                                                    variant="pi"
-                                                />
-                                            </div>
-                                        ))}
-                                </div>
+                                ))}
                             </div>
-                        ),
-                    )
+                        </div>
+                    ))
                 }
             </div>
         </div>
     </section>
 
     <script>
-        import { countUnit, onLangChange } from "../scripts/i18n";
+        import { onLangChange } from "../scripts/i18n";
+        import { initFilterTabs, showMatching, updateYearGroups } from "../scripts/filterTabs";
 
-        const piFilterBtns = document.querySelectorAll(".pi-filter-btn");
-        const piYearGroups = document.querySelectorAll(".pi-year-group");
-
-        // Auto-update counts
-        function updateCounts() {
-            const meritCount = document.querySelectorAll(
-                '.pi-award-item[data-category="merit"]',
-            ).length;
-            const paperCount = document.querySelectorAll(
-                '.pi-award-item[data-category="paper"]',
-            ).length;
-            const competitionCount = document.querySelectorAll(
-                '.pi-award-item[data-category="competition"]',
-            ).length;
-            const counts: Record<string, number> = {
-                all: meritCount + paperCount + competitionCount,
-                merit: meritCount,
-                paper: paperCount,
-                competition: competitionCount,
-            };
-
-            // Only update the count span — leave the bilingual .filter-label and
-            // the SVG icon intact (textContent on the whole button would wipe them).
-            piFilterBtns.forEach((btn) => {
-                const filter = btn.getAttribute("data-filter");
-                const countEl = btn.querySelector(".filter-count");
-                if (countEl && filter && filter in counts) {
-                    countEl.textContent = ` (${counts[filter]})`;
-                }
-            });
-        }
-        updateCounts();
-
-        function applyPiFilter(filter: string) {
-            piYearGroups.forEach((group) => {
-                const items = group.querySelectorAll(".pi-award-item");
-                let visibleCount = 0;
-
-                items.forEach((item) => {
-                    if (
-                        filter === "all" ||
-                        item.getAttribute("data-category") === filter
-                    ) {
-                        item.classList.remove("hidden");
-                        visibleCount++;
-                    } else {
-                        item.classList.add("hidden");
-                    }
-                });
-
-                // Update year count in the active language
-                const yearCountEl = group.querySelector(".pi-year-count");
-                if (yearCountEl) {
-                    yearCountEl.textContent = countUnit(
-                        visibleCount,
-                        "award",
-                        "awards",
-                        "個獎項",
-                    );
-                }
-
-                group.classList.toggle("hidden", visibleCount === 0);
-            });
+        // Reviewer and service tabs: one category at a time.
+        for (const group of ["reviewer", "pa"]) {
+            const items = document.querySelectorAll(`.${group}-item`);
+            initFilterTabs(`.${group}-filter-btn`, (filter) => showMatching(items, filter));
         }
 
-        function piCurrentFilter(): string {
-            const active = document.querySelector(".pi-filter-btn.active");
-            return active?.getAttribute("data-filter") || "all";
+        // Honors: filter by category, recount each year in the active language.
+        const honors = document.querySelectorAll(".pi-award-item");
+        function applyHonorsFilter(filter: string) {
+            showMatching(honors, filter);
+            updateYearGroups(".pi-year-group", ".pi-award-item", ".pi-year-count", ["award", "awards", "個獎項"]);
+        }
+        const honorsFilter = initFilterTabs(".pi-filter-btn", applyHonorsFilter);
+        onLangChange(() => applyHonorsFilter(honorsFilter()));
+
+        // Deep links (#pa-talks, #reviewer-journal, ...): once the page has fully
+        // loaded, open the tab and scroll its anchor into view.
+        function activateActivityHash() {
+            const m = location.hash.match(/^#(pa|reviewer)-(\w+)$/);
+            if (!m) return;
+            document.querySelector<HTMLElement>(`.${m[1]}-filter-btn[data-filter="${m[2]}"]`)?.click();
+            document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "start" });
         }
 
-        piFilterBtns.forEach((btn) => {
-            btn.addEventListener("click", () => {
-                piFilterBtns.forEach((b) => {
-                    b.classList.remove(
-                        "active",
-                        "bg-accent",
-                        "text-white",
-                        "shadow-lg",
-                        "shadow-accent/30",
-                    );
-                    b.classList.add(
-                        "bg-gray-100",
-                        "text-gray-700",
-                        "hover:bg-gray-200",
-                    );
-                    b.setAttribute("aria-pressed", "false");
-                });
-                btn.classList.add(
-                    "active",
-                    "bg-accent",
-                    "text-white",
-                    "shadow-lg",
-                    "shadow-accent/30",
-                );
-                btn.classList.remove(
-                    "bg-gray-100",
-                    "text-gray-700",
-                    "hover:bg-gray-200",
-                );
-                btn.setAttribute("aria-pressed", "true");
+        function initActivityHash() {
+            activateActivityHash();
+            window.addEventListener("hashchange", activateActivityHash);
+        }
 
-                applyPiFilter(btn.getAttribute("data-filter") || "all");
-            });
-        });
-
-        // Re-render year counts in the active language (load + langchange).
-        onLangChange(() => applyPiFilter(piCurrentFilter()));
+        if (document.readyState === "complete") {
+            initActivityHash();
+        } else {
+            window.addEventListener("load", initActivityHash, { once: true });
+        }
     </script>
 </BaseLayout>
