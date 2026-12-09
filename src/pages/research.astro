@@ -64,7 +64,7 @@ const themeOf = (id: ResearchPillarKey) => themes[id];
 // /projects/ has no pillar tabs
 const related = (id: ResearchPillarKey) => [
   { href: `/publications/#${id}`, en: "Related publications", zh: "相關論文", n: publications.filter((p) => pillarOf(p.researchArea) === pillars[id]).length },
-  { href: "/projects/", en: "Related projects", zh: "相關計畫", n: projects.filter((p) => p.pillar === id).length },
+  { href: "/projects/", en: "Related projects", zh: "相關計畫", n: projects.filter((p) => pillarOf(p.pillar) === pillars[id]).length },
 ];
 ---
 

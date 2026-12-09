@@ -522,7 +522,7 @@ const jsonLd = {
 					playPromise.catch(() => {
 						// 自動播放失敗（瀏覽器阻擋），改為靜音播放
 						video.muted = true;
-						video.play();
+						video.play().catch(showContent);
 					});
 				}
 

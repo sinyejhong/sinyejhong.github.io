@@ -16,7 +16,7 @@ function coverThumbs() {
     hooks: {
       'astro:config:setup': async ({ logger }) => {
         const covers = new Set(['news', 'engagements', 'gallery', 'awards'].flatMap((name) =>
-          JSON.parse(fs.readFileSync(`src/data/${name}.json`, 'utf8')).map((item) => item.images?.[0])));
+          JSON.parse(fs.readFileSync(`src/data/${name}.json`, 'utf8').replace(/^\uFEFF/, '')).map((item) => item.images?.[0])));
         await Promise.all([...covers].filter((src) => /^\/images\/.*\.(jpe?g|png|webp)$/i.test(src) && !src.includes('..')).map(async (src) => {
           try {
             const from = path.join('public', src);

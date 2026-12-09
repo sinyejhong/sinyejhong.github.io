@@ -668,7 +668,7 @@ const jsonLd = {
                     honorYears.map(({ year, items }) => (
                         <div class="pi-year-group sm:flex gap-6">
                             <h3 class="w-12 shrink-0 mb-2 sm:pt-1.5 text-lg font-bold text-navy">{year}</h3>
-                            <ul class="flex-1 grid gap-1.5 text-sm sm:text-base text-gray-600">
+                            <ul role="list" class="flex-1 grid gap-1.5 text-sm sm:text-base text-gray-600">
                                 {items.map((award) => {
                                     const tab = honorTabs.find((t) => t.filter === award.category)!;
                                     return (
