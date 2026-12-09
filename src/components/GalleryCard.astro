@@ -22,7 +22,7 @@ const {
 } = Astro.props.item;
 const photoCount = images.length;
 if (!photoCount) throw new Error(`GalleryCard (${id}): images must not be empty`);
-const zhTitle = titleZh || title;
+const zhTitle = titleZh?.trim() || title;
 const coverSize = await getImageSize(images[0]);
 const day = date ? dateInfo(date) : null;
 const dialogId = `gallery-${id}`;

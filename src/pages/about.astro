@@ -100,10 +100,10 @@ function byTab<T extends { category: string }, Tab extends { filter: string; req
 ) {
     const checked = entries.map((entry, i) => {
         const where = `service.json ${list}[${i}]`;
-        const tab = tabs.find((t) => t.filter === entry.category);
+        const tab = tabs.find((t) => t.filter === entry?.category);
         if (!tab) {
             const known = tabs.map((t) => t.filter).join(", ");
-            throw new Error(`${where}: unknown category "${entry.category}" (use ${known}) in ${JSON.stringify(entry)}`);
+            throw new Error(`${where}: unknown category "${entry?.category}" (use ${known}) in ${JSON.stringify(entry)}`);
         }
         return checkFields(where, entry, ["category", ...tab.required], tab.optional);
     });

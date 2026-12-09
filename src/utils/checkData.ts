@@ -12,19 +12,24 @@ const blank = (v: unknown) =>
 // Checks one entry and returns a copy without its blank fields, so the pages
 // treat a field of only spaces like one left out (a blank _zh shows the
 // English text). `entry` must fill every `required` field and may also have
-// the `optional` ones; "name[]" is a list of texts. A filled _zh field needs
-// its English field. A field starting with "_" ("_note") is a private note;
-// any other field fails: a misspelt or misplaced field would otherwise just
-// not show.
+// the `optional` ones. A field holds text (an `id` may also be a number);
+// "name[]" is a list of texts and "name{}" a list of entries, which the caller
+// checks with checkList. A filled _zh field needs its English field. A field
+// starting with "_" ("_note") is a private note; any other field fails: a
+// misspelt or misplaced field would otherwise just not show.
 export function checkFields<T extends object>(where: string, entry: T, required: string[], optional: string[] = []): T {
   if (typeof entry !== "object" || entry === null || Array.isArray(entry))
     throw new Error(`${where}: not an entry { … } but ${JSON.stringify(entry)}`);
   const fields = entry as Record<string, unknown>;
-  const name = (f: string) => f.replace("[]", "");
+  const name = (f: string) => f.replace(/\[\]$|\{\}$/, "");
   const req = required.map(name);
   const opt = optional.map(name);
   const absent = req.filter((f) => fields[f] === undefined);
   const empty = req.filter((f) => fields[f] !== undefined && blank(fields[f]));
+  const notText = [...required, ...optional].filter((f) => {
+    const v = fields[f];
+    return name(f) === f && !blank(v) && typeof v !== "string" && !(f === "id" && typeof v === "number");
+  });
   const lists = [...required, ...optional].filter((f) => f.endsWith("[]")).map(name);
   const notList = lists.filter((f) => fields[f] != null && !Array.isArray(fields[f]));
   const emptyItem = lists.filter((f) => {
@@ -39,6 +44,7 @@ export function checkFields<T extends object>(where: string, entry: T, required:
   const problems = [
     absent.length && `missing ${absent.join(", ")}`,
     empty.length && `${empty.join(", ")} ${empty.length > 1 ? "are" : "is"} empty`,
+    ...notText.map((f) => `${f} must be ${f === "id" ? "a number or text" : "text"}`),
     ...notList.map((f) => `${f} is not a list ["…", "…"]`),
     ...emptyItem.map((f) => `${f} has an empty or non-text item`),
     ...noEnglish.map((f) => `${f} is filled but ${f.slice(0, -3)} is not (add ${f.slice(0, -3)})`),
@@ -65,7 +71,7 @@ function once<R>(data: object, check: () => R): R {
   return checked.get(data) as R;
 }
 
-export interface ResearchArea {
+interface ResearchArea {
   id: string;
   title: string;
   title_zh?: string;
@@ -85,7 +91,7 @@ export const checkResearch = (areas: ResearchArea[]) =>
       const area = checkFields(
         where,
         entry,
-        ["id", "title", "overview", "image", "topics"],
+        ["id", "title", "overview", "image", "topics{}"],
         ["title_zh", "overview_zh", "keywords[]"],
       );
       if (!(researchPillarKeys as readonly string[]).includes(area.id))
@@ -134,7 +140,7 @@ export const checkProjects = (projects: Project[]) =>
     );
     const thisMonth = Number(now.year) * 100 + Number(now.month);
     return projects.map((entry, i) => {
-      const where = `projects.json ${blank(entry.id) ? `[${i}]` : `(id=${entry.id})`}`;
+      const where = `projects.json ${blank(entry?.id) ? `[${i}]` : `(id=${entry.id})`}`;
       const project = checkFields(
         where,
         entry,

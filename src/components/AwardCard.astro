@@ -34,7 +34,7 @@ const images = pi ? [] : (award.images ?? []);
 const photoCount = images.length;
 const coverSize = photoCount ? await getImageSize(images[0]) : undefined;
 const dialogId = `award-${id}`;
-const zhTitle = titleZh || title;
+const zhTitle = titleZh?.trim() || title;
 const viewLabel = `View certificate${photoCount > 1 ? "s" : ""} — ${title}`;
 
 // Alt text [en, zh] of certificate i of n; the cover reads like a single one

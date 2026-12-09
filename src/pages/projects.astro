@@ -40,7 +40,7 @@ interface PartnerGroup {
     partners: { name: string; logo: string; url?: string }[];
 }
 const partnerGroups: PartnerGroup[] = partnerData.map((group, i) => ({
-    ...checkFields(`partners.json [${i}]`, group, ["title", "partners"], ["emoji", "title_zh"]),
+    ...checkFields(`partners.json [${i}]`, group, ["title", "partners{}"], ["emoji", "title_zh"]),
     partners: checkList(`partners.json [${i}].partners`, group.partners, ["name", "logo"], ["url"]),
 }));
 const logoSizes = await Promise.all(

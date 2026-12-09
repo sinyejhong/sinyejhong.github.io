@@ -9,15 +9,15 @@ import publications from "../data/publications.json";
 import awards from "../data/awards.json";
 import news from "../data/news.json";
 import engagements from "../data/engagements.json";
-import research from "../data/research.json";
+import researchData from "../data/research.json";
 
 import projects from "../data/projects.json";
 import members from "../data/members.json";
 import { getImageSize } from "../utils/imageSize";
-import { pillars, type PillarKey } from "../utils/pillars";
+import { pillars } from "../utils/pillars";
 import { checkProjects, checkResearch } from "../utils/checkData";
 
-checkResearch(research);
+const research = checkResearch(researchData);
 checkProjects(projects);
 
 const introPhoto = "/images/members/sinyejhong3.jpg";
@@ -378,7 +378,7 @@ const jsonLd = {
 			<div class="grid sm:grid-cols-1 lg:grid-cols-3 gap-6">
 				{
 					research.map((area) => {
-						const p = pillars[area.id as PillarKey];
+						const p = pillars[area.id];
 						return (
 							<a
 								href={p.href}

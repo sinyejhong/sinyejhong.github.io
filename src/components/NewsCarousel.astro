@@ -109,7 +109,7 @@ function highlightText(
 // Localized highlighted HTML: falls back to the English fields when text_zh is
 // missing or empty, so a partially-translated item never blanks out in Chinese.
 function highlightItem(item: NewsItem, lang: "en" | "zh"): string {
-    if (lang === "zh" && item.text_zh) {
+    if (lang === "zh" && item.text_zh?.trim()) {
         return highlightText(
             item.text_zh,
             item.highlights_zh ?? item.highlights,
@@ -296,7 +296,7 @@ const navButtonClass =
                                                 class="news-open-detail self-start inline-flex items-center gap-1 text-sm font-bold text-accent hover:gap-2 transition-all mb-4"
                                                 aria-label={readMore}
                                                 data-i18n-aria-en={readMore}
-                                                data-i18n-aria-zh={`閱讀更多：${(item.text_zh || item.text).slice(0, 40)}`}
+                                                data-i18n-aria-zh={`閱讀更多：${(item.text_zh?.trim() || item.text).slice(0, 40)}`}
                                             >
                                                 <LangText en="Read More" zh="閱讀更多" />
                                                 <Icon name="chevron-right" class="w-4 h-4" />
