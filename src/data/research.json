@@ -1,0 +1,178 @@
+[
+    {
+        "id": "perception",
+        "title": "Resilient Perception & Multimodal Fusion for Autonomous Systems",
+        "title_zh": "面向自主系統的韌性感知與多模態融合",
+        "overview": "Achieving reliable autonomy in complex, dynamic, and unstructured environments. We develop robust perception architectures that function effectively under adverse weather opacity and low-light scenarios. Our strategy relies on multimodal sensor fusion (LiDAR, Radar, Camera, Thermal, DVS) to enhance safety and navigation precision for autonomous vehicles and UAVs.",
+        "overview_zh": "在複雜、動態且非結構化的環境中實現可靠自主性。我們開發在惡劣天候遮蔽與低光環境下仍能有效運作的韌性感知架構，並透過多模態感測器融合（LiDAR、Radar、Camera、Thermal、DVS）提升自動駕駛車輛與 UAV 的安全性與導航精度。",
+        "image": "/images/research/research1.webp",
+        "topics": [
+            {
+                "title": "Multimodal Sensor Fusion",
+                "title_zh": "多模態感測器融合",
+                "description": "Cross-Attention and Spatiotemporal architectures combining Camera, LiDAR, Radar, and Thermal data.",
+                "description_zh": "結合 Camera、LiDAR、Radar 與 Thermal 資料的 Cross-Attention 與時空架構。"
+            },
+            {
+                "title": "All-Weather Perception",
+                "title_zh": "全天候感知",
+                "description": "Robust object detection algorithms designed specifically for rain, fog, and nighttime scenarios.",
+                "description_zh": "專為雨天、霧天與夜間場景設計的穩健物件偵測演算法。"
+            },
+            {
+                "title": "2D/3D Object Detection",
+                "title_zh": "2D/3D 物件偵測",
+                "description": "High-precision 3D localization and tracking systems applied to autonomous driving and V2X.",
+                "description_zh": "應用於自動駕駛與 V2X 的高精度 3D 定位與追蹤系統。"
+            },
+            {
+                "title": "UAV Perception",
+                "title_zh": "UAV 感知",
+                "description": "Efficient Visual Odometry (VO) and small-object detection optimized for drones.",
+                "description_zh": "為 UAV 優化的高效 Visual Odometry（VO）與小目標偵測。"
+            }
+        ],
+        "keywords": [
+            "Radar",
+            "LiDAR",
+            "Nighttime",
+            "Point Cloud",
+            "Sensor Fusion",
+            "Object Tracking",
+            "Visible Camera",
+            "Thermal Camera",
+            "Visual Odometry",
+            "Re-Localization",
+            "Image Segmentation",
+            "Intelligent Vehicles",
+            "Multispectral Imaging",
+            "Autonomous Driving",
+            "2D/3D Object Detection",
+            "Dynamic Vision Sensor (DVS)",
+            "Unmanned Aerial Vehicle (UAV)",
+            "Adverse Weather Conditions",
+            "Vehicle-to-Everything (V2X)",
+            "Advanced Driver Assistance Systems (ADAS)",
+            "Simultaneous Localization and Mapping (SLAM)"
+        ]
+    },
+    {
+        "id": "inspection",
+        "title": "Intelligent Visual Inspection & Human-Centric AIoT",
+        "title_zh": "智慧視覺檢測與以人為本的 AIoT",
+        "overview": "Bridging high-performance algorithms with real-world deployment. We specialize in Industrial Inspection and Healthcare Diagnostics, utilizing lightweight deep learning and domain adaptation to solve data scarcity. Our work in Human-Centric Computing prioritizes trust, privacy, and explainable AI (XAI).",
+        "overview_zh": "將高效能演算法與真實場域部署相連結。我們專注於工業檢測與醫療診斷，運用輕量化 Deep Learning 與領域適應解決資料稀缺問題；以人為本的計算研究則以信任、隱私與可解釋 AI（XAI）為優先考量。",
+        "image": "/images/research/research2.webp",
+        "topics": [
+            {
+                "title": "Smart Diagnostics",
+                "title_zh": "智慧診斷",
+                "description": "Automated inspection for medical imaging (X-ray, dermatology) and industrial manufacturing.",
+                "description_zh": "針對醫學影像（X-ray、皮膚科）與工業製造的自動化檢測。"
+            },
+            {
+                "title": "Edge-Cloud Collaboration",
+                "title_zh": "邊緣雲端協同",
+                "description": "Distributed frameworks optimizing real-time processing and privacy across edge devices.",
+                "description_zh": "跨邊緣裝置優化即時處理與隱私保護的分散式框架。"
+            },
+            {
+                "title": "Biometrics & Security",
+                "title_zh": "生物辨識與資安",
+                "description": "Advanced palm-vein recognition, face anti-spoofing, and robust data hiding techniques.",
+                "description_zh": "進階掌靜脈辨識、人臉防偽，以及穩健的資料隱藏技術。"
+            },
+            {
+                "title": "Generative AI for Defect Detection",
+                "title_zh": "生成式 AI 缺陷檢測",
+                "description": "Using Diffusion Models to synthesize defect samples for few-shot learning in manufacturing.",
+                "description_zh": "利用 Diffusion Models 合成缺陷樣本，用於製造業的 Few-Shot Learning。"
+            }
+        ],
+        "keywords": [
+            "X-ray",
+            "Healthcare",
+            "Microscope",
+            "Data Hiding",
+            "Generative AI",
+            "Industrial Data",
+            "Defect Detection",
+            "Fault Diagnostics",
+            "Scalp Inspection",
+            "Face Recognition",
+            "Fracture Detection",
+            "Smart Manufacturing",
+            "Coffee Bean Defects",
+            "HDR Reconstruction",
+            "Explainable AI (XAI)",
+            "Edge-Cloud Computing",
+            "Skin Type Classification",
+            "Edge-Cloud Collaboration",
+            "Embedded AI Applications",
+            "Medical Image Processing",
+            "Biometric Identification System",
+            "Finger/Palm Vein Recognition",
+            "Infrared Electrical Equipment Images"
+        ]
+    },
+    {
+        "id": "robotics",
+        "title": "Embodied Intelligence & Generative Robotics",
+        "title_zh": "具身智慧與生成式機器人",
+        "overview": "Closing the semantic gap between human instructions and robot actions. By integrating LLMs and VLMs with robotic control, we empower agents to perform natural language navigation, hazard assessment, and multi-agent cooperation in human-centric environments.",
+        "overview_zh": "縮小人類指令與機器人行動之間的語意落差。透過將 LLMs 與 VLMs 整合至機器人控制，我們賦予機器人代理自然語言導航、危險評估以及在以人為本的環境中多代理協作的能力。",
+        "image": "/images/research/research3.webp",
+        "topics": [
+            {
+                "title": "Vision-Language Navigation",
+                "title_zh": "視覺語言導航",
+                "description": "Semantic mapping and path planning based on natural language instructions (VLN).",
+                "description_zh": "基於自然語言指令的語意地圖建構與路徑規劃（VLN）。"
+            },
+            {
+                "title": "VLA Models",
+                "title_zh": "視覺語言動作模型",
+                "description": "End-to-end Vision-Language-Action models mapping inputs directly to robotic control.",
+                "description_zh": "端到端 Vision-Language-Action 模型，將輸入直接映射為機器人控制指令。"
+            },
+            {
+                "title": "Multi-Agent Systems",
+                "title_zh": "多代理系統",
+                "description": "Using LLMs to orchestrate communication and strategy among multiple robotic agents.",
+                "description_zh": "運用 LLMs 協調多個機器人代理間的通訊與策略。"
+            },
+            {
+                "title": "Proactive Safety",
+                "title_zh": "主動安全",
+                "description": "Language-driven reasoning for identifying environmental risks and navigating safely.",
+                "description_zh": "以語言驅動的推理識別環境風險並實現安全導航。"
+            }
+        ],
+        "keywords": [
+            "Robotics",
+            "Path Planning",
+            "Risk Assessment",
+            "Safe Navigation",
+            "Task Allocation",
+            "Semantic Mapping",
+            "Visual Grounding",
+            "Multi-Robot Systems",
+            "Scene Understanding",
+            "End-to-End Control",
+            "Multimodal Learning",
+            "Spatial Reasoning",
+            "Instruction Following",
+            "Semantic Understanding",
+            "Collaborative Planning",
+            "Multi-Agent Cooperation",
+            "Zero-Shot Generalization",
+            "Vision-Language Model (VLM)",
+            "Large Language Model (LLM)",
+            "Vision-Language-Action (VLA)",
+            "Proactive Hazard Awareness",
+            "Human-Robot Interaction (HRI)",
+            "Environmental Adaptability",
+            "Vision-Language Navigation (VLN)"
+        ]
+    }
+]

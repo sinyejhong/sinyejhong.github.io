@@ -2,23 +2,23 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import NewsCarousel from "../components/NewsCarousel.astro";
 import SectionHeader from "../components/SectionHeader.astro";
+import Icon from "../components/Icon.astro";
 import LangText from "../components/i18n/LangText.astro";
 import LangBlock from "../components/i18n/LangBlock.astro";
 import publications from "../data/publications.json";
 import awards from "../data/awards.json";
 import news from "../data/news.json";
 import engagements from "../data/engagements.json";
+import research from "../data/research.json";
 
 import projects from "../data/projects.json";
 import members from "../data/members.json";
 import { getImageSize } from "../utils/imageSize";
+import { pillars, type PillarKey } from "../utils/pillars";
 
 const introPhoto = "/images/members/sinyejhong3.jpg";
 const introPhotoSize = await getImageSize(introPhoto);
 
-// Calculate dynamic counts
-const publicationCount = publications.length;
-const projectsCount = projects.length;
 const membersCount = members.filter(
 	(m) => m.status === "director" || m.status === "current",
 ).length;
@@ -31,7 +31,14 @@ const personalHonorsCount = awards.filter(
 const studentMeritCount = awards.filter(
 	(a) => a.category === "student_merit" && a.year >= 2025,
 ).length;
-const awardsCount = personalHonorsCount + studentMeritCount;
+
+// Key statistics; the count-up script animates each .stat-number to data-target.
+const stats = [
+	{ href: "/publications/", value: publications.length, k: "home.statPublications" },
+	{ href: "/projects/", value: projects.length, k: "home.statProjects" },
+	{ href: "/about/#honors", value: personalHonorsCount + studentMeritCount, k: "home.statAwards" },
+	{ href: "/members/", value: membersCount, k: "home.statMembers" },
+] as const;
 
 // Structured data: website + research organization
 const siteUrl = "https://sinyejhong.github.io";
@@ -71,11 +78,9 @@ const jsonLd = {
 ---
 
 <BaseLayout title="Home" jsonLd={jsonLd}>
-	<!-- Hero Section with Video Background -->
 	<section
 		class="relative h-[80vh] min-h-[600px] flex items-center justify-center overflow-hidden"
 	>
-		<!-- Video Background -->
 		<div class="absolute inset-0">
 			<video
 				id="hero-video"
@@ -88,23 +93,21 @@ const jsonLd = {
 			>
 				<source src="/videos/hero_video.mp4" type="video/mp4" />
 			</video>
-			<!-- Gradient Overlay for better text contrast -->
+			{/* Gradient overlay for text contrast */}
 			<div
 				class="absolute inset-0 bg-gradient-to-b from-navy/40 via-navy/20 to-navy/60"
 			>
 			</div>
 		</div>
 
-		<!-- Hero Content (Hidden initially, shown after video ends) -->
+		{/* Hero content: hidden initially, shown after the video ends (script below) */}
 		<div
 			id="hero-content"
 			class="relative z-10 text-center px-4 max-w-4xl opacity-0 translate-y-8 transition-all duration-700 ease-out"
 		>
-			<!-- Semi-transparent card for content -->
 			<div
 				class="bg-navy/70 backdrop-blur-md rounded-2xl p-8 shadow-2xl border border-white/10"
 			>
-				<!-- Lab Name -->
 				<h1
 					class="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white mb-4"
 					style="text-shadow: 0 2px 8px rgba(0,0,0,0.5);"
@@ -136,26 +139,13 @@ const jsonLd = {
 			</div>
 		</div>
 
-		<!-- Scroll Indicator -->
 		<div
 			class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"
 		>
-			<svg
-				class="w-10 h-10 text-white/80"
-				fill="none"
-				stroke="currentColor"
-				viewBox="0 0 24 24"
-			>
-				<path
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					stroke-width="2"
-					d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-			</svg>
+			<Icon name="arrow-down" class="w-10 h-10 text-white/80" />
 		</div>
 	</section>
 
-	<!-- Lab Introduction -->
 	<section class="section-padding bg-white">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 			<SectionHeader
@@ -166,7 +156,6 @@ const jsonLd = {
 			/>
 
 			<div class="grid lg:grid-cols-2 gap-12 text-lg">
-				<!-- Left Column: Text Content -->
 				<LangBlock
 					class="space-y-6 text-gray-text sm:text-justify leading-relaxed"
 				>
@@ -271,14 +260,11 @@ const jsonLd = {
 					</Fragment>
 				</LangBlock>
 
-				<!-- Right Column: PI Profile & Stats -->
 				<div class="flex flex-col gap-8 justify-between h-full">
-					<!-- PI Profile Card -->
 					<a
 						href="/about/"
-						class="flex flex-col bg-white rounded-[2.5rem] shadow-2xl shadow-gray-200/50 hover:shadow-3xl hover:shadow-accent/20 transition-all duration-300 border border-gray-100/50 group relative overflow-hidden ring-1 ring-gray-50"
+						class="flex flex-col bg-white rounded-[2.5rem] shadow-2xl shadow-gray-200/50 hover:shadow-accent/20 transition-all duration-300 border border-gray-100/50 group relative overflow-hidden ring-1 ring-gray-50"
 					>
-						<!-- Full Width Image Section -->
 						<div class="relative w-full h-80 overflow-hidden">
 							<div class="absolute inset-0 bg-gray-200">
 								<img
@@ -292,13 +278,11 @@ const jsonLd = {
 									style="object-position: center 20%;"
 								/>
 							</div>
-							<!-- Gradient Overlay -->
 							<div
 								class="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent opacity-60"
 							>
 							</div>
 
-							<!-- Director Badge -->
 							<div class="absolute bottom-4 left-4 z-20">
 								<div
 									class="bg-white/90 backdrop-blur-md border border-white/50 text-navy px-4 py-1.5 rounded-full shadow-lg flex items-center gap-2 transform transition-transform duration-300 group-hover:scale-105"
@@ -315,11 +299,9 @@ const jsonLd = {
 							</div>
 						</div>
 
-						<!-- Content Section -->
 						<div
 							class="relative p-6 flex flex-col items-center text-center"
 						>
-							<!-- Decorative BG -->
 							<div
 								class="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"
 							>
@@ -344,96 +326,45 @@ const jsonLd = {
 									class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-gray-50 text-gray-500 text-sm font-bold group-hover:bg-accent group-hover:text-white transition-all duration-300 shadow-sm group-hover:shadow-lg group-hover:-translate-y-0.5"
 								>
 									<LangText k="common.viewFullProfile" />
-									<svg
+									<Icon
+										name="arrow-right"
 										class="w-4 h-4 transition-transform group-hover:translate-x-1"
-										fill="none"
-										stroke="currentColor"
-										viewBox="0 0 24 24"
-									>
-										<path
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											stroke-width="2"
-											d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-									</svg>
+									/>
 								</div>
 							</div>
 						</div>
 					</a>
 
-					<!-- Key Statistics -->
 					<div class="grid grid-cols-2 gap-x-4 gap-y-4">
-						<a
-							href="/publications/"
-							class="p-5 bg-white rounded-2xl text-center card-hover cursor-pointer group block border border-gray-100 shadow-sm hover:shadow-md hover:border-accent/20 transition-all duration-300"
-						>
-							<div
-								class="text-4xl font-heading font-bold text-accent mb-1 stat-number"
-								data-target={publicationCount}
-							>
-								{publicationCount}+
-							</div>
-							<div
-								class="text-sm font-bold text-gray-500 group-hover:text-navy transition-colors uppercase tracking-wider"
-							>
-								<LangText k="home.statPublications" />
-							</div>
-						</a>
-						<a
-							href="/projects/"
-							class="p-5 bg-white rounded-2xl text-center card-hover cursor-pointer group block border border-gray-100 shadow-sm hover:shadow-md hover:border-accent/20 transition-all duration-300"
-						>
-							<div
-								class="text-4xl font-heading font-bold text-accent mb-1 stat-number"
-								data-target={projectsCount}
-							>
-								{projectsCount}+
-							</div>
-							<div
-								class="text-sm font-bold text-gray-500 group-hover:text-navy transition-colors uppercase tracking-wider"
-							>
-								<LangText k="home.statProjects" />
-							</div>
-						</a>
-						<a
-							href="/about/#honors"
-							class="p-5 bg-white rounded-2xl text-center card-hover cursor-pointer group block border border-gray-100 shadow-sm hover:shadow-md hover:border-accent/20 transition-all duration-300"
-						>
-							<div
-								class="text-4xl font-heading font-bold text-accent mb-1 stat-number"
-								data-target={awardsCount}
-							>
-								{awardsCount}+
-							</div>
-							<div
-								class="text-sm font-bold text-gray-500 group-hover:text-navy transition-colors uppercase tracking-wider"
-							>
-								<LangText k="home.statAwards" />
-							</div>
-						</a>
-						<a
-							href="/members/"
-							class="p-5 bg-white rounded-2xl text-center card-hover cursor-pointer group block border border-gray-100 shadow-sm hover:shadow-md hover:border-accent/20 transition-all duration-300"
-						>
-							<div
-								class="text-4xl font-heading font-bold text-accent mb-1 stat-number"
-								data-target={membersCount}
-							>
-								{membersCount}+
-							</div>
-							<div
-								class="text-sm font-bold text-gray-500 group-hover:text-navy transition-colors uppercase tracking-wider"
-							>
-								<LangText k="home.statMembers" />
-							</div>
-						</a>
+						{
+							stats.map((s) => (
+								<>
+									{" "}
+									<a
+										href={s.href}
+										class="p-5 bg-white rounded-2xl text-center card-hover cursor-pointer group block border border-gray-100 shadow-sm hover:shadow-md hover:border-accent/20 transition-all duration-300"
+									>
+										<div
+											class="text-4xl font-heading font-bold text-accent mb-1 stat-number"
+											data-target={s.value}
+										>
+											{s.value}+
+										</div>
+										<div
+											class="text-sm font-bold text-gray-500 group-hover:text-navy transition-colors uppercase tracking-wider"
+										>
+											<LangText k={s.k} />
+										</div>
+									</a>
+								</>
+							))
+						}
 					</div>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- Research Pillars -->
 	<section class="section-padding bg-gray-bg">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 			<SectionHeader
@@ -444,307 +375,69 @@ const jsonLd = {
 			/>
 
 			<div class="grid sm:grid-cols-1 lg:grid-cols-3 gap-6">
-				<a
-					href="/research/#perception"
-					class="group p-6 bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 card-hover relative overflow-hidden border border-gray-100 hover:border-accent/30"
-				>
-					<div
-						class="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-					>
-					</div>
+				{
+					research.map((area) => {
+						const p = pillars[area.id as PillarKey];
+						return (
+							<>
+								{" "}
+								<a
+									href={p.href}
+									class="group p-6 bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 card-hover relative overflow-hidden border border-gray-100 hover:border-accent/30"
+								>
+									<div
+										class="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+									>
+									</div>
 
-					<!-- Watermark Icon -->
-					<div
-						class="absolute -bottom-6 -right-2 w-32 h-32 text-blue-700 opacity-10 group-hover:opacity-30 transition-all duration-500 pointer-events-none transform rotate-12 group-hover:rotate-0 group-hover:scale-110"
-					>
-						<svg
-							fill="none"
-							stroke="currentColor"
-							viewBox="0 0 24 24"
-							class="w-full h-full"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="1.5"
-								d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"
-							></path>
-						</svg>
-					</div>
+									<div
+										class={`absolute -bottom-6 -right-2 w-32 h-32 ${p.text} opacity-10 group-hover:opacity-30 transition-all duration-500 pointer-events-none transform rotate-12 group-hover:rotate-0 group-hover:scale-110`}
+									>
+										<Icon name={p.icon} class="w-full h-full" sw={1.5} classLast />
+									</div>
 
-					<div class="relative z-10 flex flex-col h-full">
-						<div
-							class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center mb-4 text-navy group-hover:text-accent group-hover:scale-110 transition-all duration-300"
-						>
-							<svg
-								class="w-7 h-7"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"
-								></path>
-							</svg>
-						</div>
-						<h3
-							class="text-lg font-semibold text-navy mb-2 group-hover:text-accent transition-colors text-left"
-						>
-							<span data-lang-en
-								>Resilient Perception & Multimodal Fusion for
-								Autonomous Systems</span
-							><span data-lang-zh
-								>面向自主系統的韌性感知與多模態融合</span
-							>
-						</h3>
-						<ul
-							class="text-sm text-gray-text text-left mb-6 flex-grow space-y-1.5 list-none"
-						>
-							<li class="flex items-start gap-2">
-								<span class="text-accent mt-1">•</span>
-								<span data-lang-en>Multimodal Sensor Fusion</span><span data-lang-zh>多模態感測器融合</span>
-							</li>
-							<li class="flex items-start gap-2">
-								<span class="text-accent mt-1">•</span>
-								<span data-lang-en>All-Weather Perception</span><span data-lang-zh>全天候感知</span>
-							</li>
-							<li class="flex items-start gap-2">
-								<span class="text-accent mt-1">•</span>
-								<span data-lang-en>2D/3D Object Detection</span><span data-lang-zh>2D/3D 物件偵測</span>
-							</li>
-							<li class="flex items-start gap-2">
-								<span class="text-accent mt-1">•</span>
-								<span data-lang-en>UAV Perception</span><span data-lang-zh>UAV 感知</span>
-							</li>
-						</ul>
-						<div
-							class="mt-auto flex items-center text-sm font-bold text-accent group-hover:translate-x-1 transition-transform"
-						>
-							<LangText k="common.showMore" />
-							<svg
-								class="w-4 h-4 ml-1"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-							</svg>
-						</div>
-					</div>
-				</a>
-
-				<a
-					href="/research/#inspection"
-					class="group p-6 bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 card-hover relative overflow-hidden border border-gray-100 hover:border-accent/30"
-				>
-					<div
-						class="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-					>
-					</div>
-
-					<!-- Watermark Icon -->
-					<div
-						class="absolute -bottom-6 -right-2 w-32 h-32 text-emerald-700 opacity-10 group-hover:opacity-30 transition-all duration-500 pointer-events-none transform rotate-12 group-hover:rotate-0 group-hover:scale-110"
-					>
-						<svg
-							fill="none"
-							stroke="currentColor"
-							viewBox="0 0 24 24"
-							class="w-full h-full"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="1.5"
-								d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="1.5"
-								d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-							></path>
-						</svg>
-					</div>
-
-					<div class="relative z-10 flex flex-col h-full">
-						<div
-							class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center mb-4 text-navy group-hover:text-accent group-hover:scale-110 transition-all duration-300"
-						>
-							<svg
-								class="w-7 h-7"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-								></path>
-							</svg>
-						</div>
-						<h3
-							class="text-lg font-semibold text-navy mb-2 group-hover:text-accent transition-colors text-left"
-						>
-							<span data-lang-en
-								>Intelligent Visual Inspection & Human-Centric
-								AIoT</span
-							><span data-lang-zh
-								>智慧視覺檢測與以人為本的 AIoT</span
-							>
-						</h3>
-						<ul
-							class="text-sm text-gray-text text-left mb-6 flex-grow space-y-1.5 list-none"
-						>
-							<li class="flex items-start gap-2">
-								<span class="text-accent mt-1">•</span>
-								<span data-lang-en>Smart Diagnostics</span><span data-lang-zh>智慧診斷</span>
-							</li>
-							<li class="flex items-start gap-2">
-								<span class="text-accent mt-1">•</span>
-								<span data-lang-en>Edge-Cloud Collaboration</span><span data-lang-zh>邊緣雲端協同</span>
-							</li>
-							<li class="flex items-start gap-2">
-								<span class="text-accent mt-1">•</span>
-								<span data-lang-en>Biometrics & Security</span><span data-lang-zh>生物辨識與資安</span>
-							</li>
-							<li class="flex items-start gap-2">
-								<span class="text-accent mt-1">•</span>
-								<span data-lang-en>Generative AI for Defect Detection</span><span data-lang-zh>生成式 AI 缺陷檢測</span>
-							</li>
-						</ul>
-						<div
-							class="mt-auto flex items-center text-sm font-bold text-accent group-hover:translate-x-1 transition-transform"
-						>
-							<LangText k="common.showMore" />
-							<svg
-								class="w-4 h-4 ml-1"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-							</svg>
-						</div>
-					</div>
-				</a>
-
-				<a
-					href="/research/#robotics"
-					class="group p-6 bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 card-hover relative overflow-hidden border border-gray-100 hover:border-accent/30"
-				>
-					<!-- Hover Gradient -->
-					<div
-						class="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-					>
-					</div>
-
-					<!-- Watermark Icon -->
-					<div
-						class="absolute -bottom-6 -right-2 w-32 h-32 text-purple-700 opacity-10 group-hover:opacity-30 transition-all duration-500 pointer-events-none transform rotate-12 group-hover:rotate-0 group-hover:scale-110"
-					>
-						<svg
-							fill="none"
-							stroke="currentColor"
-							viewBox="0 0 24 24"
-							class="w-full h-full"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="1.5"
-								d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-							></path>
-						</svg>
-					</div>
-
-					<!-- Content -->
-					<div class="relative z-10 flex flex-col h-full">
-						<div
-							class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center mb-4 text-navy group-hover:text-accent group-hover:scale-110 transition-all duration-300"
-						>
-							<svg
-								class="w-7 h-7"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-								></path>
-							</svg>
-						</div>
-						<h3
-							class="text-lg font-semibold text-navy mb-2 group-hover:text-accent transition-colors text-left"
-						>
-							<span data-lang-en
-								>Embodied Intelligence & Generative Robotics</span
-							><span data-lang-zh>具身智慧與生成式機器人</span>
-						</h3>
-						<ul
-							class="text-sm text-gray-text text-left mb-6 flex-grow space-y-1.5 list-none"
-						>
-							<li class="flex items-start gap-2">
-								<span class="text-accent mt-1">•</span>
-								<span data-lang-en>Vision-Language Navigation</span><span data-lang-zh>視覺語言導航</span>
-							</li>
-							<li class="flex items-start gap-2">
-								<span class="text-accent mt-1">•</span>
-								<span data-lang-en>VLA Models</span><span data-lang-zh>視覺語言動作模型</span>
-							</li>
-							<li class="flex items-start gap-2">
-								<span class="text-accent mt-1">•</span>
-								<span data-lang-en>Multi-Agent Systems</span><span data-lang-zh>多代理系統</span>
-							</li>
-							<li class="flex items-start gap-2">
-								<span class="text-accent mt-1">•</span>
-								<span data-lang-en>Proactive Safety</span><span data-lang-zh>主動安全</span>
-							</li>
-						</ul>
-						<div
-							class="mt-auto flex items-center text-sm font-bold text-accent group-hover:translate-x-1 transition-transform"
-						>
-							<LangText k="common.showMore" />
-							<svg
-								class="w-4 h-4 ml-1"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-							</svg>
-						</div>
-					</div>
-				</a>
+									<div class="relative z-10 flex flex-col h-full">
+										<div
+											class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center mb-4 text-navy group-hover:text-accent group-hover:scale-110 transition-all duration-300"
+										>
+											<Icon name={p.icon} class="w-7 h-7" />
+										</div>
+										<h3
+											class="text-lg font-semibold text-navy mb-2 group-hover:text-accent transition-colors text-left"
+										>
+											<LangText en={area.title} zh={area.title_zh} />
+										</h3>
+										<ul
+											class="text-sm text-gray-text text-left mb-6 flex-grow space-y-1.5 list-none"
+										>
+											{
+												area.topics.map((topic) => (
+													<>
+														{" "}
+														<li class="flex items-start gap-2">
+															<span class="text-accent mt-1">•</span>
+															<LangText en={topic.title} zh={topic.title_zh} />
+														</li>
+													</>
+												))
+											}
+										</ul>
+										<div
+											class="mt-auto flex items-center text-sm font-bold text-accent group-hover:translate-x-1 transition-transform"
+										>
+											<LangText k="common.showMore" />
+											<Icon name="arrow-right" class="w-4 h-4 ml-1" />
+										</div>
+									</div>
+								</a>
+							</>
+						);
+					})
+				}
 			</div>
 		</div>
 	</section>
 
-	<!-- Awards & Highlights -->
 	<NewsCarousel
 		data={news}
 		title="Awards & Highlights"
@@ -755,7 +448,6 @@ const jsonLd = {
 		bg="bg-white"
 	/>
 
-	<!-- Talks & Engagements -->
 	<NewsCarousel
 		data={engagements}
 		title="Talks & Engagements"
@@ -765,24 +457,6 @@ const jsonLd = {
 		idPrefix="engagements"
 		bg="bg-gray-bg"
 	/>
-
-	<style>
-		/* Fade-in-up animation for hero content */
-		@keyframes fadeInUp {
-			from {
-				opacity: 0;
-				transform: translateY(20px);
-			}
-			to {
-				opacity: 1;
-				transform: translateY(0);
-			}
-		}
-
-		.animate-fade-in-up {
-			animation: fadeInUp 0.8s ease-out forwards;
-		}
-	</style>
 
 	<script>
 		// Wait for video to end before showing hero content
