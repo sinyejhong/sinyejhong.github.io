@@ -3,44 +3,41 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import MemberCard from "../components/MemberCard.astro";
 import GalleryCard from "../components/GalleryCard.astro";
+import PageHero from "../components/PageHero.astro";
+import FilterButton from "../components/FilterButton.astro";
+import LangText from "../components/i18n/LangText.astro";
 import members from "../data/members.json";
 import galleryItems from "../data/gallery.json";
 
 const director = members.find((m) => m.status === "director");
 const currentMembers = members.filter((m) => m.status === "current");
+
+// Gallery tabs: filter is a gallery.json category ("all": every item).
+const galleryTabs = [
+    { filter: "all", icon: "view-grid", en: "All", zh: "全部" },
+    { filter: "Activity", icon: "calendar", en: "Activity / Event", zh: "活動 / 事件" },
+    { filter: "Equipment", icon: "cpu", en: "Equipment", zh: "設備" },
+] as const;
 ---
 
 <BaseLayout title="Members" description="Meet the ASI² Lab team at NTUST — director Dr. Sin-Ye Jhong and graduate researchers in resilient perception, industrial AIoT, and embodied intelligence.">
-    <!-- Hero -->
-    <section class="bg-gradient-to-br from-navy to-navy-light text-white py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1
-                class="text-4xl md:text-5xl font-heading font-bold mb-4 text-white"
-            >
-                <span data-lang-en>Our Team</span><span data-lang-zh>研究團隊</span>
-            </h1>
-            <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
-                <span data-lang-en>Meet the researchers and students driving innovation at ASI² Lab</span><span data-lang-zh>認識在 ASI² Lab 推動創新的研究人員與學生</span>
-            </p>
+    <PageHero
+        title="Our Team"
+        titleZh="研究團隊"
+        subtitle="Meet the researchers and students driving innovation at ASI² Lab"
+        subtitleZh="認識在 ASI² Lab 推動創新的研究人員與學生"
+        subtitleClass="mb-8"
+        counter={{
+            value: (director ? 1 : 0) + currentMembers.length,
+            en: "Team Members",
+            zh: "團隊成員",
+        }}
+    >
+        <Fragment slot="note">
+            <LangText en="(Director + Current Members)" zh="（主持人 + 現任成員）" />
+        </Fragment>
+    </PageHero>
 
-            <!-- Team Counter -->
-            <div
-                class="inline-flex items-center gap-3 px-8 py-4 bg-white/10 rounded-2xl backdrop-blur-sm border border-white/20"
-            >
-                <div class="text-5xl font-heading font-bold text-accent">
-                    {(director ? 1 : 0) + currentMembers.length}
-                </div>
-                <div class="text-left">
-                    <div class="text-xl font-semibold"><span data-lang-en>Team Members</span><span data-lang-zh>團隊成員</span></div>
-                    <div class="text-gray-400 text-sm">
-                        <span data-lang-en>(Director + Current Members)</span><span data-lang-zh>（主持人 + 現任成員）</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Director -->
     <section class="section-padding bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader
@@ -58,7 +55,6 @@ const currentMembers = members.filter((m) => m.status === "current");
         </div>
     </section>
 
-    <!-- Current Members -->
     <section class="section-padding bg-gray-bg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader
@@ -80,7 +76,6 @@ const currentMembers = members.filter((m) => m.status === "current");
         </div>
     </section>
 
-    <!-- Lab Gallery -->
     <section class="section-padding bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader
@@ -90,78 +85,23 @@ const currentMembers = members.filter((m) => m.status === "current");
                 subtitleZh="記錄實驗室的活動、事件與研究設備"
             />
 
-            <!-- Category Filter Buttons -->
             <div class="flex flex-wrap justify-center gap-3 mb-8">
-                <button type="button"
-                    id="filter-all"
-                    class="gallery-filter active inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-accent text-white shadow-lg shadow-accent/30"
-                    data-filter="all"
-                    aria-pressed="true"
-                >
-                    <svg
-                        class="w-4 h-4"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
-                        ></path>
-                    </svg>
-                    <span data-lang-en>All</span><span data-lang-zh>全部</span>
-                </button>
-                <button type="button"
-                    id="filter-activity"
-                    class="gallery-filter inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-gray-100 text-gray-700 hover:bg-gray-200"
-                    data-filter="Activity"
-                    aria-pressed="false"
-                >
-                    <svg
-                        class="w-4 h-4"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                        ></path>
-                    </svg>
-                    <span data-lang-en>Activity / Event</span><span data-lang-zh>活動 / 事件</span>
-                </button>
-                <button type="button"
-                    id="filter-equipment"
-                    class="gallery-filter inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-gray-100 text-gray-700 hover:bg-gray-200"
-                    data-filter="Equipment"
-                    aria-pressed="false"
-                >
-                    <svg
-                        class="w-4 h-4"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M9 3v2m6-2v2M9 19v2m6-2v2M3 9h2m14 0h2M3 15h2m14 0h2M9 9h6v6H9V9z"
-                        ></path>
-                    </svg>
-                    <span data-lang-en>Equipment</span><span data-lang-zh>設備</span>
-                </button>
+                {
+                    galleryTabs.map((tab) => (
+                        <>
+                            {" "}
+                            <FilterButton
+                                hook="gallery-filter"
+                                active={tab.filter === "all"}
+                                {...tab}
+                                class="inline-flex items-center gap-1.5"
+                            />
+                        </>
+                    ))
+                }
             </div>
 
-            <!-- Gallery Grid -->
-            <div
-                id="gallery-grid"
-                class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
-            >
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {
                     galleryItems.map((item) => (
                         <div class="gallery-item" data-category={item.category}>
@@ -175,40 +115,14 @@ const currentMembers = members.filter((m) => m.status === "current");
 
     <script>
         import "../scripts/lightbox";
+        import { initFilterTabs, showMatching } from "../scripts/filterTabs";
 
-        // Gallery filter functionality
-        document.addEventListener("DOMContentLoaded", () => {
-            const filterButtons =
-                document.querySelectorAll<HTMLButtonElement>(".gallery-filter");
-            const galleryItems =
-                document.querySelectorAll<HTMLElement>(".gallery-item");
-            const activeClasses = ["active", "bg-accent", "text-white", "shadow-lg", "shadow-accent/30"];
-            const inactiveClasses = ["bg-gray-100", "text-gray-700", "hover:bg-gray-200"];
-
-            filterButtons.forEach((button) => {
-                button.addEventListener("click", () => {
-                    const filter = button.dataset.filter;
-
-                    // Update active button styles
-                    filterButtons.forEach((btn) => {
-                        const isActive = btn === button;
-                        activeClasses.forEach((name) => btn.classList.toggle(name, isActive));
-                        inactiveClasses.forEach((name) => btn.classList.toggle(name, !isActive));
-                        btn.setAttribute("aria-pressed", String(isActive));
-                    });
-
-                    // Filter gallery items
-                    galleryItems.forEach((item) => {
-                        const category = item.dataset.category;
-                        if (filter === "all" || category === filter) {
-                            item.style.display = "block";
-                            item.style.animation = "fadeIn 0.3s ease-out";
-                        } else {
-                            item.style.display = "none";
-                        }
-                    });
-                });
-            });
+        // Gallery filter: the cards shown fade in (keyframes in global.css).
+        const galleryItems = document.querySelectorAll<HTMLElement>(".gallery-item");
+        initFilterTabs(".gallery-filter", (filter) => {
+            for (const item of showMatching(galleryItems, filter)) {
+                item.style.animation = "fadeIn 0.3s ease-out";
+            }
         });
     </script>
 </BaseLayout>

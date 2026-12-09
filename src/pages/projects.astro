@@ -2,176 +2,90 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import PageHero from "../components/PageHero.astro";
+import FilterBar from "../components/FilterBar.astro";
+import FilterButton from "../components/FilterButton.astro";
+import LangText from "../components/i18n/LangText.astro";
 import projects from "../data/projects.json";
+import partnerGroups from "../data/partners.json";
 import { getImageSize } from "../utils/imageSize";
 
-// Helper to calculate status from duration string "YYYY.MM - YYYY.MM"
-const calculateStatus = (duration: string) => {
-    try {
-        const parts = duration.split("-");
-        if (parts.length < 2) return "ongoing";
-
-        const endStr = parts[1].trim(); // e.g. "2025.09" or "Present"
-
-        if (endStr.toLowerCase() === "present") return "ongoing";
-
-        const [year, month] = endStr.split(".").map(Number);
-
-        // Compare YYYY.MM numerically against the current year/month
-        const now = new Date();
-        const currentYear = now.getFullYear();
-        const currentMonth = now.getMonth() + 1; // 1-12
-
-        if (year > currentYear) return "ongoing";
-        if (year === currentYear && month >= currentMonth) return "ongoing";
-
-        return "completed";
-    } catch (e) {
-        return "ongoing"; // Default fallback
-    }
+// duration is "YYYY.MM - YYYY.MM" and its end may be "Present".
+// "YYYY.MM" -> YYYYMM; "Present" comes after every date.
+const ym = (s = "") => {
+    if (s.toLowerCase() === "present") return Number.MAX_SAFE_INTEGER;
+    const [year, month] = s.split(".").map(Number);
+    return (year || 0) * 100 + (month || 0);
 };
 
-const projectsWithStatus = projects.map((p) => ({
-    ...p,
-    status: calculateStatus(p.duration),
-}));
-
-// Sort: by end date (latest first), then by start date (latest first).
-// "Present" counts as the latest possible end date.
-const durationBounds = (duration: string) => {
-    const toNum = (s: string) => {
-        if (!s) return 0;
-        if (s.toLowerCase() === "present") return Number.MAX_SAFE_INTEGER;
-        const [year, month] = s.split(".").map(Number);
-        return (year || 0) * 100 + (month || 0);
-    };
-    const [startStr = "", endStr = ""] = duration
-        .split("-")
-        .map((s) => s.trim());
-    return { start: toNum(startStr), end: toNum(endStr) };
-};
-const sortedProjects = [...projectsWithStatus].sort((a, b) => {
-    const da = durationBounds(a.duration);
-    const db = durationBounds(b.duration);
-    return db.end - da.end || db.start - da.start;
-});
-
-const industryProjects = sortedProjects.filter((p) => p.type === "industry");
-const govProjects = sortedProjects.filter((p) => p.type === "government");
-const universityProjects = sortedProjects.filter(
-    (p) => p.type === "university",
+// A project is ongoing through its last month, counted in Taiwan time
+// whatever the build machine's time zone (CI runs on UTC). Without an end
+// date it counts as ongoing.
+const now = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Taipei", year: "numeric", month: "numeric" })
+        .formatToParts()
+        .map((part) => [part.type, part.value]),
 );
-const ongoingCount = sortedProjects.filter(
-    (p) => p.status === "ongoing",
-).length;
+const thisMonth = ym(`${now.year}.${now.month}`);
+const statusOf = (end?: string): "ongoing" | "completed" =>
+    end === undefined || ym(end) >= thisMonth ? "ongoing" : "completed";
 
-// Partner logos
-const industryLogos = [
-    {
-        name: "AAEON",
-        logo: "/images/Logo/AAEON.png",
-        url: "https://www.aaeon.com",
-    },
-    {
-        name: "MacroHi",
-        logo: "/images/Logo/macrohi.png",
-        url: "https://www.macrohi.com",
-    },
-    {
-        name: "CPC Corporation",
-        logo: "/images/Logo/CPC.png",
-        url: "https://www.cpc.com.tw",
-    },
-    {
-        name: "Novatek",
-        logo: "/images/Logo/novatek.png",
-        url: "https://www.novatek.com.tw",
-    },
-    {
-        name: "ThroughTek",
-        logo: "/images/Logo/ThroughTek.png",
-        url: "https://www.throughtek.com",
-    },
+// Latest end first, then latest start.
+const sortedProjects = projects
+    .map((project) => {
+        const [start, end] = project.duration.split("-").map((s) => s.trim());
+        return { ...project, status: statusOf(end), start: ym(start), end: ym(end) };
+    })
+    .sort((a, b) => b.end - a.end || b.start - a.start);
+
+const typeCount = (type: string) => sortedProjects.filter((p) => p.type === type).length;
+
+const stats = [
+    { value: sortedProjects.length, color: "text-accent", en: "Total Projects", zh: "全部計畫" },
+    { value: sortedProjects.filter((p) => p.status === "ongoing").length, color: "text-green-400", en: "Ongoing", zh: "進行中" },
+    { value: typeCount("industry"), color: "text-orange-400", en: "Industry", zh: "產業" },
+    { value: typeCount("government"), color: "text-cyan-400", en: "Government", zh: "政府機構" },
+    { value: typeCount("university"), color: "text-purple-400", en: "University", zh: "校內" },
 ];
 
-const govLogos = [
-    {
-        name: "ARTC",
-        logo: "/images/Logo/ARTC.png",
-        url: "https://www.artc.org.tw",
-    },
-    {
-        name: "III",
-        logo: "/images/Logo/III.png",
-        url: "https://www.iii.org.tw",
-    },
-    {
-        name: "NSTC",
-        logo: "/images/Logo/NSTC.png",
-        url: "https://www.nstc.gov.tw",
-    },
+// Filter tabs after "All Projects", one per project type.
+const tabs = [
+    { filter: "industry", emoji: "🏭", en: "Industry", zh: "產業" },
+    { filter: "government", emoji: "🏛️", en: "Government / Research Center", zh: "政府機構 / 研究中心" },
+    { filter: "university", emoji: "🎓", en: "University", zh: "校內" },
 ];
 
-const [industryLogoSizes, govLogoSizes] = await Promise.all([
-    Promise.all(industryLogos.map(({ logo }) => getImageSize(logo))),
-    Promise.all(govLogos.map(({ logo }) => getImageSize(logo))),
-]);
+const logoSizes = await Promise.all(
+    partnerGroups.map((group) => Promise.all(group.partners.map((partner) => getImageSize(partner.logo)))),
+);
 ---
 
 <BaseLayout
     title="Projects"
     description="Funded research projects and industry collaborations at ASI² Lab, NTUST — covering AI perception, industrial AIoT, robotics, and autonomous systems."
 >
-    <!-- Hero -->
-    <section class="bg-gradient-to-br from-navy to-navy-light text-white py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1
-                class="text-4xl md:text-5xl font-heading font-bold mb-4 text-white"
-            >
-                <span data-lang-en>Projects</span><span data-lang-zh>計畫</span>
-            </h1>
-            <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
-                <span data-lang-en>Industry collaborations, government-funded and
-                university-funded research initiatives</span><span data-lang-zh>產業合作、政府補助與校內補助研究計畫</span>
-            </p>
-
-            <!-- Stats -->
-            <div class="flex flex-wrap justify-center gap-6">
-                <div class="px-6 py-4 bg-white/10 rounded-2xl backdrop-blur-sm">
-                    <span class="text-4xl font-bold text-accent"
-                        >{sortedProjects.length}</span
-                    >
-                    <div class="text-gray-300 mt-1"><span data-lang-en>Total Projects</span><span data-lang-zh>全部計畫</span></div>
-                </div>
-                <div class="px-6 py-4 bg-white/10 rounded-2xl backdrop-blur-sm">
-                    <span class="text-4xl font-bold text-green-400"
-                        >{ongoingCount}</span
-                    >
-                    <div class="text-gray-300 mt-1"><span data-lang-en>Ongoing</span><span data-lang-zh>進行中</span></div>
-                </div>
-                <div class="px-6 py-4 bg-white/10 rounded-2xl backdrop-blur-sm">
-                    <span class="text-4xl font-bold text-orange-400"
-                        >{industryProjects.length}</span
-                    >
-                    <div class="text-gray-300 mt-1"><span data-lang-en>Industry</span><span data-lang-zh>產業</span></div>
-                </div>
-                <div class="px-6 py-4 bg-white/10 rounded-2xl backdrop-blur-sm">
-                    <span class="text-4xl font-bold text-cyan-400"
-                        >{govProjects.length}</span
-                    >
-                    <div class="text-gray-300 mt-1"><span data-lang-en>Government</span><span data-lang-zh>政府機構</span></div>
-                </div>
-                <div class="px-6 py-4 bg-white/10 rounded-2xl backdrop-blur-sm">
-                    <span class="text-4xl font-bold text-purple-400"
-                        >{universityProjects.length}</span
-                    >
-                    <div class="text-gray-300 mt-1"><span data-lang-en>University</span><span data-lang-zh>校內</span></div>
-                </div>
-            </div>
+    <PageHero
+        title="Projects"
+        titleZh="計畫"
+        subtitle="Industry collaborations, government-funded and university-funded research initiatives"
+        subtitleZh="產業合作、政府補助與校內補助研究計畫"
+        subtitleClass="mb-8"
+    >
+        <div class="flex flex-wrap justify-center gap-6">
+            {
+                stats.map((stat) => (
+                    <>
+                        {" "}
+                        <div class="px-6 py-4 bg-white/10 rounded-2xl backdrop-blur-sm">
+                            <span class:list={["text-4xl font-bold", stat.color]}>{stat.value}</span>
+                            <div class="text-gray-300 mt-1"><LangText en={stat.en} zh={stat.zh} /></div>
+                        </div>
+                    </>
+                ))
+            }
         </div>
-    </section>
+    </PageHero>
 
-    <!-- Logo Wall -->
     <section class="section-padding bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader
@@ -182,117 +96,57 @@ const [industryLogoSizes, govLogoSizes] = await Promise.all([
             />
 
             <div class="grid md:grid-cols-2 gap-12">
-                <div>
-                    <h3
-                        class="text-lg font-semibold text-navy mb-6 flex items-center gap-2"
-                    >
-                        <span class="text-2xl">🏭</span> <span data-lang-en>Industry Partners</span><span data-lang-zh>產業夥伴</span>
-                    </h3>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                        {
-                            industryLogos.map((logo, index) => (
-                                <a
-                                    href={logo.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="group flex items-center justify-center p-4 bg-white border border-gray-100 rounded-xl hover:border-navy/30 hover:shadow-lg hover:shadow-navy/5 transition-all duration-300 aspect-square relative overflow-hidden"
-                                    title={logo.name}
-                                >
-                                    <div class="absolute inset-0 bg-gradient-to-br from-transparent to-gray-50 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                                    <img
-                                        src={logo.logo}
-                                        width={industryLogoSizes[index]?.width}
-                                        height={industryLogoSizes[index]?.height}
-                                        alt={logo.name}
-                                        class="w-full h-full object-contain filter grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100 transform group-hover:scale-110 transition-all duration-500 relative z-10"
-                                    />
-                                </a>
-                            ))
-                        }
-                    </div>
-                </div>
-
-                <div>
-                    <h3
-                        class="text-lg font-semibold text-navy mb-6 flex items-center gap-2"
-                    >
-                        <span class="text-2xl">🏛️</span> <span data-lang-en>Government Agencies / Research Center</span><span data-lang-zh>政府機構 / 研究中心</span>
-                    </h3>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                        {
-                            govLogos.map((logo, index) => (
-                                <a
-                                    href={logo.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="group flex items-center justify-center p-4 bg-white border border-gray-100 rounded-xl hover:border-navy/30 hover:shadow-lg hover:shadow-navy/5 transition-all duration-300 aspect-square relative overflow-hidden"
-                                    title={logo.name}
-                                >
-                                    <div class="absolute inset-0 bg-gradient-to-br from-transparent to-gray-50 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                                    <img
-                                        src={logo.logo}
-                                        width={govLogoSizes[index]?.width}
-                                        height={govLogoSizes[index]?.height}
-                                        alt={logo.name}
-                                        class="w-full h-full object-contain filter grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100 transform group-hover:scale-110 transition-all duration-500 relative z-10"
-                                    />
-                                </a>
-                            ))
-                        }
-                    </div>
-                </div>
+                {
+                    partnerGroups.map((group, i) => (
+                        <>
+                            {" "}
+                            <div>
+                                <h3 class="text-lg font-semibold text-navy mb-6 flex items-center gap-2">
+                                    <span class="text-2xl">{group.emoji}</span> <LangText en={group.title} zh={group.title_zh} />
+                                </h3>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                                    {group.partners.map((partner, j) => (
+                                        <a
+                                            href={partner.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="group flex items-center justify-center p-4 bg-white border border-gray-100 rounded-xl hover:border-navy/30 hover:shadow-lg hover:shadow-navy/5 transition-all duration-300 aspect-square relative overflow-hidden"
+                                            title={partner.name}
+                                        >
+                                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-gray-50 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                                            <img
+                                                src={partner.logo}
+                                                width={logoSizes[i][j]?.width}
+                                                height={logoSizes[i][j]?.height}
+                                                alt={partner.name}
+                                                class="w-full h-full object-contain filter grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100 transform group-hover:scale-110 transition-all duration-500 relative z-10"
+                                            />
+                                        </a>
+                                    ))}
+                                </div>
+                            </div>
+                        </>
+                    ))
+                }
             </div>
         </div>
     </section>
 
-    <!-- Filter Tabs -->
-    <section
-        class="md:sticky top-12 lg:top-14 z-40 bg-white border-b border-gray-border shadow-sm"
-    >
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <div
-                class="flex flex-wrap justify-center gap-2"
-                id="project-filters"
-            >
-                <button type="button"
-                    class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-accent text-white shadow-lg shadow-accent/30"
-                    data-filter="all"
-                    aria-pressed="true"
-                >
-                    <span data-lang-en>All Projects</span><span data-lang-zh>全部計畫</span> ({sortedProjects.length})
-                </button>
-                <button type="button"
-                    class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-gray-100 text-gray-700 hover:bg-gray-200"
-                    data-filter="industry"
-                    aria-pressed="false"
-                >
-                    🏭 <span data-lang-en>Industry</span><span data-lang-zh>產業</span> ({industryProjects.length})
-                </button>
-                <button type="button"
-                    class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-gray-100 text-gray-700 hover:bg-gray-200"
-                    data-filter="government"
-                    aria-pressed="false"
-                >
-                    🏛️ <span data-lang-en>Government / Research Center</span><span data-lang-zh>政府機構 / 研究中心</span> ({govProjects.length})
-                </button>
-                <button type="button"
-                    class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-gray-100 text-gray-700 hover:bg-gray-200"
-                    data-filter="university"
-                    aria-pressed="false"
-                >
-                    🎓 <span data-lang-en>University</span><span data-lang-zh>校內</span> ({universityProjects.length})
-                </button>
-            </div>
-        </div>
-    </section>
+    <FilterBar>
+        <FilterButton hook="filter-btn" filter="all" active en="All Projects" zh="全部計畫" count={sortedProjects.length} />
+        {
+            tabs.map((tab) => (
+                <>
+                    {" "}
+                    <FilterButton hook="filter-btn" {...tab} count={typeCount(tab.filter)} />
+                </>
+            ))
+        }
+    </FilterBar>
 
-    <!-- Projects Grid -->
     <section class="section-padding bg-gray-bg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div
-                class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-                id="projects-list"
-            >
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {
                     sortedProjects.map((project) => (
                         <div class="project-item" data-type={project.type}>
@@ -306,53 +160,8 @@ const [industryLogoSizes, govLogoSizes] = await Promise.all([
 </BaseLayout>
 
 <script>
-    const filterBtns = document.querySelectorAll(".filter-btn");
+    import { initFilterTabs, showMatching } from "../scripts/filterTabs";
+
     const projectItems = document.querySelectorAll(".project-item");
-
-    filterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            // Update active button
-            filterBtns.forEach((b) => {
-                b.classList.remove(
-                    "active",
-                    "bg-accent",
-                    "text-white",
-                    "shadow-lg",
-                    "shadow-accent/30",
-                );
-                b.classList.add(
-                    "bg-gray-100",
-                    "text-gray-700",
-                    "hover:bg-gray-200",
-                );
-                b.setAttribute("aria-pressed", "false");
-            });
-            btn.classList.add(
-                "active",
-                "bg-accent",
-                "text-white",
-                "shadow-lg",
-                "shadow-accent/30",
-            );
-            btn.classList.remove(
-                "bg-gray-100",
-                "text-gray-700",
-                "hover:bg-gray-200",
-            );
-            btn.setAttribute("aria-pressed", "true");
-
-            // Filter items
-            const filter = btn.getAttribute("data-filter");
-            projectItems.forEach((item) => {
-                if (
-                    filter === "all" ||
-                    item.getAttribute("data-type") === filter
-                ) {
-                    item.classList.remove("hidden");
-                } else {
-                    item.classList.add("hidden");
-                }
-            });
-        });
-    });
+    initFilterTabs(".filter-btn", (filter) => showMatching(projectItems, filter, "type"));
 </script>

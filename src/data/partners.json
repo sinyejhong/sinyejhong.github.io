@@ -1,0 +1,56 @@
+[
+    {
+        "emoji": "🏭",
+        "title": "Industry Partners",
+        "title_zh": "產業夥伴",
+        "partners": [
+            {
+                "name": "AAEON",
+                "logo": "/images/Logo/AAEON.png",
+                "url": "https://www.aaeon.com"
+            },
+            {
+                "name": "MacroHi",
+                "logo": "/images/Logo/macrohi.png",
+                "url": "https://www.macrohi.com"
+            },
+            {
+                "name": "CPC Corporation",
+                "logo": "/images/Logo/CPC.png",
+                "url": "https://www.cpc.com.tw"
+            },
+            {
+                "name": "Novatek",
+                "logo": "/images/Logo/novatek.png",
+                "url": "https://www.novatek.com.tw"
+            },
+            {
+                "name": "ThroughTek",
+                "logo": "/images/Logo/ThroughTek.png",
+                "url": "https://www.throughtek.com"
+            }
+        ]
+    },
+    {
+        "emoji": "🏛️",
+        "title": "Government Agencies / Research Center",
+        "title_zh": "政府機構 / 研究中心",
+        "partners": [
+            {
+                "name": "ARTC",
+                "logo": "/images/Logo/ARTC.png",
+                "url": "https://www.artc.org.tw"
+            },
+            {
+                "name": "III",
+                "logo": "/images/Logo/III.png",
+                "url": "https://www.iii.org.tw"
+            },
+            {
+                "name": "NSTC",
+                "logo": "/images/Logo/NSTC.png",
+                "url": "https://www.nstc.gov.tw"
+            }
+        ]
+    }
+]
