@@ -57,9 +57,11 @@ export function initFacets(
     for (const item of items) item.classList.toggle("hidden", !shown.includes(item));
     onUpdate(shown.length);
   }
+  // The hash's tabs; a group it does not name goes back to All (README)
   function fromHash() {
-    for (const name of (location.hash.slice(1) || "all").split("&"))
-      for (const [selector] of groups) document.querySelector<HTMLElement>(`${selector}[data-filter="${CSS.escape(name)}"]`)?.click();
+    const tab = (selector: string, name: string) => document.querySelector<HTMLElement>(`${selector}[data-filter="${CSS.escape(name)}"]`);
+    const hits = groups.map(([selector]) => location.hash.slice(1).split("&").map((name) => tab(selector, name)).find(Boolean));
+    if (!location.hash || hits.some(Boolean)) groups.forEach(([selector], i) => (hits[i] ?? tab(selector, "all"))?.click());
   }
   fromHash();
   addEventListener("hashchange", fromHash);

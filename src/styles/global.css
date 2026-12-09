@@ -90,7 +90,7 @@ html:has([data-section-nav]) {
   scroll-padding-top: 8rem;
 }
 
-html:has(.md\:sticky) {
+html:has(.filter-bar) {
   scroll-padding-top: 8.5rem;
 }
 
@@ -131,7 +131,10 @@ button:focus-visible,
 .section-padding {
   padding-top: 5rem;
   padding-bottom: 5rem;
-  /* an anchor's heading: 1.5rem+ below the bars */
+}
+
+/* an anchor's heading: 1.5rem+ below the bars (with :has(), like their padding) */
+html:has(*) .section-padding {
   scroll-margin-top: -3.5rem;
 }
 
