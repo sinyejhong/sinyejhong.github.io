@@ -187,10 +187,7 @@ const jsonLd = {
             name: "National Taiwan University of Science and Technology",
             alternateName: "NTUST",
         },
-        worksFor: {
-            "@type": "ResearchOrganization",
-            name: "ASI² Lab",
-        },
+        worksFor: { "@id": `${siteUrl}/#organization` },
         sameAs: Object.values(profiles),
     },
 };
@@ -310,7 +307,7 @@ const jsonLd = {
                     Department of Artificial Intelligence at Tamkang University
                     in <Hl year>2025</Hl>. Currently, he is an Assistant
                     Professor with the Graduate Institute of Intelligent
-                    Manufacturing Technology at NTUST. His research interests
+                    Manufacturing Technology (GIMT) at NTUST, where he leads the ASI² Lab. His research interests
                     include computer vision, deep learning, multimodal learning,
                     artificial intelligence of things (AIoT), robot perception &
                     navigation, and human-robot interaction.
@@ -318,11 +315,11 @@ const jsonLd = {
                 <p data-lang-zh>
                     <span class="font-bold text-navy">Sin-Ye Jhong</span> 於 <Hl year>2024</Hl>
                     年取得國立成功大學（NCKU）工程科學博士學位。<Hl year>2023</Hl>–<Hl year>2024</Hl>
-                    年間於國立臺灣科技大學（NTUST）智慧電動車研究中心擔任研究員；<Hl year>2024</Hl>
+                    年間於國立臺灣科技大學（NTUST）智慧電動車（SEV）研究中心擔任研究員；<Hl year>2024</Hl>
                     年並在國科會<Hl>千里馬計畫</Hl>支持下，赴南佛羅里達大學（USF）擔任訪問學者。先前於 <Hl year>2025</Hl>
-                    年於淡江大學人工智慧學系擔任助理教授，現為國立臺灣科技大學智慧製造科技研究所助理教授。研究興趣涵蓋 computer vision、deep learning、multimodal
-                    learning、artificial intelligence of things (AIoT)、robot perception & navigation 與
-                    human-robot interaction。
+                    年任淡江大學人工智慧學系助理教授，現為國立臺灣科技大學智慧製造科技研究所助理教授，並主持 ASI² Lab。研究興趣涵蓋 Computer Vision、Deep Learning、Multimodal
+                    Learning、Artificial Intelligence of Things (AIoT)、Robot Perception & Navigation 與
+                    Human-Robot Interaction。
                 </p>
                 <p class="indent-8" data-lang-en>
                     Dr. Jhong's research excellence has been widely recognized.
@@ -352,22 +349,21 @@ const jsonLd = {
                     <Hl>Second Prize Best Student Paper</Hl> at Automation. In
                     <Hl year>2025</Hl>, he received the
                     <Hl>Outstanding Presentation Award</Hl> at IEEE AVSS, the
-                    <Hl>First Prize Best Student Paper</Hl> and
-                    <Hl>Second Prize Best Paper</Hl> at Automation, the
+                    <Hl>Best Paper Honorable Mention</Hl> at ARIS, the
                     <Hl>Second Prize Best Paper</Hl> at CACS, and the
-                    <Hl>Best Paper Honorable Mention</Hl> at ARIS.
+                    <Hl>First Prize Best Student Paper</Hl> and
+                    <Hl>Second Prize Best Paper</Hl> at Automation.
                 </p>
                 <p class="indent-8" data-lang-zh>
-                    Dr. Jhong 曾獲多項研究獎項。<Hl year>2025</Hl> 年榮獲 <Hl>四項最佳博士論文獎</Hl>，分別由 IEEE Tainan Section、IET
-                    Taipei Local Network、中華民國系統學會（TASSE）與中華民國消費電子學會（TCES）頒授。已於頂尖 SCI 期刊發表 <Hl>逾 15 篇論文</Hl>，包括
+                    Dr. Jhong 曾獲多項研究獎項。<Hl year>2025</Hl> 年榮獲<Hl>四項最佳博士論文獎</Hl>，分別由 IEEE Tainan Section、IET
+                    Taipei Local Network、中華民國系統學會（TASSE）與中華民國消費電子學會（TCES）頒授。已於頂尖 SCI 期刊發表<Hl>逾 15 篇論文</Hl>，包括
                     <span class="italic">IEEE Trans. Consumer Electronics</span>、<span class="italic">IEEE Trans. Instrumentation and Measurement</span>
                     與
                     <span class="italic">ACM Trans. Multimedia Computing, Communications, and Applications</span>；發表於
                     <span class="italic">IEEE MultiMedia</span> 之合著論文更獲 IEEE Computer Society Publications
                     Board 評選為該刊 <Hl>2025 年度最佳論文獎（Winner）</Hl>，為全年唯一獲獎論文；並於多個國際會議獲獎，<Hl year>2026</Hl> 年榮獲 ITAC
-                    的 <Hl>最佳論文獎</Hl>、ARIS 的 <Hl>最佳論文獎第二名</Hl>、CACS 的 <Hl>最佳報告獎</Hl>，以及 Automation 的 <Hl>最佳論文獎第三名</Hl> 與 <Hl>最佳學生論文獎第二名</Hl>；<Hl year>2025</Hl>
-                    年成果包括 IEEE AVSS 的 <Hl>傑出報告獎</Hl>、Automation 的 <Hl>最佳學生論文獎第一名</Hl> 與 <Hl>最佳論文獎第二名</Hl>、CACS
-                    的 <Hl>最佳論文獎第二名</Hl>，以及 ARIS 的 <Hl>最佳論文獎佳作</Hl>。
+                    的<Hl>最佳論文獎</Hl>、ARIS 的<Hl>最佳論文獎第二名</Hl>、CACS 的<Hl>最佳報告獎</Hl>，以及 Automation 的<Hl>最佳論文獎第三名</Hl>與<Hl>最佳學生論文獎第二名</Hl>；<Hl year>2025</Hl>
+                    年成果包括 IEEE AVSS 的<Hl>傑出報告獎</Hl>、ARIS 的<Hl>最佳論文獎佳作</Hl>、CACS 的<Hl>最佳論文獎第二名</Hl>，以及 Automation 的<Hl>最佳學生論文獎第一名</Hl>與<Hl>最佳論文獎第二名</Hl>。
                 </p>
                 <p class="indent-8" data-lang-en>
                     Dedicated to bridging the gap between theoretical research
@@ -391,14 +387,10 @@ const jsonLd = {
                     honored with the <Hl>Best Service Award</Hl>.
                 </p>
                 <p class="indent-8" data-lang-zh>
-                    Dr. Jhong 致力於銜接理論研究與實務應用，指導研究團隊在重要全國性競賽中獲得 <Hl>逾 30 項獎項</Hl>，包括 NCHU Capstone Competition
-                    for AI Empowerment and Robotics Applications in
-                    Manufacturing（<Hl year>2025</Hl>）、International ICT Innovative Services
-                    Awards（<Hl year>2025</Hl>）、National Electronic Design Creative
-                    Competition（<Hl year>2018</Hl>–<Hl year>2026</Hl>）與 Intel® DevCup x OpenVINO™ Toolkit
-                    Competition（<Hl year>2021</Hl>、<Hl year>2022</Hl>）等競賽的 <Hl>前三名獎項</Hl>。參與 <Hl>逾 20 項產學與國科會計畫</Hl>，持有
-                    <Hl>2 項美國專利</Hl>、<Hl>10 項臺灣專利</Hl> 與 <Hl>1 項中國專利</Hl>。亦活躍於學術社群，曾於
-                    ARIS、CACS、Automation、ICCE-TW 等會議擔任議程主持人，並於 ICETA 2021 擔任公開宣傳主持人，榮獲 <Hl>最佳服務獎</Hl>。
+                    Dr. Jhong 致力於銜接理論研究與實務應用，指導研究團隊在重要全國性競賽中獲得<Hl>逾 30 項獎項</Hl>，包括 AI賦能與機器人於智慧製造應用專題實作競賽（<Hl year>2025</Hl>）、資訊應用服務創新競賽（<Hl year>2025</Hl>）、全國電子設計創意競賽（<Hl year>2018</Hl>–<Hl year>2026</Hl>）與 Intel® DevCup x OpenVINO™ Toolkit
+                    Competition（<Hl year>2021</Hl>、<Hl year>2022</Hl>）等競賽的<Hl>前三名獎項</Hl>。參與<Hl>逾 20 項產學與國科會計畫</Hl>，持有
+                    <Hl>2 項美國專利</Hl>、<Hl>10 項臺灣專利</Hl>與 <Hl>1 項中國專利</Hl>。亦活躍於學術社群，曾於
+                    ARIS、CACS、Automation、ICCE-TW 等會議擔任議程主持人，並於 ICETA 2021 擔任公開宣傳主持人，榮獲<Hl>最佳服務獎</Hl>。
                 </p>
             </div>
         </div>
@@ -545,7 +537,7 @@ const jsonLd = {
                     organizationZh="南佛羅里達大學 (USF)"
                     organizationUrl="https://www.usf.edu/"
                     period="2024"
-                    location="Tampa, Florida, USA"
+                    location="Tampa, FL, USA"
                     locationZh="美國佛羅里達州坦帕"
                     department="Department of Electrical Engineering"
                     departmentZh="電機工程學系"
@@ -590,7 +582,7 @@ const jsonLd = {
             <p class="text-gray-text text-center mb-8 -mt-4">
                 <LangText
                     en="Contributing to the academic community through editorial service, conference leadership, invited presentations, and professional engagement."
-                    zh="透過期刊編輯服務、會議籌辦、受邀演講與專業參與，持續貢獻於學術社群。"
+                    zh="透過編輯服務、會議籌辦、受邀演講與專業參與，持續貢獻於學術社群。"
                 />
             </p>
 
@@ -631,7 +623,7 @@ const jsonLd = {
                                     data-category={tab.filter}
                                 >
                                     <span class="text-gray-700"
-                                        ><LangText en={`${r.role},`} zh={r.role_zh && `${r.role_zh}，`} /> <LangText
+                                        ><LangText en={`${r.role}, `} zh={r.role_zh && `${r.role_zh}，`} /><LangText
                                             en={r.venue}
                                             zh={r.venue_zh}
                                         /></span
@@ -651,7 +643,7 @@ const jsonLd = {
                                 class="py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-indigo-500 hover:bg-gray-100 transition-colors"
                             >
                                 <span class="text-gray-700"
-                                    ><LangText en={`${m.role},`} zh={m.role_zh && `${m.role_zh}，`} /> <LangText
+                                    ><LangText en={`${m.role}, `} zh={m.role_zh && `${m.role_zh}，`} /><LangText
                                         en={m.org}
                                         zh={m.org_zh}
                                     /></span
@@ -708,15 +700,15 @@ const jsonLd = {
                                                     en={talk ? `"${a.title}"` : a.role!}
                                                     zh={talk ? a.title_zh && `「${a.title_zh}」` : a.role_zh}
                                                 /></span
-                                            >{a.url && <>{" "}<Icon name="external-link-v2" class={linkIcon} /></>}, {a.session && (
-                                                <LangText en={`"${a.session}", `} zh={a.session_zh && `"${a.session_zh}", `} />
+                                            >{a.url && <>{" "}<Icon name="external-link-v2" class={linkIcon} /></>}<LangText en=", " zh="，" />{a.session && (
+                                                <LangText en={`"${a.session}", `} zh={`"${a.session_zh ?? a.session}"，`} />
                                             )}<LangText
                                                 en={venue ? a.venue! : a.org!}
                                                 zh={venue ? a.venue_zh : a.org_zh}
                                             />{a.note && (
-                                                <>{" "}<span class="text-accent font-medium"
-                                                    ><LangText en={`(${a.note})`} zh={a.note_zh && `（${a.note_zh}）`} /></span
-                                                ></>
+                                                <span class="text-accent font-medium"
+                                                    ><LangText en={` (${a.note})`} zh={a.note_zh && `（${a.note_zh}）`} /></span
+                                                >
                                             )}</span
                                         >
                                     </Tag>
@@ -741,8 +733,8 @@ const jsonLd = {
                     >Recognition of Dr. Jhong's individual academic excellence, research
                     contributions, and achievements as a researcher.
                     <br class="hidden sm:block" />
-                    For lab team achievements and student competition wins, please
-                    visit <a
+                    Lab team and student awards, with certificates, are also
+                    listed on <a
                         href="/awards/"
                         class="text-accent hover:underline font-medium"
                         >Lab & Student Awards</a
@@ -751,7 +743,7 @@ const jsonLd = {
                 <Fragment slot="zh"
                     >實驗室主持人在學術成就、研究貢獻與研究表現上獲得的個人榮譽。
                     <br class="hidden sm:block" />
-                    實驗室團隊成就與學生競賽獲獎，請見 <a
+                    實驗室團隊與學生獲獎（含獎狀）另見<a
                         href="/awards/"
                         class="text-accent hover:underline font-medium"
                         >實驗室與學生獲獎</a
@@ -783,7 +775,7 @@ const jsonLd = {
                             <YearHeader
                                 year={year}
                                 count={items.length}
-                                unit={["award", "awards", "個獎項"]}
+                                unit={["award", "awards", "項"]}
                                 tag="div"
                                 countClass="pi-year-count"
                             />
@@ -815,7 +807,7 @@ const jsonLd = {
         const honors = document.querySelectorAll(".pi-award-item");
         function applyHonorsFilter(filter: string) {
             showMatching(honors, filter);
-            updateYearGroups(".pi-year-group", ".pi-award-item", ".pi-year-count", ["award", "awards", "個獎項"]);
+            updateYearGroups(".pi-year-group", ".pi-award-item", ".pi-year-count", ["award", "awards", "項"]);
         }
         const honorsFilter = initFilterTabs(".pi-filter-btn", applyHonorsFilter);
         onLangChange(() => applyHonorsFilter(honorsFilter()));
