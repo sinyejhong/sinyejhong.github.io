@@ -8,10 +8,12 @@ import LangBlock from "../components/i18n/LangBlock.astro";
 import { contact } from "../i18n/ui";
 import { getImageSize } from "../utils/imageSize";
 
-// A 640 px copy of Logo2.png sized for this watermark (Logo2.png itself is also
+// A 1024 px copy of Logo2.png sized for this watermark (Logo2.png itself is also
 // the lab logo of the home page JSON-LD, a gallery cover and a news image).
 const watermarkLogo = "/images/Logo2-watermark.png";
 const watermarkLogoSize = await getImageSize(watermarkLogo);
+
+const mapSrc = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1051.3250612295649!2d121.50709557020976!3d24.981232821866893!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346802694c303d77%3A0x806bf2c0d4f5b471!2z6I-v5aSP56eR5oqA5aSn5a24!5e0!3m2!1szh-TW!2stw!4v1780908288763!5m2!1szh-TW!2stw";
 
 const gradientText = "text-transparent bg-clip-text bg-gradient-to-r from-accent-light to-rose-400";
 
@@ -253,8 +255,9 @@ const requirements = [
                     <div
                         class="aspect-[4/3] bg-gray-100 rounded-xl overflow-hidden border border-gray-100 shadow-inner"
                     >
+                        <noscript><iframe src={mapSrc} class="w-full h-full border-0" title="Lab Location Map"></iframe></noscript>
                         <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1051.3250612295649!2d121.50709557020976!3d24.981232821866893!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346802694c303d77%3A0x806bf2c0d4f5b471!2z6I-v5aSP56eR5oqA5aSn5a24!5e0!3m2!1szh-TW!2stw!4v1780908288763!5m2!1szh-TW!2stw"
+                            data-src={mapSrc}
                             class="w-full h-full border-0"
                             allowfullscreen=""
                             loading="lazy"
@@ -401,3 +404,19 @@ const requirements = [
         </div>
     </section>
 </BaseLayout>
+
+<script>
+    // The map loads once it nears the viewport: with loading="lazy" alone, phones
+    // fetch about 1.8 MB of Google Maps scripts while showing the first screen.
+    const map = document.querySelector<HTMLIFrameElement>("iframe[data-src]")!;
+    const load = () => (map.src = map.dataset.src!);
+    if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                io.disconnect();
+                load();
+            }
+        }, { rootMargin: "300px" });
+        io.observe(map);
+    } else load();
+</script>

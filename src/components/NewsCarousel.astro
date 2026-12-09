@@ -36,8 +36,9 @@ const { data, title, titleZh, subtitle, subtitleZh, idPrefix, bg } = Astro.props
 // Config: 3 items per page for a "Grid" feel
 const itemsPerPage = 3;
 const totalPages = Math.ceil(data.length / itemsPerPage);
-// Pages 1-2 are what the auto-cycle shows. Covers of later pages wait in data-src
-// (src is a 1×1 transparent GIF) until the page is shown or about to be; see the script.
+// Covers of the first eagerPages pages load with the page, and the auto-cycle shows
+// only these pages (the script reads data-eager-pages). Covers of later pages wait in
+// data-src (src is a 1×1 transparent GIF) until the page is shown or about to be.
 const eagerPages = 2;
 const blankGif = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const imageSizes = await Promise.all(
@@ -124,7 +125,7 @@ const navButtonClass =
     "w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/95 backdrop-blur-sm shadow-md border-2 border-gray-200/80 flex items-center justify-center text-navy hover:bg-accent hover:text-white hover:border-accent hover:shadow-xl hover:scale-110 active:scale-95 transition-all duration-300 disabled:opacity-30 disabled:hover:bg-white disabled:hover:text-navy disabled:hover:scale-100 cursor-pointer";
 ---
 
-<section class:list={["section-padding", bg]} data-carousel-id={idPrefix} data-total-pages={totalPages}>
+<section class:list={["section-padding", bg]} data-carousel-id={idPrefix} data-total-pages={totalPages} data-eager-pages={eagerPages}>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row items-center md:items-end justify-between mb-10 gap-4">
             {/* Left spacer: balances the controls so the title stays centred */}
@@ -560,9 +561,9 @@ const navButtonClass =
             });
         });
 
-        // Auto-cycle (first 2 pages only)
+        // Auto-cycle: only the pages whose covers load with the page (eagerPages in the frontmatter)
         const AUTO_CYCLE_INTERVAL = 10000;
-        const AUTO_CYCLE_MAX_PAGE = 1;
+        const AUTO_CYCLE_MAX_PAGE = Math.min(Number(root.dataset.eagerPages), totalPages) - 1;
         let autoPlayTimer: ReturnType<typeof setInterval> | null = null;
         let hovering = container.matches(":hover");
         let focusWithin = root.contains(document.activeElement);
