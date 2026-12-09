@@ -7,7 +7,9 @@ import LangText from "../components/i18n/LangText.astro";
 import LangBlock from "../components/i18n/LangBlock.astro";
 import { getImageSize } from "../utils/imageSize";
 
-const watermarkLogo = "/images/Logo2.png";
+// A 640 px copy of Logo2.png sized for this watermark (Logo2.png itself is also
+// the lab logo of the home page JSON-LD, a gallery cover and a news image).
+const watermarkLogo = "/images/Logo2-watermark.png";
 const watermarkLogoSize = await getImageSize(watermarkLogo);
 
 const gradientText = "text-transparent bg-clip-text bg-gradient-to-r from-accent-light to-rose-400";
