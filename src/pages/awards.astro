@@ -42,7 +42,9 @@ const years = [...new Set(sortedAwards.map((a) => a.year))];
             noteZh: "（2025 - 至今）",
         }}
     >
-        <LangBlock as="p" class="text-gray-400 max-w-2xl mx-auto mb-8">
+        {/* max-w-[22rem]: on phones the text wraps the same in the fallback font as in Inter,
+            so the page does not jump when the font arrives */}
+        <LangBlock as="p" class="text-gray-400 max-w-[22rem] sm:max-w-2xl mx-auto mb-8">
             <Fragment slot="en">
                 Competition wins and recognitions achieved by ASI² Lab members.
                 For the PI's personal academic honors, visit
