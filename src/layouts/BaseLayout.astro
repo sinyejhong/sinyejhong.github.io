@@ -9,6 +9,7 @@ interface Props {
 }
 
 import "../styles/global.css";
+import Icon from "../components/Icon.astro";
 import LangText from "../components/i18n/LangText.astro";
 import LangBlock from "../components/i18n/LangBlock.astro";
 import LanguageToggle from "../components/i18n/LanguageToggle.astro";
@@ -39,14 +40,18 @@ const navItems: { href: string; key: UIKey }[] = [
   { href: "/joinus/", key: "nav.joinus" },
 ];
 
+// An item is active on its own page and on any page below it.
 const normalizePath = (pathname: string) => pathname.replace(/\/+$/, "") || "/";
 const currentPath = normalizePath(Astro.url.pathname);
-
-function isActiveNav(href: string) {
-  const itemPath = normalizePath(href);
-  return currentPath === itemPath ||
+const nav = navItems.map((item) => {
+  const itemPath = normalizePath(item.href);
+  const active = currentPath === itemPath ||
     (itemPath !== "/" && currentPath.startsWith(`${itemPath}/`));
-}
+  return { ...item, active };
+});
+// Footer Quick Links: navItems in three columns of three. In the markup the
+// " " strings keep the whitespace the hand-written lists had between elements.
+const footerColumns = [navItems.slice(0, 3), navItems.slice(3, 6), navItems.slice(6)];
 
 // Canonical URL (absolute, anchored to config `site`) — matches the URLs
 // emitted in sitemap-0.xml so Google sees a consistent canonical signal.
@@ -61,8 +66,8 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- i18n: set language before paint to avoid FOUC. Self-contained (no
-         imports allowed in is:inline); mirrors src/i18n/config.ts. -->
+    {/* i18n: set language before paint to avoid FOUC. Self-contained (no
+        imports allowed in is:inline); mirrors src/i18n/config.ts. */}
     <script is:inline>
       (() => {
         try {
@@ -89,18 +94,15 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonicalURL} />}
 
-    <!-- Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Color scheme -->
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#101b39" />
 
     <title>{fullTitle}</title>
 
-    <!-- Open Graph -->
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="ASI² Lab — NTUST" />
     <meta property="og:title" content={fullTitle} />
@@ -110,7 +112,6 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
     <meta property="og:image:alt" content="ASI² Lab, NTUST" />
     <meta property="og:locale" content="en_US" />
 
-    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -127,8 +128,8 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Loaded here (not via CSS @import) so the font CSS fetch starts in
-         parallel with the main stylesheet instead of after it. -->
+    {/* Loaded here (not via CSS @import) so the font CSS fetch starts in
+        parallel with the main stylesheet instead of after it. */}
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
@@ -140,13 +141,11 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-navy focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg"
       ><LangText k="ui.skipToContent" /></a
     >
-    <!-- Header -->
     <header
       class="sticky top-0 z-50 bg-white border-b border-gray-border shadow-sm"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-12 lg:h-14">
-          <!-- Logo -->
           <a href="/" class="flex items-center">
             <img
               src={navLogoSrc}
@@ -157,18 +156,17 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
             />
           </a>
 
-          <!-- Right cluster: nav + language toggle + mobile menu -->
+          {/* Right cluster: desktop nav + language toggle + mobile menu button */}
           <div class="flex items-center gap-1">
-            <!-- Desktop Navigation -->
             <nav class="hidden xl:flex items-center gap-1" aria-label="Main navigation" data-i18n-aria-en="Main navigation" data-i18n-aria-zh="主要導覽">
               {
-                navItems.map((item) => (
+                nav.map((item) => (
                   <a
                     href={item.href}
-                    aria-current={isActiveNav(item.href) ? "page" : undefined}
+                    aria-current={item.active ? "page" : undefined}
                     class:list={[
                       "px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-200",
-                      isActiveNav(item.href)
+                      item.active
                         ? "text-accent bg-accent/10"
                         : "text-navy hover:text-accent hover:bg-gray-bg",
                     ]}
@@ -179,10 +177,8 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
               }
             </nav>
 
-            <!-- Language Toggle (visible on desktop + mobile) -->
             <LanguageToggle />
 
-            <!-- Mobile Menu Button -->
             <button
               type="button"
               id="mobile-menu-btn"
@@ -193,24 +189,12 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
               aria-controls="mobile-menu"
               aria-expanded="false"
             >
-              <svg
-                class="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M4 6h16M4 12h16M4 18h16"></path>
-              </svg>
+              <Icon name="menu" class="w-6 h-6" />
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Mobile Navigation -->
       <nav
         id="mobile-menu"
         class="hidden xl:hidden border-t border-gray-border bg-white max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain"
@@ -220,13 +204,13 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
       >
         <div class="px-4 py-3 space-y-1">
           {
-            navItems.map((item) => (
+            nav.map((item) => (
               <a
                 href={item.href}
-                aria-current={isActiveNav(item.href) ? "page" : undefined}
+                aria-current={item.active ? "page" : undefined}
                 class:list={[
                   "block px-4 py-2 text-sm font-medium rounded-lg transition-colors",
-                  isActiveNav(item.href)
+                  item.active
                     ? "text-accent bg-accent/10"
                     : "text-navy hover:text-accent hover:bg-gray-bg",
                 ]}
@@ -239,16 +223,13 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
       </nav>
     </header>
 
-    <!-- Main Content -->
     <main id="main-content" class="flex-1 focus:outline-none" tabindex="-1">
       <slot />
     </main>
 
-    <!-- Footer -->
     <footer class="bg-navy text-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div class="flex flex-col md:flex-row md:justify-center gap-8">
-          <!-- Lab Info -->
           <div>
             <div class="flex items-center gap-3 h-7 mb-3">
               <div
@@ -267,50 +248,30 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
             </div>
           </div>
 
-          <!-- Quick Links -->
           <div>
             <h3 class="font-heading font-semibold text-lg mb-4">
               <LangText k="footer.quickLinks" />
             </h3>
             <div class="flex gap-8 text-sm text-gray-300">
-              <ul class="space-y-2">
-                <li><a href="/" class="hover:text-accent transition-colors"><LangText k="nav.home" /></a></li>
-                <li><a href="/about/" class="hover:text-accent transition-colors"><LangText k="nav.about" /></a></li>
-                <li><a href="/research/" class="hover:text-accent transition-colors"><LangText k="nav.research" /></a></li>
-              </ul>
-              <ul class="space-y-2">
-                <li><a href="/publications/" class="hover:text-accent transition-colors"><LangText k="nav.publications" /></a></li>
-                <li><a href="/awards/" class="hover:text-accent transition-colors"><LangText k="nav.awards" /></a></li>
-                <li><a href="/projects/" class="hover:text-accent transition-colors"><LangText k="nav.projects" /></a></li>
-              </ul>
-              <ul class="space-y-2">
-                <li><a href="/members/" class="hover:text-accent transition-colors"><LangText k="nav.members" /></a></li>
-                <li><a href="/teaching/" class="hover:text-accent transition-colors"><LangText k="nav.teaching" /></a></li>
-                <li><a href="/joinus/" class="hover:text-accent transition-colors"><LangText k="nav.joinus" /></a></li>
-              </ul>
+              {footerColumns.map((column, i) => [
+                i ? " " : "",
+                <ul class="space-y-2">
+                  {column.map((item, j) => [
+                    j ? " " : "",
+                    <li><a href={item.href} class="hover:text-accent transition-colors"><LangText k={item.key} /></a></li>,
+                  ])}
+                </ul>,
+              ])}
             </div>
           </div>
 
-          <!-- Contact -->
           <div>
             <h3 class="font-heading font-semibold text-lg mb-4">
               <LangText k="footer.contact" />
             </h3>
             <ul class="space-y-2 text-sm text-gray-300">
               <li class="flex items-center gap-2">
-                <svg
-                  class="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                  ></path>
-                </svg>
+                <Icon name="mail" class="w-4 h-4" />
                 <a
                   href="mailto:sinyejhong@mail.ntust.edu.tw"
                   class="hover:text-accent transition-colors"
@@ -319,24 +280,7 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
                 </a>
               </li>
               <li class="flex items-start gap-2">
-                <svg
-                  class="w-4 h-4 mt-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                  ></path>
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                </svg>
+                <Icon name="location" class="w-4 h-4 mt-0.5" />
                 <LangBlock as="span">
                   <Fragment slot="en"
                     >C216, 2F, General Education Building,<br />
@@ -350,19 +294,7 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
                 </LangBlock>
               </li>
               <li class="flex items-start gap-2">
-                <svg
-                  class="w-4 h-4 mt-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                  ></path>
-                </svg>
+                <Icon name="phone" class="w-4 h-4 mt-0.5" />
                 <LangBlock as="span">
                   <Fragment slot="en"
                     >Tel: <a href="tel:+886289415111" class="hover:text-white transition-colors">+886-2-8941-5111</a> ext. 1916</Fragment
@@ -388,7 +320,6 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
       </div>
     </footer>
 
-    <!-- Back to Top Button -->
     <button
       type="button"
       id="back-to-top"
@@ -397,21 +328,10 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
       data-i18n-aria-en="Back to Top"
       data-i18n-aria-zh="回到頂部"
     >
-      <svg
-        class="w-6 h-6"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
-      </svg>
+      <Icon name="arrow-up" class="w-6 h-6" />
     </button>
 
-    <!-- Toast Notification -->
+    {/* Toast shown after a mailto link copies the address */}
     <div
       id="copy-toast"
       role="status"
@@ -420,29 +340,18 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
     >
     </div>
     <template id="copy-toast-content">
-      <svg
-        class="w-5 h-5 text-accent"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M5 13l4 4L19 7"></path>
-      </svg>
+      <Icon name="check" class="w-5 h-5 text-accent" />
       <span class="font-medium"><LangText k="ui.emailCopied" /></span>
     </template>
 
-    <!-- i18n: bind language toggle + sync aria/islands on load -->
+    {/* i18n: bind language toggle + sync aria/islands on load */}
     <script>
       import { initLanguage } from "../scripts/i18n";
       initLanguage();
     </script>
 
-    <!-- Mobile Menu Script & Mailto Handler -->
     <script>
+      // Mobile menu
       const menuBtn = document.getElementById("mobile-menu-btn");
       const mobileMenu = document.getElementById("mobile-menu");
 
@@ -508,9 +417,7 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
           }
         }
       });
-    </script>
 
-    <script>
       // Back to Top Button Logic
       const backToTopBtn = document.getElementById("back-to-top");
 

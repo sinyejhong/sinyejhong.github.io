@@ -14,39 +14,27 @@ function currentLang(): Lang {
   return document.documentElement.dataset.lang === "zh" ? "zh" : "en";
 }
 
+// Localized attributes: an element with data-i18n-<key>-en / -zh gets <attribute>.
+const I18N_ATTRS = [
+  ["aria", "aria-label"],
+  ["ph", "placeholder"],
+  ["title", "title"],
+  ["alt", "alt"],
+] as const;
+
 // Apply a language across the document: data-lang (drives CSS), html lang,
-// data-driven aria-labels/placeholders, and notify islands.
+// data-driven aria-labels/placeholders/titles/alts, and notify islands.
 function applyLanguage(lang: Lang): void {
   const html = document.documentElement;
   html.dataset.lang = lang;
   html.lang = HTML_LANG[lang];
 
-  // Localized aria-labels declared via data-i18n-aria-en / -zh
-  document.querySelectorAll<HTMLElement>("[data-i18n-aria-en]").forEach((el) => {
-    const val = lang === "zh" ? el.dataset.i18nAriaZh : el.dataset.i18nAriaEn;
-    if (val != null) el.setAttribute("aria-label", val);
-  });
-
-  // Localized placeholders declared via data-i18n-ph-en / -zh
-  document.querySelectorAll<HTMLElement>("[data-i18n-ph-en]").forEach((el) => {
-    const val = lang === "zh" ? el.dataset.i18nPhZh : el.dataset.i18nPhEn;
-    if (val != null) el.setAttribute("placeholder", val);
-  });
-
-  // Localized title attributes declared via data-i18n-title-en / -zh
-  document
-    .querySelectorAll<HTMLElement>("[data-i18n-title-en]")
-    .forEach((el) => {
-      const val =
-        lang === "zh" ? el.dataset.i18nTitleZh : el.dataset.i18nTitleEn;
-      if (val != null) el.setAttribute("title", val);
+  for (const [key, attr] of I18N_ATTRS) {
+    document.querySelectorAll(`[data-i18n-${key}-en]`).forEach((el) => {
+      const val = el.getAttribute(`data-i18n-${key}-${lang}`);
+      if (val != null) el.setAttribute(attr, val);
     });
-
-  // Localized alt attributes declared via data-i18n-alt-en / -zh
-  document.querySelectorAll<HTMLElement>("[data-i18n-alt-en]").forEach((el) => {
-    const val = lang === "zh" ? el.dataset.i18nAltZh : el.dataset.i18nAltEn;
-    if (val != null) el.setAttribute("alt", val);
-  });
+  }
 
   // Notify language-aware islands (carousel, gallery, search, counts) to
   // re-render their JS-generated text in the active language.
@@ -115,5 +103,3 @@ export function countUnit(
     ? `${n} ${zhUnit}`
     : `${n} ${n === 1 ? enOne : enMany}`;
 }
-
-export { applyLanguage, readLang };

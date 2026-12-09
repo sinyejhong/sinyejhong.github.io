@@ -37,40 +37,6 @@ h6 {
   font-weight: 700;
 }
 
-/* News Ticker Animation */
-@keyframes ticker {
-  0% {
-    transform: translateX(100%);
-  }
-
-  100% {
-    transform: translateX(-100%);
-  }
-}
-
-.animate-ticker {
-  animation: ticker 60s linear infinite;
-}
-
-/* NEW Badge Breathing Animation */
-@keyframes pulse-glow {
-
-  0%,
-  100% {
-    opacity: 1;
-    box-shadow: 0 0 0 0 rgba(198, 39, 92, 0.7);
-  }
-
-  50% {
-    opacity: 0.85;
-    box-shadow: 0 0 8px 2px rgba(198, 39, 92, 0.5);
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 1.5s ease-in-out infinite;
-}
-
 /* Smooth Scrolling */
 html {
   scroll-behavior: smooth;
@@ -109,14 +75,6 @@ button:focus-visible,
   padding-bottom: 5rem;
 }
 
-.container-narrow {
-  max-width: 1024px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
-}
-
 /* Badge Styles */
 .badge {
   display: inline-flex;
@@ -125,16 +83,6 @@ button:focus-visible,
   font-size: 0.75rem;
   font-weight: 600;
   border-radius: 9999px;
-}
-
-.badge-sci {
-  background-color: #dbeafe;
-  color: #1e40af;
-}
-
-.badge-top-tier {
-  background-color: #fef3c7;
-  color: #92400e;
 }
 
 .badge-ongoing {
@@ -157,40 +105,92 @@ button:focus-visible,
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
-/* Gradient Text */
-.gradient-text {
-  background: linear-gradient(135deg, var(--color-navy), var(--color-accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Component and page styles that used to be scoped <style> blocks. They stay
+   outside @layer like the scoped rules did, so they keep beating utilities
+   (e.g. .lightbox::backdrop wins over the dialogs' backdrop:* classes). */
+
+/* Lightbox <dialog> (GalleryCard, AwardCard): open animation and backdrop */
+.lightbox[open] {
+  animation: fadeInScale 0.3s ease-out forwards;
 }
 
-/* Video Overlay - 較淺的遮罩讓背景更清晰 */
-.video-overlay {
-  background: linear-gradient(to bottom, rgba(16, 27, 57, 0.35), rgba(16, 27, 57, 0.55));
+.lightbox::backdrop {
+  background-color: rgba(16, 27, 57, 0.9);
+  backdrop-filter: blur(4px);
 }
 
-/* Masonry Grid for Gallery */
-.masonry-grid {
-  column-count: 3;
-  column-gap: 1rem;
-}
-
-@media (max-width: 768px) {
-  .masonry-grid {
-    column-count: 2;
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
-@media (max-width: 480px) {
-  .masonry-grid {
-    column-count: 1;
+/* Scrollbar of the lightbox content */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f3f4f6;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* GalleryCard: lift the card and tilt its date tile on hover */
+.gallery-card {
+  transform-style: preserve-3d;
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+}
+
+.date-tile {
+  transition: transform 0.3s ease;
+}
+
+.gallery-card:hover .date-tile {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+/* Home hero content fade-in (class added by the hero script) */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-.masonry-item {
-  break-inside: avoid;
-  margin-bottom: 1rem;
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Members gallery filter: items fade in (animation set inline by its script) */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Respect users who prefer reduced motion (WCAG 2.3.3) */

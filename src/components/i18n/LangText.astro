@@ -1,14 +1,15 @@
 ---
-// Inline localized UI string from the ui.ts dictionary.
-// Renders both languages as sibling spans; CSS (html[data-lang]) hides the
-// inactive one. No whitespace between spans so nothing leaks when switching.
+// Inline bilingual text: both languages render as sibling spans and CSS
+// (html[data-lang]) hides the inactive one. No whitespace between the spans so
+// nothing leaks when switching.
+//   <LangText k="nav.home" />          string from the ui.ts dictionary
+//   <LangText en={title} zh={titleZh} />  without zh (undefined or "") only
+//                                        the en text is rendered, no spans
 import { ui, type UIKey } from "../../i18n/ui";
 
-interface Props {
-  k: UIKey;
-}
+type Props = { k: UIKey } | { en: string | number; zh?: string | number | null };
 
-const { k } = Astro.props;
-const e = ui[k];
+const p = Astro.props as { k?: UIKey; en?: string | number; zh?: string | number | null };
+const { en, zh } = p.k ? ui[p.k] : p;
 ---
-<span data-lang-en>{e.en}</span><span data-lang-zh>{e.zh}</span>
+{zh != null && zh !== "" ? <><span data-lang-en>{en}</span><span data-lang-zh>{zh}</span></> : en}

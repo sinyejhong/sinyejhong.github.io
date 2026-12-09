@@ -1,0 +1,36 @@
+---
+// SVG icon from the registry in src/utils/icons.ts. The HTML equals the
+// hand-written <svg> it replaces, attributes in the same order:
+//   <svg class="…" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="…"></path> </svg>
+// Props: name; class; sw = stroke-width of each <path> of a "line" icon
+// (default 2); tight = no whitespace between the tags, for an <svg> that was
+// written on one line; classLast = class after viewBox; any other attribute
+// (aria-hidden, …) is added to the <svg> after the template's own.
+import { icons, svgTemplates, type IconName } from "../utils/icons";
+
+interface Props {
+  name: IconName;
+  class?: string;
+  sw?: number | string;
+  tight?: boolean;
+  classLast?: boolean;
+  [attr: string]: unknown;
+}
+
+const { name, class: cls, sw = 2, tight, classLast, ...rest } = Astro.props;
+const entry = icons[name];
+if (!entry) throw new Error(`Icon: unknown name "${name}"`);
+const { t = "line", p } = typeof entry === "string" || Array.isArray(entry) ? { p: entry } : entry;
+const tpl = svgTemplates[t];
+const attrs: Record<string, unknown> = { ...tpl, ...rest };
+if (classLast) delete attrs.class;
+attrs.class = cls;
+const stroke = "stroke" in tpl ? ` stroke-linecap="round" stroke-linejoin="round"${"stroke-width" in tpl ? "" : ` stroke-width="${sw}"`}` : "";
+const sp = tight ? "" : " ";
+const paths = [p].flat().map((d) =>
+  typeof d === "string"
+    ? `<path${stroke} d="${d}"></path>`
+    : `<path fill-rule="evenodd" d="${d.evenodd}" clip-rule="evenodd"></path>`,
+);
+---
+<svg {...attrs} set:html={sp + paths.join(sp) + sp} />

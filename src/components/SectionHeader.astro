@@ -2,6 +2,8 @@
 // Section heading. Optionally bilingual: pass titleZh / subtitleZh and the
 // component renders both languages as sibling nodes (CSS hides the inactive
 // one via html[data-lang]). Without the *Zh props it behaves as before.
+import LangText from "./i18n/LangText.astro";
+
 interface Props {
     title: string;
     titleZh?: string;
@@ -16,29 +18,13 @@ const { title, titleZh, subtitle, subtitleZh, centered = true } =
 
 <div class:list={["mb-12", centered && "text-center"]}>
     <h2 class="text-3xl md:text-4xl font-heading font-bold text-navy mb-3">
-        {
-            titleZh ? (
-                <>
-                    <span data-lang-en>{title}</span><span data-lang-zh
-                    >{titleZh}</span>
-                </>
-            ) : (
-                title
-            )
-        }
+        <LangText en={title} zh={titleZh} />
     </h2>
     <div class="w-20 h-1 bg-accent rounded-full mx-auto mb-4"></div>
     {
         subtitle && (
             <p class="text-gray-600 max-w-2xl mx-auto text-lg">
-                {subtitleZh ? (
-                    <>
-                        <span data-lang-en>{subtitle}</span>
-                        <span data-lang-zh>{subtitleZh}</span>
-                    </>
-                ) : (
-                    subtitle
-                )}
+                <LangText en={subtitle} zh={subtitleZh} />
             </p>
         )
     }
