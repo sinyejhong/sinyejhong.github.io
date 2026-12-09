@@ -69,8 +69,9 @@ const types = {
     industry: ["office-building", emerald],
     leadership: ["user-group", gray],
 } as const;
-// An unknown type gets the research colors and no icon
-const [icon, [border, iconBox, tint]] = types[iconType as keyof typeof types] ?? [null, navy];
+if (!Object.hasOwn(types, iconType))
+    throw new Error(`career.json "${title}": unknown iconType "${iconType}" (use ${Object.keys(types).join(", ")})`);
+const [icon, [border, iconBox, tint]] = types[iconType as keyof typeof types];
 ---
 
 <div
@@ -106,7 +107,7 @@ const [icon, [border, iconBox, tint]] = types[iconType as keyof typeof types] ??
                 iconBox,
             ]}
         >
-            {icon && <Icon name={icon} class="w-6 h-6 text-white" />}
+            <Icon name={icon} class="w-6 h-6 text-white" />
         </div>
 
         <div class="flex-1 min-w-0">

@@ -220,7 +220,11 @@ const jsonLd = {
             name: "National Taiwan University of Science and Technology",
             alternateName: "NTUST",
         },
-        worksFor: { "@id": `${Astro.site}#organization` },
+        worksFor: {
+            "@type": "ResearchOrganization",
+            "@id": `${Astro.site}#organization`,
+            name: "Autonomous Systems and Intelligent Interaction Laboratory",
+        },
         sameAs: Object.values(profiles),
     },
 };
@@ -461,6 +465,7 @@ const jsonLd = {
             </p>
 
             <ServicePanel
+                id="reviewer"
                 emoji="📝"
                 title="Editorial & Reviewer Service"
                 titleZh="編輯與審稿服務"
