@@ -13,7 +13,7 @@ courses.forEach((course, i) =>
         `teaching.json [${i}]`,
         course,
         ["code", "name", "level", "semester"],
-        ["nameZh", "levelZh", "semesterZh", "description", "descriptionZh", "tags"],
+        ["name_zh", "level_zh", "semester_zh", "description", "description_zh", "tags"],
     ),
 );
 
@@ -81,10 +81,10 @@ const values = [
                                             badge,
                                             course.level === "Graduate" ? "bg-purple-50 text-purple-700 border border-purple-100" : "bg-blue-50 text-blue-700 border border-blue-100"
                                         ]}>
-                                            <LangText en={course.level} zh={course.levelZh} />
+                                            <LangText en={course.level} zh={course.level_zh} />
                                         </span>
                                         <span class:list={[badge, "bg-gray-100 text-gray-600 border border-gray-200"]}>
-                                            <LangText en={course.semester} zh={course.semesterZh} />
+                                            <LangText en={course.semester} zh={course.semester_zh} />
                                         </span>
                                     </div>
                                 </div>
@@ -92,14 +92,14 @@ const values = [
                                 <div class="flex-grow">
                                     <div class="flex items-center justify-between mb-2">
                                         <h3 class="text-xl font-heading font-bold text-navy group-hover:text-accent transition-colors">
-                                            <LangText en={course.name} zh={course.nameZh} />
+                                            <LangText en={course.name} zh={course.name_zh} />
                                         </h3>
                                     </div>
 
                                     {course.description && (
                                         <LangBlock as="p" class="text-gray-600 mb-4 leading-relaxed group-hover:text-gray-700">
                                             <Fragment slot="en">{course.description}</Fragment>
-                                            <Fragment slot="zh">{course.descriptionZh || course.description}</Fragment>
+                                            <Fragment slot="zh">{course.description_zh || course.description}</Fragment>
                                         </LangBlock>
                                     )}
 
@@ -137,20 +137,17 @@ const values = [
                     <div class="grid md:grid-cols-3 gap-6 mt-8">
                         {
                             values.map((v) => (
-                                <>
-                                    {" "}
-                                    <div class="text-center p-4">
-                                        <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                                            <Icon name={v.icon} class="w-8 h-8 text-accent" />
-                                        </div>
-                                        <h3 class="font-semibold text-navy mb-2">
-                                            <LangText en={v.en} zh={v.zh} />
-                                        </h3>
-                                        <p class="text-sm text-gray-text">
-                                            <LangText en={v.text} zh={v.textZh} />
-                                        </p>
+                                <div class="text-center p-4">
+                                    <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <Icon name={v.icon} class="w-8 h-8 text-accent" />
                                     </div>
-                                </>
+                                    <h3 class="font-semibold text-navy mb-2">
+                                        <LangText en={v.en} zh={v.zh} />
+                                    </h3>
+                                    <p class="text-sm text-gray-text">
+                                        <LangText en={v.text} zh={v.textZh} />
+                                    </p>
+                                </div>
                             ))
                         }
                     </div>

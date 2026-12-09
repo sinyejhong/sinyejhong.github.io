@@ -1,45 +1,38 @@
 // Icon registry for <Icon name="…" /> (src/components/Icon.astro). An entry is
 // the path data of one graphic: a string (one <path>), an array (several), or
-// { t, p } when the <svg> uses a template other than "line".
-// academic-cap-full-alt, beaker-alt and document-text-alt draw the same picture
-// as the entry without the suffix but keep the markup of the copy they replace,
-// so the HTML stays identical. globe-alt and pencil-alt are pictures of their
-// own (those are their Heroicons names): do not fold them into another entry.
+// { t, p } when the <svg> uses a template other than "line". A new stroked icon
+// is one more string here (Heroicons v1 paths fit "line" as they are).
+// globe-alt, pencil-alt and external-link-v2 are pictures of their own (their
+// Heroicons names; v2 is the newer drawing): do not fold them into another entry.
+// beaker-alt is beaker with one number 0.003 apart; either value used for both
+// pages changes a few edge pixels of the icon on the other one, so both stay.
 
-// <svg> attributes in output order; `class` goes where it is listed. A template
-// with `stroke` gives each <path> stroke-linecap/-linejoin, and stroke-width
-// too when the <svg> itself has none.
+// <svg> attributes after its class. A template with `stroke` gives each <path>
+// stroke-linecap, stroke-linejoin and stroke-width.
 export const svgTemplates = {
   // 24px stroked icon (Heroicons v1 markup)
-  line: { class: undefined, fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" },
+  line: { fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" },
   // 24px filled logo
-  solid: { class: undefined, viewBox: "0 0 24 24", fill: "currentColor" },
+  solid: { viewBox: "0 0 24 24", fill: "currentColor" },
   // 20px filled icon; a path given as { evenodd: d } gets fill-rule/clip-rule="evenodd"
-  mini: { class: undefined, fill: "currentColor", viewBox: "0 0 20 20" },
-  // stroked, stroke-width on the <svg>
-  "svg-sw": { class: undefined, fill: "none", stroke: "currentColor", "stroke-width": "2", viewBox: "0 0 24 24" },
-  // Heroicons v2 markup
-  v2: { xmlns: "http://www.w3.org/2000/svg", fill: "none", viewBox: "0 0 24 24", "stroke-width": "2", stroke: "currentColor", class: undefined },
+  mini: { fill: "currentColor", viewBox: "0 0 20 20" },
 };
 
 type Path = string | { evenodd: string };
 type Entry = string | string[] | { t: keyof typeof svgTemplates; p: Path | Path[] };
 
 const cap = ["M12 14l9-5-9-5-9 5 9 5z", "M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"];
-const doc = "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z";
 
 export const icons = {
   "academic-cap": cap,
   "academic-cap-full": [...cap, "M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"],
-  // third path written "…2.998a12.078…"
-  "academic-cap-full-alt": [...cap, "M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998a12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"],
   "academic-cap-tassel": [...cap, "M12 14v7"],
   "arrow-down": "M19 14l-7 7m0 0l-7-7m7 7V3",
   "arrow-right": "M17 8l4 4m0 0l-4 4m4-4H3",
   "arrow-up": "M5 10l7-7m0 0l7 7m-7-7v18",
   "badge-check": { t: "mini", p: { evenodd: "M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" } },
   "beaker": "M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z",
-  // "-2.384" where beaker has "-2.387"
+  // joinus; "-2.384" where beaker has "-2.387"
   "beaker-alt": "M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z",
   "book-open": "M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253",
   "briefcase": "M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
@@ -52,12 +45,10 @@ export const icons = {
   "close": "M6 18L18 6M6 6l12 12",
   "cpu": "M9 3v2m6-2v2M9 19v2m6-2v2M3 9h2m14 0h2M3 15h2m14 0h2M9 9h6v6H9V9z",
   "document-download": "M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z",
-  "document-text": doc,
-  // stroke-width on the <svg>
-  "document-text-alt": { t: "svg-sw", p: doc },
+  "document-text": "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z",
   "emoji-sad": "M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
   "external-link": "M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14",
-  "external-link-v2": { t: "v2", p: "M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" },
+  "external-link-v2": "M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25",
   "eye": ["M15 12a3 3 0 11-6 0 3 3 0 016 0z", "M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"],
   "gift": { t: "mini", p: [{ evenodd: "M5 5a3 3 0 015-2.236A3 3 0 0114.83 6H16a2 2 0 110 4h-5V9a1 1 0 10-2 0v1H4a2 2 0 110-4h1.17C5.06 5.687 5 5.35 5 5zm4 1V5a1 1 0 10-1 1h1zm3 0a1 1 0 10-1-1v1h1z" }, "M9 11H3v5a2 2 0 002 2h4v-7zM11 18h4a2 2 0 002-2v-5h-6v7z"] },
   "globe": "M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z",

@@ -67,7 +67,7 @@ const tint = key && hoverTints[key];
 // Icons of the director's profile links; a link without `icon` gets
 // external-link (an unknown `icon` shows none).
 const linkIcons: Record<string, IconName> = {
-    scholar: "academic-cap-full-alt",
+    scholar: "academic-cap-full",
     university: "office-building",
     "id-card": "identification",
 };
@@ -124,12 +124,7 @@ const navLabelZh = director
                 ]}
             >
                 <div class="w-40 h-40 transform rotate-12 transition-transform duration-500 group-hover:rotate-0 group-hover:scale-110">
-                    <Icon
-                        name={area ? area.icon : "star"}
-                        class="w-full h-full"
-                        sw={1.5}
-                        tight={!!area}
-                    />
+                    <Icon name={area ? area.icon : "star"} class="w-full h-full" sw={1.5} />
                 </div>
                 <span class="text-sm font-bold tracking-widest uppercase text-right pr-2 pb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0">
                     {area ? (

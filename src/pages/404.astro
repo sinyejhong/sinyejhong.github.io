@@ -40,12 +40,9 @@ const secondary = "px-5 py-2.5 rounded-lg bg-gray-bg text-navy font-medium hover
             <div class="flex flex-wrap justify-center gap-3">
                 {
                     links.map(({ href, k }, i) => (
-                        <>
-                            {" "}
-                            <a href={href} class={i === 0 ? primary : secondary}
-                                ><LangText k={k} /></a
-                            >
-                        </>
+                        <a href={href} class={i === 0 ? primary : secondary}
+                            ><LangText k={k} /></a
+                        >
                     ))
                 }
             </div>

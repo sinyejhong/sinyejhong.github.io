@@ -120,7 +120,7 @@ const activityTabs = byTab("activities", activities, [
         zh: "口試委員",
         border: "border-l-purple-500",
         date: "text-purple-600 font-bold text-sm whitespace-nowrap min-w-20",
-        lead: "text-accent font-semibold",
+        lead: "font-semibold text-accent",
         required: ["date", "role", "org"],
         optional: ["role_zh", "org_zh", "note", "note_zh", "url"],
     },
@@ -146,8 +146,7 @@ const activityTabs = byTab("activities", activities, [
     },
 ]);
 // An activity reads: role (talks: "title"), "session", venue (thesis and
-// talks: org) (note). An entry with a url links out; the spaces it adds
-// around its text do not show and keep the markup as it was.
+// talks: org) (note). An entry with a url links out.
 const linkTitle = "group-hover:text-rose-600 group-hover:underline decoration-rose-400 transition-colors";
 const linkIcon =
     "w-4 h-4 text-gray-400 group-hover:text-rose-500 transition-colors inline-block align-text-bottom mx-1";
@@ -159,7 +158,7 @@ const sortedAwards = [...awards]
 const honorTabs = (
     [
         { filter: "merit", icon: "badge-check", en: "Merit Awards", zh: "榮譽獎" },
-        { filter: "paper", icon: "document-text-alt", en: "Paper Awards", zh: "論文獎" },
+        { filter: "paper", icon: "document-text", en: "Paper Awards", zh: "論文獎" },
         { filter: "competition", icon: "gift", en: "Competition Awards", zh: "競賽獎" },
     ] as const
 ).map((t) => ({ ...t, count: sortedAwards.filter((a) => a.category === t.filter).length }));
@@ -256,33 +255,27 @@ const jsonLd = {
                     </p>
                     {
                         heroLinks.map((row, i) => (
-                            <>
-                                {" "}
-                                <div
-                                    class:list={[
-                                        "flex flex-wrap justify-center md:justify-start gap-3",
-                                        i === 0 && "mb-4",
-                                    ]}
-                                >
-                                    {row.map((link) => {
-                                        const mail = link.href.startsWith("mailto:");
-                                        return (
-                                            <>
-                                                {" "}
-                                                <a
-                                                    href={link.href}
-                                                    target={mail ? undefined : "_blank"}
-                                                    rel={mail ? undefined : "noopener noreferrer"}
-                                                    class={mail ? contactButton : linkButton}
-                                                >
-                                                    <Icon name={link.icon} class="w-5 h-5" />
-                                                    <LangText en={link.en} zh={link.zh} />
-                                                </a>
-                                            </>
-                                        );
-                                    })}
-                                </div>
-                            </>
+                            <div
+                                class:list={[
+                                    "flex flex-wrap justify-center md:justify-start gap-3",
+                                    i === 0 && "mb-4",
+                                ]}
+                            >
+                                {row.map((link) => {
+                                    const mail = link.href.startsWith("mailto:");
+                                    return (
+                                        <a
+                                            href={link.href}
+                                            target={mail ? undefined : "_blank"}
+                                            rel={mail ? undefined : "noopener noreferrer"}
+                                            class={mail ? contactButton : linkButton}
+                                        >
+                                            <Icon name={link.icon} class="w-5 h-5" />
+                                            <LangText en={link.en} zh={link.zh} />
+                                        </a>
+                                    );
+                                })}
+                            </div>
                         ))
                     }
                 </div>
@@ -609,17 +602,14 @@ const jsonLd = {
                 <div class="flex flex-wrap gap-2 p-4 border-b border-gray-100">
                     {
                         reviewerTabs.map((tab, i) => (
-                            <>
-                                {" "}
-                                <FilterButton
-                                    hook="reviewer-filter-btn"
-                                    size="sm"
-                                    filter={tab.filter}
-                                    active={i === 0}
-                                    en={tab.en}
-                                    zh={tab.zh}
-                                > <span>({tab.items.length})</span></FilterButton>
-                            </>
+                            <FilterButton
+                                hook="reviewer-filter-btn"
+                                size="sm"
+                                filter={tab.filter}
+                                active={i === 0}
+                                en={tab.en}
+                                zh={tab.zh}
+                            > <span>({tab.items.length})</span></FilterButton>
                         ))
                     }
                 </div>
@@ -627,26 +617,23 @@ const jsonLd = {
                     {
                         reviewerTabs.map((tab, i) =>
                             tab.items.map((r) => (
-                                <>
-                                    {" "}
-                                    <div
-                                        class:list={[
-                                            "reviewer-item",
-                                            i > 0 && "hidden",
-                                            "py-2 px-3 bg-gray-50 rounded-lg border-l-4",
-                                            tab.border,
-                                            "hover:bg-gray-100 transition-colors",
-                                        ]}
-                                        data-category={tab.filter}
+                                <div
+                                    class:list={[
+                                        "reviewer-item",
+                                        i > 0 && "hidden",
+                                        "py-2 px-3 bg-gray-50 rounded-lg border-l-4",
+                                        tab.border,
+                                        "hover:bg-gray-100 transition-colors",
+                                    ]}
+                                    data-category={tab.filter}
+                                >
+                                    <span class="text-gray-700"
+                                        ><LangText en={`${r.role},`} zh={r.role_zh && `${r.role_zh}，`} /> <LangText
+                                            en={r.venue}
+                                            zh={r.venue_zh}
+                                        /></span
                                     >
-                                        <span class="text-gray-700"
-                                            ><LangText en={`${r.role},`} zh={r.role_zh && `${r.role_zh}，`} /> <LangText
-                                                en={r.venue}
-                                                zh={r.venue_zh}
-                                            /></span
-                                        >
-                                    </div>
-                                </>
+                                </div>
                             )),
                         )
                     }
@@ -657,19 +644,16 @@ const jsonLd = {
                 <div class="p-4 space-y-2">
                     {
                         memberships.map((m) => (
-                            <>
-                                {" "}
-                                <div
-                                    class="py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-indigo-500 hover:bg-gray-100 transition-colors"
+                            <div
+                                class="py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-indigo-500 hover:bg-gray-100 transition-colors"
+                            >
+                                <span class="text-gray-700"
+                                    ><LangText en={`${m.role},`} zh={m.role_zh && `${m.role_zh}，`} /> <LangText
+                                        en={m.org}
+                                        zh={m.org_zh}
+                                    /></span
                                 >
-                                    <span class="text-gray-700"
-                                        ><LangText en={`${m.role},`} zh={m.role_zh && `${m.role_zh}，`} /> <LangText
-                                            en={m.org}
-                                            zh={m.org_zh}
-                                        /></span
-                                    >
-                                </div>
-                            </>
+                            </div>
                         ))
                     }
                 </div>
@@ -680,18 +664,15 @@ const jsonLd = {
                 <div class="flex flex-wrap gap-2 p-4 border-b border-gray-100">
                     {
                         activityTabs.map((tab, i) => (
-                            <>
-                                {" "}
-                                <FilterButton
-                                    hook="pa-filter-btn"
-                                    size="sm"
-                                    filter={tab.filter}
-                                    active={i === 0}
-                                    en={tab.en}
-                                    zh={tab.zh}
-                                    count={tab.items.length}
-                                />
-                            </>
+                            <FilterButton
+                                hook="pa-filter-btn"
+                                size="sm"
+                                filter={tab.filter}
+                                active={i === 0}
+                                en={tab.en}
+                                zh={tab.zh}
+                                count={tab.items.length}
+                            />
                         ))
                     }
                 </div>
@@ -705,40 +686,37 @@ const jsonLd = {
                                 const talk = tab.filter === "talks";
                                 const venue = tab.filter === "conference";
                                 return (
-                                    <>
-                                        {" "}
-                                        <Tag
-                                            {...link}
-                                            class:list={[
-                                                "pa-item",
-                                                i > 0 && "hidden",
-                                                "flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4",
-                                                tab.border,
-                                                "hover:bg-gray-100 transition-all duration-300",
-                                                a.url && "group cursor-pointer",
-                                            ]}
-                                            data-category={tab.filter}
+                                    <Tag
+                                        {...link}
+                                        class:list={[
+                                            "pa-item",
+                                            i > 0 && "hidden",
+                                            "flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4",
+                                            tab.border,
+                                            "hover:bg-gray-100 transition-all duration-300",
+                                            a.url && "group cursor-pointer",
+                                        ]}
+                                        data-category={tab.filter}
+                                    >
+                                        <span class={tab.date}>{a.date}</span>
+                                        <span class="text-gray-700 flex-1 sm:text-justify"
+                                            ><span class:list={[tab.lead, a.url && linkTitle]}
+                                                ><LangText
+                                                    en={talk ? `"${a.title}"` : a.role!}
+                                                    zh={talk ? a.title_zh && `「${a.title_zh}」` : a.role_zh}
+                                                /></span
+                                            >{a.url && <>{" "}<Icon name="external-link-v2" class={linkIcon} /></>}, {a.session && (
+                                                <LangText en={`"${a.session}", `} zh={a.session_zh && `"${a.session_zh}", `} />
+                                            )}<LangText
+                                                en={venue ? a.venue! : a.org!}
+                                                zh={venue ? a.venue_zh : a.org_zh}
+                                            />{a.note && (
+                                                <>{" "}<span class="text-accent font-medium"
+                                                    ><LangText en={`(${a.note})`} zh={a.note_zh && `（${a.note_zh}）`} /></span
+                                                ></>
+                                            )}</span
                                         >
-                                            <span class={tab.date}>{a.date}</span>
-                                            <span class="text-gray-700 flex-1 sm:text-justify"
-                                                >{a.url && " "}<span class:list={[tab.lead, a.url && linkTitle]}
-                                                    ><LangText
-                                                        en={talk ? `"${a.title}"` : a.role!}
-                                                        zh={talk ? a.title_zh && `「${a.title_zh}」` : a.role_zh}
-                                                    /></span
-                                                >{a.url && <>{" "}<Icon name="external-link-v2" class={linkIcon} /></>}, {a.session && (
-                                                    <LangText en={`"${a.session}", `} zh={a.session_zh && `"${a.session_zh}", `} />
-                                                )}<LangText
-                                                    en={venue ? a.venue! : a.org!}
-                                                    zh={venue ? a.venue_zh : a.org_zh}
-                                                />{a.note && (
-                                                    <>{" "}<span class="text-accent font-medium"
-                                                        ><LangText en={`(${a.note})`} zh={a.note_zh && `（${a.note_zh}）`} /></span
-                                                    ></>
-                                                )}{a.url && " "}</span
-                                            >
-                                        </Tag>
-                                    </>
+                                    </Tag>
                                 );
                             }),
                         )
@@ -790,14 +768,7 @@ const jsonLd = {
                 />
                 {
                     honorTabs.map((t) => (
-                        <>
-                            {" "}
-                            <FilterButton
-                                hook="pi-filter-btn"
-                                {...t}
-                                class="cursor-pointer hover:-translate-y-0.5 flex items-center gap-1.5"
-                            />
-                        </>
+                        <FilterButton hook="pi-filter-btn" {...t} class="cursor-pointer hover:-translate-y-0.5" />
                     ))
                 }
             </div>

@@ -96,13 +96,10 @@ const logoSizes = await Promise.all(
         <div class="flex flex-wrap justify-center gap-6">
             {
                 stats.map((stat) => (
-                    <>
-                        {" "}
-                        <div class="px-6 py-4 bg-white/10 rounded-2xl backdrop-blur-sm">
-                            <span class:list={["text-4xl font-bold", stat.color]}>{stat.value}</span>
-                            <div class="text-gray-300 mt-1"><LangText en={stat.en} zh={stat.zh} /></div>
-                        </div>
-                    </>
+                    <div class="px-6 py-4 bg-white/10 rounded-2xl backdrop-blur-sm">
+                        <span class:list={["text-4xl font-bold", stat.color]}>{stat.value}</span>
+                        <div class="text-gray-300 mt-1"><LangText en={stat.en} zh={stat.zh} /></div>
+                    </div>
                 ))
             }
         </div>
@@ -120,37 +117,34 @@ const logoSizes = await Promise.all(
             <div class="grid md:grid-cols-2 gap-12">
                 {
                     partnerGroups.map((group, i) => (
-                        <>
-                            {" "}
-                            <div>
-                                <h3 class="text-lg font-semibold text-navy mb-6 flex items-center gap-2">
-                                    {group.emoji && <span class="text-2xl">{group.emoji}</span>} <LangText en={group.title} zh={group.title_zh} />
-                                </h3>
-                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                                    {group.partners.map((partner, j) => {
-                                        // Without a url the logo sits in the same box, not a link.
-                                        const Tag = partner.url ? "a" : "div";
-                                        const link = partner.url ? { href: partner.url, target: "_blank", rel: "noopener noreferrer" } : {};
-                                        return (
-                                            <Tag
-                                                {...link}
-                                                class="group flex items-center justify-center p-4 bg-white border border-gray-100 rounded-xl hover:border-navy/30 hover:shadow-lg hover:shadow-navy/5 transition-all duration-300 aspect-square relative overflow-hidden"
-                                                title={partner.name}
-                                            >
-                                                <div class="absolute inset-0 bg-gradient-to-br from-transparent to-gray-50 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                                                <img
-                                                    src={partner.logo}
-                                                    width={logoSizes[i][j]?.width}
-                                                    height={logoSizes[i][j]?.height}
-                                                    alt={partner.name}
-                                                    class="w-full h-full object-contain filter grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100 transform group-hover:scale-110 transition-all duration-500 relative z-10"
-                                                />
-                                            </Tag>
-                                        );
-                                    })}
-                                </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-navy mb-6 flex items-center gap-2">
+                                {group.emoji && <span class="text-2xl">{group.emoji}</span>} <LangText en={group.title} zh={group.title_zh} />
+                            </h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                                {group.partners.map((partner, j) => {
+                                    // Without a url the logo sits in the same box, not a link.
+                                    const Tag = partner.url ? "a" : "div";
+                                    const link = partner.url ? { href: partner.url, target: "_blank", rel: "noopener noreferrer" } : {};
+                                    return (
+                                        <Tag
+                                            {...link}
+                                            class="group flex items-center justify-center p-4 bg-white border border-gray-100 rounded-xl hover:border-navy/30 hover:shadow-lg hover:shadow-navy/5 transition-all duration-300 aspect-square relative overflow-hidden"
+                                            title={partner.name}
+                                        >
+                                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-gray-50 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                                            <img
+                                                src={partner.logo}
+                                                width={logoSizes[i][j]?.width}
+                                                height={logoSizes[i][j]?.height}
+                                                alt={partner.name}
+                                                class="w-full h-full object-contain filter grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100 transform group-hover:scale-110 transition-all duration-500 relative z-10"
+                                            />
+                                        </Tag>
+                                    );
+                                })}
                             </div>
-                        </>
+                        </div>
                     ))
                 }
             </div>
@@ -161,10 +155,7 @@ const logoSizes = await Promise.all(
         <FilterButton hook="filter-btn" filter="all" active en="All Projects" zh="全部計畫" count={sortedProjects.length} />
         {
             tabs.map((tab) => (
-                <>
-                    {" "}
-                    <FilterButton hook="filter-btn" {...tab} count={typeCount(tab.filter)} />
-                </>
+                <FilterButton hook="filter-btn" {...tab} count={typeCount(tab.filter)} />
             ))
         }
     </FilterBar>

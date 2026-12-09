@@ -2,8 +2,8 @@
 // Page header in the approved style (navy gradient, py-16, centered h1 and
 // subtitle) for every page except home and about. Slots: "title" / "subtitle"
 // replace the plain-text props when the text has markup; "before" goes above
-// the h1; the default slot below the subtitle, then the optional counter box,
-// whose small line can be given as the slot "note" instead of noteEn / noteZh.
+// the h1; the default slot below the subtitle, then the optional counter box.
+// A subtitle or counter note that is not given leaves no empty element.
 import LangText from "./i18n/LangText.astro";
 
 interface Props {
@@ -30,14 +30,18 @@ const { title = "", titleZh, subtitle = "", subtitleZh, counter } = Astro.props;
         >
             <slot name="title"><LangText en={title} zh={titleZh} /></slot>
         </h1>
-        <p
-            class:list={[
-                "text-xl text-gray-300 max-w-3xl mx-auto",
-                Astro.props.subtitleClass,
-            ]}
-        >
-            <slot name="subtitle"><LangText en={subtitle} zh={subtitleZh} /></slot>
-        </p>
+        {
+            (subtitle || Astro.slots.has("subtitle")) && (
+                <p
+                    class:list={[
+                        "text-xl text-gray-300 max-w-3xl mx-auto",
+                        Astro.props.subtitleClass,
+                    ]}
+                >
+                    <slot name="subtitle"><LangText en={subtitle} zh={subtitleZh} /></slot>
+                </p>
+            )
+        }
         <slot />
         {
             counter && (
@@ -47,7 +51,7 @@ const { title = "", titleZh, subtitle = "", subtitleZh, counter } = Astro.props;
                     </div>
                     <div class="text-left">
                         <div class="text-xl font-semibold"><LangText en={counter.en} zh={counter.zh} /></div>
-                        <div class="text-gray-400 text-sm"><slot name="note"><LangText en={counter.noteEn ?? ""} zh={counter.noteZh} /></slot></div>
+                        {counter.noteEn && <div class="text-gray-400 text-sm"><LangText en={counter.noteEn} zh={counter.noteZh} /></div>}
                     </div>
                 </div>
             )

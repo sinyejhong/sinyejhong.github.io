@@ -71,10 +71,7 @@ const years = [...new Set(sortedAwards.map((a) => a.year))];
         />
         {
             tabs.map((t) => (
-                <>
-                    {" "}
-                    <FilterButton hook="filter-btn" {...t} />
-                </>
+                <FilterButton hook="filter-btn" {...t} />
             ))
         }
     </FilterBar>

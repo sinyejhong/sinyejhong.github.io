@@ -62,11 +62,11 @@ const themeOf = (id: string) => themes[id as keyof typeof themes];
   description="ASI² Lab research at NTUST: Resilient Perception, Industrial AIoT, and Embodied AI — advancing AI, computer vision, and robotics."
 >
   <PageHero title="Research Frontiers" titleZh="研究前沿">
-    <Fragment slot="subtitle"
-      ><span data-lang-en>Pioneering the future of <span class="text-blue-400 font-medium">Perception</span>,
+    <Fragment slot="subtitle">
+      <span data-lang-en>Pioneering the future of <span class="text-blue-400 font-medium">Perception</span>,
       <span class="text-emerald-400 font-medium">Industry</span>, and
-      <span class="text-purple-400 font-medium">Embodied AI</span>.</span><span data-lang-zh>引領 <span class="text-blue-400 font-medium">Perception</span>、<span class="text-emerald-400 font-medium">Industry</span> 與 <span class="text-purple-400 font-medium">Embodied AI</span> 的未來。</span></Fragment
-    >
+      <span class="text-purple-400 font-medium">Embodied AI</span>.</span><span data-lang-zh>引領 <span class="text-blue-400 font-medium">Perception</span>、<span class="text-emerald-400 font-medium">Industry</span> 與 <span class="text-purple-400 font-medium">Embodied AI</span> 的未來。</span>
+    </Fragment>
   </PageHero>
 
   <nav class="sticky top-20 z-40 mx-auto w-fit max-w-[calc(100%-2rem)]">
@@ -124,7 +124,7 @@ const themeOf = (id: string) => themes[id as keyof typeof themes];
                     class={`absolute -bottom-6 -right-6 w-24 h-24 rounded-2xl ${theme.bg} flex items-center justify-center shadow-lg transform rotate-12 transition-transform group-hover:rotate-0 border-4 border-white`}
                   >
                     <div class={`w-20 h-20 ${theme.icon}`}>
-                      <Icon name={pillars[area.id as PillarKey].icon} class="w-full h-full" tight />
+                      <Icon name={pillars[area.id as PillarKey].icon} class="w-full h-full" />
                     </div>
                   </div>
                 </div>

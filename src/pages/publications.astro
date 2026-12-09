@@ -73,13 +73,10 @@ const jsonLd = {
         <div class="flex flex-wrap justify-center gap-6">
             {
                 types.map((t) => (
-                    <>
-                        {" "}
-                        <div class="px-6 py-3 bg-white/10 rounded-xl backdrop-blur-sm">
-                            <span class="text-2xl font-bold text-accent">{t.count}</span>
-                            <span class="text-gray-300 ml-2"><LangText en={t.en} zh={t.zh} /></span>
-                        </div>
-                    </>
+                    <div class="px-6 py-3 bg-white/10 rounded-xl backdrop-blur-sm">
+                        <span class="text-2xl font-bold text-accent">{t.count}</span>
+                        <span class="text-gray-300 ml-2"><LangText en={t.en} zh={t.zh} /></span>
+                    </div>
                 ))
             }
         </div>
@@ -114,10 +111,7 @@ const jsonLd = {
         <FilterButton hook="filter-btn" filter="all" active en="All" zh="全部"> (<span class="filter-count">{sortedPubs.length}</span>)</FilterButton>
         {
             types.map((t) => (
-                <>
-                    {" "}
-                    <FilterButton hook="filter-btn" filter={t.filter} en={t.en} zh={t.zh}> (<span class="filter-count">{t.count}</span>)</FilterButton>
-                </>
+                <FilterButton hook="filter-btn" filter={t.filter} en={t.en} zh={t.zh}> (<span class="filter-count">{t.count}</span>)</FilterButton>
             ))
         }
         <div

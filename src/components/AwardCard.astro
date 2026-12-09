@@ -42,9 +42,7 @@ const certAlt = (i: number, n: number): [string, string] =>
         : [`${title} — certificate`, `${zhTitle} — 獎狀`];
 const [coverAlt, coverAltZh] = certAlt(1, 1);
 
-// Badge [icon, en, zh] per category; any other category shows its name. The
-// lightbox writes its badge spans out by hand because LangText would drop the
-// spaces inside them.
+// Badge [icon, en, zh] per category; any other category shows its name.
 const badges: Record<string, string[]> = {
     merit: ["🏅", "Merit Award", "榮譽獎"],
     student_merit: ["🏅", "Student Merit", "學生榮譽獎"],
@@ -181,12 +179,7 @@ const [cardColors, iconBox, badgeColors] =
                         badgeColors,
                     ]}
                 >
-                    <span data-lang-en>
-                        {badgeEn}
-                    </span>
-                    <span data-lang-zh>
-                        {badgeZh}
-                    </span>
+                    <LangText en={badgeEn} zh={badgeZh} />
                 </span>
             </div>
 

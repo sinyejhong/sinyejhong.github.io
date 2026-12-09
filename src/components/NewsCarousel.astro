@@ -254,9 +254,7 @@ const navButtonClass =
                                                             p === pillars.inspection ? "pr-1 pb-0 -mt-3" : "pr-1 pb-1 -mt-2",
                                                         ]}
                                                     >
-                                                        {/* Each label keeps a space on both sides; the modal script trims them */}
-                                                        <span data-lang-en> {p.label} </span>
-                                                        <span data-lang-zh> {p.labelZh} </span>
+                                                        <LangText en={p.label} zh={p.labelZh} />
                                                     </span>
                                                 </a>
                                             )}
@@ -394,8 +392,8 @@ const navButtonClass =
         function openDetailModal(article: HTMLElement) {
             const d = article.dataset;
             const [textEn, textZh] = article.querySelector(".line-clamp-4")!.children;
-            modalText.innerHTML = ` <div data-lang-en>${textEn.innerHTML}</div> <div data-lang-zh>${textZh.innerHTML}</div> `;
-            modalDate.innerHTML = ` <span data-lang-en>${d.dateEn}</span><span data-lang-zh>${d.dateZh}</span> `;
+            modalText.innerHTML = `<div data-lang-en>${textEn.innerHTML}</div><div data-lang-zh>${textZh.innerHTML}</div>`;
+            modalDate.innerHTML = `<span data-lang-en>${d.dateEn}</span><span data-lang-zh>${d.dateZh}</span>`;
 
             modalPillar.className = pillarBaseClass;
             if (d.pillar) {
@@ -403,7 +401,7 @@ const navButtonClass =
                 modalPillar.classList.remove("hidden");
                 // An unknown pillar has no watermark: show its key instead
                 if (labelEn && labelZh) {
-                    modalPillar.innerHTML = `  <span data-lang-en>${labelEn.innerHTML.trim()}</span> <span data-lang-zh>${labelZh.innerHTML.trim()}</span>  `;
+                    modalPillar.innerHTML = `<span data-lang-en>${labelEn.innerHTML}</span><span data-lang-zh>${labelZh.innerHTML}</span>`;
                 } else {
                     modalPillar.textContent = d.pillar;
                 }

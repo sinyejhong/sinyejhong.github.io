@@ -49,9 +49,10 @@ const nav = navItems.map((item) => {
     (itemPath !== "/" && currentPath.startsWith(`${itemPath}/`));
   return { ...item, active };
 });
-// Footer Quick Links: navItems in three columns of three. In the markup the
-// " " strings keep the whitespace the hand-written lists had between elements.
+// Footer Quick Links: navItems in three columns of three.
 const footerColumns = [navItems.slice(0, 3), navItems.slice(3, 6), navItems.slice(6)];
+// Copyright year in Taiwan time, whatever the build machine's time zone.
+const year = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Taipei", year: "numeric" }).format(new Date());
 
 // Canonical URL (absolute, anchored to config `site`) — matches the URLs
 // emitted in sitemap-0.xml so Google sees a consistent canonical signal.
@@ -253,15 +254,13 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
               <LangText k="footer.quickLinks" />
             </h3>
             <div class="flex gap-8 text-sm text-gray-300">
-              {footerColumns.map((column, i) => [
-                i ? " " : "",
+              {footerColumns.map((column) => (
                 <ul class="space-y-2">
-                  {column.map((item, j) => [
-                    j ? " " : "",
-                    <li><a href={item.href} class="hover:text-accent transition-colors"><LangText k={item.key} /></a></li>,
-                  ])}
-                </ul>,
-              ])}
+                  {column.map((item) => (
+                    <li><a href={item.href} class="hover:text-accent transition-colors"><LangText k={item.key} /></a></li>
+                  ))}
+                </ul>
+              ))}
             </div>
           </div>
 
@@ -312,7 +311,7 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
           class="border-t border-white/10 mt-8 pt-8 text-center text-sm text-gray-400"
         >
           <p>
-            &copy; {new Date().getFullYear()} ASI² LAB. <LangText
+            &copy; {year} ASI² LAB. <LangText
               k="footer.rights"
             />
           </p>

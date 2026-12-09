@@ -341,25 +341,22 @@ const jsonLd = {
 					<div class="grid grid-cols-2 gap-x-4 gap-y-4">
 						{
 							stats.map((s) => (
-								<>
-									{" "}
-									<a
-										href={s.href}
-										class="p-5 bg-white rounded-2xl text-center card-hover cursor-pointer group block border border-gray-100 shadow-sm hover:shadow-md hover:border-accent/20 transition-all duration-300"
+								<a
+									href={s.href}
+									class="p-5 bg-white rounded-2xl text-center card-hover cursor-pointer group block border border-gray-100 shadow-sm hover:shadow-md hover:border-accent/20 transition-all duration-300"
+								>
+									<div
+										class="text-4xl font-heading font-bold text-accent mb-1 stat-number"
+										data-target={s.value}
 									>
-										<div
-											class="text-4xl font-heading font-bold text-accent mb-1 stat-number"
-											data-target={s.value}
-										>
-											{s.value}+
-										</div>
-										<div
-											class="text-sm font-bold text-gray-500 group-hover:text-navy transition-colors uppercase tracking-wider"
-										>
-											<LangText k={s.k} />
-										</div>
-									</a>
-								</>
+										{s.value}+
+									</div>
+									<div
+										class="text-sm font-bold text-gray-500 group-hover:text-navy transition-colors uppercase tracking-wider"
+									>
+										<LangText k={s.k} />
+									</div>
+								</a>
 							))
 						}
 					</div>
@@ -382,58 +379,52 @@ const jsonLd = {
 					research.map((area) => {
 						const p = pillars[area.id as PillarKey];
 						return (
-							<>
-								{" "}
-								<a
-									href={p.href}
-									class="group p-6 bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 card-hover relative overflow-hidden border border-gray-100 hover:border-accent/30"
+							<a
+								href={p.href}
+								class="group p-6 bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 card-hover relative overflow-hidden border border-gray-100 hover:border-accent/30"
+							>
+								<div
+									class="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
 								>
-									<div
-										class="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-									>
-									</div>
+								</div>
 
-									<div
-										class={`absolute -bottom-6 -right-2 w-32 h-32 ${p.text} opacity-10 group-hover:opacity-30 transition-all duration-500 pointer-events-none transform rotate-12 group-hover:rotate-0 group-hover:scale-110`}
-									>
-										<Icon name={p.icon} class="w-full h-full" sw={1.5} classLast />
-									</div>
+								<div
+									class={`absolute -bottom-6 -right-2 w-32 h-32 ${p.text} opacity-10 group-hover:opacity-30 transition-all duration-500 pointer-events-none transform rotate-12 group-hover:rotate-0 group-hover:scale-110`}
+								>
+									<Icon name={p.icon} class="w-full h-full" sw={1.5} />
+								</div>
 
-									<div class="relative z-10 flex flex-col h-full">
-										<div
-											class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center mb-4 text-navy group-hover:text-accent group-hover:scale-110 transition-all duration-300"
-										>
-											<Icon name={p.icon} class="w-7 h-7" />
-										</div>
-										<h3
-											class="text-lg font-semibold text-navy mb-2 group-hover:text-accent transition-colors text-left"
-										>
-											<LangText en={area.title} zh={area.title_zh} />
-										</h3>
-										<ul
-											class="text-sm text-gray-text text-left mb-6 flex-grow space-y-1.5 list-none"
-										>
-											{
-												area.topics.map((topic) => (
-													<>
-														{" "}
-														<li class="flex items-start gap-2">
-															<span class="text-accent mt-1">•</span>
-															<LangText en={topic.title} zh={topic.title_zh} />
-														</li>
-													</>
-												))
-											}
-										</ul>
-										<div
-											class="mt-auto flex items-center text-sm font-bold text-accent group-hover:translate-x-1 transition-transform"
-										>
-											<LangText k="common.showMore" />
-											<Icon name="arrow-right" class="w-4 h-4 ml-1" />
-										</div>
+								<div class="relative z-10 flex flex-col h-full">
+									<div
+										class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center mb-4 text-navy group-hover:text-accent group-hover:scale-110 transition-all duration-300"
+									>
+										<Icon name={p.icon} class="w-7 h-7" />
 									</div>
-								</a>
-							</>
+									<h3
+										class="text-lg font-semibold text-navy mb-2 group-hover:text-accent transition-colors text-left"
+									>
+										<LangText en={area.title} zh={area.title_zh} />
+									</h3>
+									<ul
+										class="text-sm text-gray-text text-left mb-6 flex-grow space-y-1.5 list-none"
+									>
+										{
+											area.topics.map((topic) => (
+												<li class="flex items-start gap-2">
+													<span class="text-accent mt-1">•</span>
+													<LangText en={topic.title} zh={topic.title_zh} />
+												</li>
+											))
+										}
+									</ul>
+									<div
+										class="mt-auto flex items-center text-sm font-bold text-accent group-hover:translate-x-1 transition-transform"
+									>
+										<LangText k="common.showMore" />
+										<Icon name="arrow-right" class="w-4 h-4 ml-1" />
+									</div>
+								</div>
+							</a>
 						);
 					})
 				}

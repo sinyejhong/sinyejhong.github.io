@@ -5,7 +5,6 @@ import MemberCard from "../components/MemberCard.astro";
 import GalleryCard from "../components/GalleryCard.astro";
 import PageHero from "../components/PageHero.astro";
 import FilterButton from "../components/FilterButton.astro";
-import LangText from "../components/i18n/LangText.astro";
 import members from "../data/members.json";
 import galleryItems from "../data/gallery.json";
 
@@ -31,12 +30,10 @@ const galleryTabs = [
             value: (director ? 1 : 0) + currentMembers.length,
             en: "Team Members",
             zh: "團隊成員",
+            noteEn: "(Director + Current Members)",
+            noteZh: "（主持人 + 現任成員）",
         }}
-    >
-        <Fragment slot="note">
-            <LangText en="(Director + Current Members)" zh="（主持人 + 現任成員）" />
-        </Fragment>
-    </PageHero>
+    />
 
     <section class="section-padding bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -88,15 +85,7 @@ const galleryTabs = [
             <div class="flex flex-wrap justify-center gap-3 mb-8">
                 {
                     galleryTabs.map((tab) => (
-                        <>
-                            {" "}
-                            <FilterButton
-                                hook="gallery-filter"
-                                active={tab.filter === "all"}
-                                {...tab}
-                                class="inline-flex items-center gap-1.5"
-                            />
-                        </>
+                        <FilterButton hook="gallery-filter" active={tab.filter === "all"} {...tab} />
                     ))
                 }
             </div>
