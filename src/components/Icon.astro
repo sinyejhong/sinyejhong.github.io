@@ -2,7 +2,9 @@
 // SVG icon from the registry in src/utils/icons.ts, for example a "line" icon:
 //   <svg class="…" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="…"></path></svg>
 // Props: name; class; sw = stroke-width of each <path> of a "line" icon
-// (default 2); any other attribute (aria-hidden, …) is added to the <svg>.
+// (default 2); any other attribute is added to the <svg>. Icons are decorative:
+// aria-hidden unless a caller overrides it (the text or aria-label next to an
+// icon names the link or button).
 import { icons, svgTemplates, type IconName } from "../utils/icons";
 
 interface Props {
@@ -25,4 +27,4 @@ const paths = [p].flat().map((d) =>
     : `<path${stroke} fill-rule="evenodd" d="${d.evenodd}" clip-rule="evenodd"></path>`,
 );
 ---
-<svg class={cls} {...tpl} {...rest} set:html={paths.join("")} />
+<svg class={cls} aria-hidden="true" {...tpl} {...rest} set:html={paths.join("")} />

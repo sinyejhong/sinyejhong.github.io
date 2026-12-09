@@ -39,7 +39,7 @@ const sizes = await Promise.all(images.map(getImageSize));
         <Icon name="close" class="w-5 h-5" />
     </button>
 
-    <div class="overflow-y-auto max-h-[90vh] p-8 custom-scrollbar">
+    <div class="overflow-y-auto max-h-[90vh] p-8 custom-scrollbar" tabindex="0">
         <slot />
 
         <div class="space-y-4">
