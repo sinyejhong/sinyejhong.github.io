@@ -25,13 +25,12 @@ const pubsByYear = [...new Set(sortedPubs.map((p) => p.year))].map((year) => ({
     pubs: sortedPubs.filter((p) => p.year === year),
 }));
 
-// Structured data: publication list
-const siteUrl = "https://sinyejhong.github.io";
+// Structured data: publication list (Astro.site ends with "/")
 const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Publications — ASI² Lab",
-    url: `${siteUrl}/publications/`,
+    url: `${Astro.site}publications/`,
     mainEntity: {
         "@type": "ItemList",
         itemListElement: sortedPubs.map((p, i) => ({

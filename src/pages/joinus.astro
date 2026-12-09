@@ -5,6 +5,7 @@ import SectionHeader from "../components/SectionHeader.astro";
 import Icon from "../components/Icon.astro";
 import LangText from "../components/i18n/LangText.astro";
 import LangBlock from "../components/i18n/LangBlock.astro";
+import { contact } from "../i18n/ui";
 import { getImageSize } from "../utils/imageSize";
 
 // A 640 px copy of Logo2.png sized for this watermark (Logo2.png itself is also
@@ -15,7 +16,7 @@ const watermarkLogoSize = await getImageSize(watermarkLogo);
 const gradientText = "text-transparent bg-clip-text bg-gradient-to-r from-accent-light to-rose-400";
 
 // The CTA's mail subject in the page language (data-i18n-href-*, see i18n.ts)
-const mailto = (subject: string) => `mailto:sinyejhong@mail.ntust.edu.tw?subject=${encodeURIComponent(subject)}`;
+const mailto = (subject: string) => `mailto:${contact.email}?subject=${encodeURIComponent(subject)}`;
 const mailtoEn = mailto("Interested in Joining ASI² Lab");
 
 const benefits = [
@@ -172,7 +173,7 @@ const requirements = [
 
                     <div class="space-y-4">
                         <a
-                            href="mailto:sinyejhong@mail.ntust.edu.tw"
+                            href={`mailto:${contact.email}`}
                             class="relative z-10 flex items-center gap-3 text-navy hover:text-accent transition-colors group"
                         >
                             <div
@@ -181,7 +182,7 @@ const requirements = [
                                 <Icon name="mail" class="w-4 h-4 text-accent" />
                             </div>
                             <span class="font-medium text-sm"
-                                >sinyejhong@mail.ntust.edu.tw</span
+                                >{contact.email}</span
                             >
                         </a>
 
@@ -200,10 +201,10 @@ const requirements = [
                                     <span class="font-medium text-navy"
                                         >TaiwanTech Hwa Hsia Campus</span
                                     ><br />
-                                    Tel: <a href="tel:+886289415111" class="relative z-10 hover:text-accent transition-colors">+886-2-8941-5111</a> ext. 1963</Fragment>
+                                    Tel: <a href={contact.tel} class="relative z-10 hover:text-accent transition-colors">{contact.phone}</a> ext. 1963</Fragment>
                                     <Fragment slot="zh">新北市 <span class="font-medium text-navy">國立臺灣科技大學 華夏校區</span><br />
                                     教學大樓 2 樓 C209-3<br />
-                                    電話：<a href="tel:+886289415111" class="relative z-10 hover:text-accent transition-colors">+886-2-8941-5111</a> 分機 1963</Fragment>
+                                    電話：<a href={contact.tel} class="relative z-10 hover:text-accent transition-colors">{contact.phone}</a> 分機 1963</Fragment>
                                 </LangBlock>
                             </div>
                         </div>
@@ -225,11 +226,11 @@ const requirements = [
                                     ><br />
                                     No.111, Gongzhuan Rd., Zhonghe Dist.,<br />
                                     New Taipei City, Taiwan<br />
-                                    Tel: <a href="tel:+886289415111" class="relative z-10 hover:text-accent transition-colors">+886-2-8941-5111</a> ext. 1916</Fragment>
+                                    Tel: <a href={contact.tel} class="relative z-10 hover:text-accent transition-colors">{contact.phone}</a> ext. {contact.labExt}</Fragment>
                                     <Fragment slot="zh">新北市 <span class="font-medium text-navy">國立臺灣科技大學 華夏校區</span><br />
                                     教學大樓 2 樓 C216<br />
                                     中和區公專路 111 號<br />
-                                    電話：<a href="tel:+886289415111" class="relative z-10 hover:text-accent transition-colors">+886-2-8941-5111</a> 分機 1916</Fragment>
+                                    電話：<a href={contact.tel} class="relative z-10 hover:text-accent transition-colors">{contact.phone}</a> 分機 {contact.labExt}</Fragment>
                                 </LangBlock>
                             </div>
                         </div>

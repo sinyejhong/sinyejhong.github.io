@@ -15,7 +15,7 @@ import Icon from "../components/Icon.astro";
 import LangText from "../components/i18n/LangText.astro";
 import LangBlock from "../components/i18n/LangBlock.astro";
 import LanguageToggle from "../components/i18n/LanguageToggle.astro";
-import type { UIKey } from "../i18n/ui";
+import { contact, type UIKey } from "../i18n/ui";
 import { getImageSize } from "../utils/imageSize";
 
 const {
@@ -278,10 +278,10 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
               <li class="flex items-center gap-2">
                 <Icon name="mail" class="w-4 h-4" />
                 <a
-                  href="mailto:sinyejhong@mail.ntust.edu.tw"
+                  href={`mailto:${contact.email}`}
                   class="hover:text-accent transition-colors"
                 >
-                  sinyejhong@mail.ntust.edu.tw
+                  {contact.email}
                 </a>
               </li>
               <li class="flex items-start gap-2">
@@ -302,10 +302,10 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
                 <Icon name="phone" class="w-4 h-4 mt-0.5" />
                 <LangBlock as="span">
                   <Fragment slot="en"
-                    >Tel: <a href="tel:+886289415111" class="hover:text-white transition-colors">+886-2-8941-5111</a> ext. 1916</Fragment
+                    >Tel: <a href={contact.tel} class="hover:text-white transition-colors">{contact.phone}</a> ext. {contact.labExt}</Fragment
                   >
                   <Fragment slot="zh"
-                    >電話：<a href="tel:+886289415111" class="hover:text-white transition-colors">+886-2-8941-5111</a> 分機 1916</Fragment
+                    >電話：<a href={contact.tel} class="hover:text-white transition-colors">{contact.phone}</a> 分機 {contact.labExt}</Fragment
                   >
                 </LangBlock>
               </li>

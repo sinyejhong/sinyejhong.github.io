@@ -11,16 +11,18 @@ import FilterButton from "../components/FilterButton.astro";
 import YearHeader from "../components/YearHeader.astro";
 import AwardCard from "../components/AwardCard.astro";
 import awards from "../data/awards.json";
+import career from "../data/career.json";
 import service from "../data/service.json";
+import { contact } from "../i18n/ui";
 import { getImageSize } from "../utils/imageSize";
-import { checkFields } from "../utils/checkData";
+import { checkFields, checkList } from "../utils/checkData";
 import type { IconName } from "../utils/icons";
+import type { ComponentProps } from "astro/types";
 
 const profilePhoto = "/images/members/sinyejhong.jpg";
 const profilePhotoSize = await getImageSize(profilePhoto);
 
 // Online profiles: hero buttons and the JSON-LD sameAs (in this order).
-const email = "sinyejhong@mail.ntust.edu.tw";
 const profiles = {
     scholar: "https://scholar.google.com/citations?user=0aR6RcIAAAAJ&hl=zh-TW",
     faculty: "https://innc.ntust.edu.tw/p/405-1111-137656,c11515.php?Lang=zh-tw",
@@ -32,7 +34,7 @@ const profiles = {
 // Hero buttons in two rows: Contact (mailto) in accent, the others open a new tab.
 const heroLinks: { href: string; icon: IconName; en: string; zh?: string }[][] = [
     [
-        { href: `mailto:${email}`, icon: "mail", en: "Contact", zh: "聯絡" },
+        { href: `mailto:${contact.email}`, icon: "mail", en: "Contact", zh: "聯絡" },
         { href: "/document/CV.pdf", icon: "document-download", en: "Download CV", zh: "下載 CV" },
         { href: profiles.faculty, icon: "office-building", en: "Faculty Profile", zh: "教師簡介" },
     ],
@@ -46,6 +48,37 @@ const contactButton =
     "inline-flex items-center gap-2 px-5 py-2.5 bg-accent hover:bg-accent-light text-white rounded-lg transition-all duration-200 cursor-pointer hover:shadow-lg";
 const linkButton =
     "inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/30 transition-all duration-200 cursor-pointer";
+
+// Education and Work Experience: the two lists of src/data/career.json, shown in
+// file order, one TimelineCard per entry (its props are the fields). An entry
+// typed wrong fails the build (checkList), as does a logo outside /images/.
+type CareerEntry = ComponentProps<typeof TimelineCard>;
+const [education, experience] = (["education", "experience"] as const).map((list) =>
+    checkList<CareerEntry>(
+        `career.json ${list}`,
+        career[list],
+        ["title", "organization", "period", "location", "iconType"],
+        [
+            "title_zh",
+            "organization_zh",
+            "organizationUrl",
+            "period_zh",
+            "location_zh",
+            "department",
+            "department_zh",
+            "certificateUrl",
+            "certificateLabel",
+            "certificateLabel_zh",
+            "watermarkLogo",
+            "watermarkBottom",
+            "watermarkRight",
+        ],
+    ).map((entry, i) => {
+        if (entry.watermarkLogo && !entry.watermarkLogo.startsWith("/images/"))
+            throw new Error(`career.json ${list}[${i}]: watermarkLogo "${entry.watermarkLogo}" does not start with /images/`);
+        return entry;
+    }),
+);
 
 // Professional Activities: the lists are in src/data/service.json. `category`
 // picks an entry's tab; within a tab entries keep their order in the file
@@ -169,26 +202,25 @@ const honorYears = [...new Set(sortedAwards.map((a) => a.year))].map((year) => (
     items: sortedAwards.filter((a) => a.year === year),
 }));
 
-// Structured data: profile page for the PI
-const siteUrl = "https://sinyejhong.github.io";
+// Structured data: profile page for the PI (Astro.site ends with "/")
 const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     mainEntity: {
         "@type": "Person",
-        "@id": `${siteUrl}/about/#person`,
+        "@id": `${Astro.site}about/#person`,
         name: "Sin-Ye Jhong",
         alternateName: "鍾昕燁",
         jobTitle: "Assistant Professor",
-        email,
-        url: `${siteUrl}/about/`,
-        image: `${siteUrl}/images/members/sinyejhong2.jpg`,
+        email: contact.email,
+        url: `${Astro.site}about/`,
+        image: `${Astro.site}images/members/sinyejhong2.jpg`,
         affiliation: {
             "@type": "CollegeOrUniversity",
             name: "National Taiwan University of Science and Technology",
             alternateName: "NTUST",
         },
-        worksFor: { "@id": `${siteUrl}/#organization` },
+        worksFor: { "@id": `${Astro.site}#organization` },
         sameAs: Object.values(profiles),
     },
 };
@@ -402,46 +434,7 @@ const jsonLd = {
             <SectionHeader title="Education" titleZh="學歷" />
 
             <div class="space-y-6">
-                <TimelineCard
-                    title="Ph.D. in Engineering Science"
-                    titleZh="工程科學博士"
-                    organization="National Cheng Kung University (NCKU)"
-                    organizationZh="國立成功大學 (NCKU)"
-                    organizationUrl="https://www.es.ncku.edu.tw/esncku/zh/"
-                    period="2019 - 2024"
-                    location="Tainan, Taiwan"
-                    locationZh="臺灣臺南"
-                    iconType="phd"
-                    watermarkLogo="/images/Logo/NCKU.png"
-                />
-
-                <TimelineCard
-                    title="M.S. in Automation Technology"
-                    titleZh="自動化科技碩士"
-                    organization="National Taipei University of Technology (NTUT)"
-                    organizationZh="國立臺北科技大學 (NTUT)"
-                    organizationUrl="https://giat.ntut.edu.tw/"
-                    period="2017 - 2019"
-                    location="Taipei, Taiwan"
-                    locationZh="臺灣臺北"
-                    iconType="masters"
-                    watermarkLogo="/images/Logo/NTUT.png"
-                    watermarkOffset={{ bottom: "0.25rem", right: "0.75rem" }}
-                />
-
-                <TimelineCard
-                    title="B.S. in Electrical Engineering"
-                    titleZh="電機工程學士"
-                    organization="Chinese Culture University (PCCU)"
-                    organizationZh="中國文化大學 (PCCU)"
-                    organizationUrl="https://ee.pccu.edu.tw/"
-                    period="2013 - 2017"
-                    location="Taipei, Taiwan"
-                    locationZh="臺灣臺北"
-                    iconType="bachelors"
-                    watermarkLogo="/images/Logo/PCCU.png"
-                    watermarkOffset={{ bottom: "0.5rem", right: "0rem" }}
-                />
+                {education.map((entry) => <TimelineCard {...entry} />)}
             </div>
         </div>
     </section>
@@ -451,127 +444,7 @@ const jsonLd = {
             <SectionHeader title="Work Experience" titleZh="工作經歷" />
 
             <div class="space-y-6">
-                <TimelineCard
-                    title="Assistant Professor"
-                    titleZh="助理教授"
-                    organization="National Taiwan University of Science and Technology (NTUST)"
-                    organizationZh="國立臺灣科技大學 (NTUST)"
-                    organizationUrl="https://www.ntust.edu.tw/"
-                    period="2025 - Present"
-                    periodZh="2025 - 至今"
-                    location="Taipei, Taiwan"
-                    locationZh="臺灣臺北"
-                    department="Graduate Institute of Intelligent Manufacturing Technology"
-                    departmentZh="智慧製造科技研究所"
-                    iconType="professor"
-                    isCurrent={true}
-                    watermarkLogo="/images/Logo/NTUST.png"
-                />
-
-                <TimelineCard
-                    title="Director"
-                    titleZh="理事"
-                    organization="IET Taipei Local Network"
-                    organizationUrl="https://www.iettaiwan.org.tw/"
-                    period="2026 - Present"
-                    periodZh="2026 - 至今"
-                    location="Taipei, Taiwan"
-                    locationZh="臺灣臺北"
-                    iconType="leadership"
-                    isCurrent={true}
-                    watermarkLogo="/images/Logo/IET.png"
-                />
-
-                <TimelineCard
-                    title="AI Application Consultant"
-                    titleZh="AI 應用顧問"
-                    organization="Power Data Co., Ltd."
-                    organizationZh="勝力數智股份有限公司 (Power Data Co., Ltd.)"
-                    organizationUrl="https://www.powerdata.com.tw/"
-                    period="2025 - 2026"
-                    periodZh="2025 - 2026"
-                    location="Yunlin, Taiwan"
-                    locationZh="臺灣雲林"
-                    department="Strategic Technical Advisory & Digital Transformation"
-                    departmentZh="策略技術顧問與數位轉型"
-                    certificateUrl="/document/PowerData_AI_Consultant_Appointment.pdf"
-                    certificateLabel="Appointment Letter"
-                    certificateLabelZh="聘書"
-                    iconType="industry"
-                    watermarkLogo="/images/Logo/PowerData.png"
-                />
-
-                <TimelineCard
-                    title="Assistant Professor"
-                    titleZh="助理教授"
-                    organization="Tamkang University (TKU)"
-                    organizationZh="淡江大學 (TKU)"
-                    organizationUrl="https://www.tku.edu.tw/"
-                    period="2025"
-                    location="New Taipei, Taiwan"
-                    locationZh="臺灣新北"
-                    department="Department of Artificial Intelligence"
-                    departmentZh="人工智慧學系"
-                    iconType="professor"
-                    watermarkLogo="/images/Logo/TKU.png"
-                />
-
-                <TimelineCard
-                    title="Research Fellow"
-                    titleZh="研究員"
-                    organization="National Taiwan University of Science and Technology (NTUST)"
-                    organizationZh="國立臺灣科技大學 (NTUST)"
-                    organizationUrl="https://www.ntust.edu.tw/"
-                    period="2023 - 2024"
-                    location="Taipei, Taiwan"
-                    locationZh="臺灣臺北"
-                    department="Smart Electric Vehicle (SEV) Research Center"
-                    departmentZh="智慧電動車 (SEV) 研究中心"
-                    iconType="research"
-                    watermarkLogo="/images/Logo/NTUST.png"
-                />
-
-                <TimelineCard
-                    title="Visiting Scholar"
-                    titleZh="訪問學者"
-                    organization="University of South Florida (USF)"
-                    organizationZh="南佛羅里達大學 (USF)"
-                    organizationUrl="https://www.usf.edu/"
-                    period="2024"
-                    location="Tampa, FL, USA"
-                    locationZh="美國佛羅里達州坦帕"
-                    department="Department of Electrical Engineering"
-                    departmentZh="電機工程學系"
-                    iconType="visiting"
-                    watermarkLogo="/images/Logo/USF.png"
-                />
-
-                <TimelineCard
-                    title="Vice Chair"
-                    titleZh="副主席"
-                    organization="IET Taipei Local Network"
-                    organizationUrl="https://www.iettaiwan.org.tw/news_detail_78.htm"
-                    period="2019"
-                    location="Taipei, Taiwan"
-                    locationZh="臺灣臺北"
-                    department="Young Professionals Group"
-                    departmentZh="青年專業人士組 (Young Professionals Group)"
-                    iconType="leadership"
-                    watermarkLogo="/images/Logo/IET.png"
-                />
-
-                <TimelineCard
-                    title="Computer Vision R&D Intern"
-                    titleZh="Computer Vision 研發實習生"
-                    organization="Real Touch Corp. Ltd."
-                    organizationZh="健中資訊股份有限公司 (Real Touch Corp. Ltd.)"
-                    period="2016 - 2017"
-                    location="New Taipei, Taiwan"
-                    locationZh="臺灣新北"
-                    department="Product R&D Department"
-                    departmentZh="產品研發部"
-                    iconType="industry"
-                />
+                {experience.map((entry) => <TimelineCard {...entry} />)}
             </div>
         </div>
     </section>

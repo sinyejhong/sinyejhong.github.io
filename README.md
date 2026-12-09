@@ -41,7 +41,7 @@ src/
 │   │              #   FilterBar, FilterButton, YearHeader, ServicePanel, Hl), Icon, Lightbox, NewsCarousel
 │   └── i18n/      # LangText, LangBlock, LanguageToggle
 ├── data/          # JSON content (see "Updating Content")
-├── i18n/          # Language config, UI dictionary (ui.ts), date formatting (format.ts)
+├── i18n/          # Language config, UI dictionary and contact details (ui.ts), date formatting (format.ts)
 ├── layouts/       # Shared BaseLayout
 ├── pages/         # Routes: about, research, projects, publications, awards, members, ...
 ├── scripts/       # Client-side scripts: language toggle (i18n.ts), filter tabs (filterTabs.ts),
@@ -77,6 +77,7 @@ Most content is data-driven. Edit the JSON files under `src/data/` and the site 
 | `src/data/projects.json`      | Industry, government, and university projects                                       |
 | `src/data/partners.json`      | "Our Partners" logo wall (Projects page)                                            |
 | `src/data/research.json`      | Research pillars: the Home-page cards and the Research page                         |
+| `src/data/career.json`        | About page: Education and Work Experience                                           |
 | `src/data/service.json`       | About page: reviewer & editorial service, memberships, thesis committees, conference organization, invited talks |
 | `src/data/teaching.json`      | Courses (Teaching page)                                                             |
 | `src/data/members.json`       | Director and current members                                                        |
@@ -98,11 +99,11 @@ The order on the pages:
 
 - `news.json`, `engagements.json`, `gallery.json`, `service.json` and `teaching.json` are shown in file order: a new entry goes first (newest first; `service.json` has its own rule below).
 - `members.json` is shown in file order: the entry with `status` `director` heads the page, then every `current` member in the order of the file; entries with another `status` are not shown.
-- `partners.json` and `research.json` keep their file order (columns and logos; Research Pillar 01, 02, 03).
+- `partners.json`, `research.json` and `career.json` keep their file order (columns and logos; Research Pillar 01, 02, 03; About's cards).
 - `projects.json` is sorted by the page: latest end first, then latest start (see `duration` below).
 - `publications.json` and `awards.json` are sorted by `year` only, newest year first; within a year they keep their file order. `publications.json` is grouped by `type` (journal, then conference, then patent), newest first: a new publication goes first in its group. `awards.json` is grouped by `category` (in the file now: `merit`, `paper`, `competition`), newest first: a new award goes first in its group.
 
-For `service.json`, `teaching.json`, `projects.json`, `partners.json` and `research.json` the build checks every entry and stops with a message naming the file and the entry (a project by its `id`; any other entry, or a project without `id`, by its position counted from 0) when:
+For `service.json`, `teaching.json`, `projects.json`, `partners.json`, `research.json` and `career.json` the build checks every entry and stops with a message naming the file and the entry (a project by its `id`; any other entry, or a project without `id`, by its position counted from 0) when:
 
 - a required field is missing (`missing role`) or empty (`venue is empty`: `""`, only spaces, `null` or `[]`);
 - `tags`, `keywords`, `topics` or `partners` is not a list `[…]`, or `tags` / `keywords` has an empty item;
@@ -110,7 +111,7 @@ For `service.json`, `teaching.json`, `projects.json`, `partners.json` and `resea
 - a field is not one the page reads (a typo, or a field of another kind of entry);
 - a value is not one of those allowed below.
 
-An optional field that is `""` or only spaces counts as left out: a blank `url` gives no link, a blank `_zh` the English text. A field whose name starts with `_` (e.g. `"_note": "grant number to follow"`) is a private note: the build accepts it and no page shows it. This holds in these five files; the other six have no field check, so a misspelt or extra field there (with or without `_`) is not reported and simply not shown.
+An optional field that is `""` or only spaces counts as left out: a blank `url` gives no link, a blank `_zh` the English text. A field whose name starts with `_` (e.g. `"_note": "grant number to follow"`) is a private note: the build accepts it and no page shows it. This holds in these six files; the other six have no field check, so a misspelt or extra field there (with or without `_`) is not reported and simply not shown.
 
 **`service.json`** — three lists: `reviewer`, `memberships` and `activities`. To add an entry, copy one of the same kind, change the values and put it **first among the entries of its category** (newest first); reviewer and membership entries go where they should appear. The page adds all punctuation: do not put quotes around `title` or `session`, brackets around `note`, or a trailing comma after `role`. The counts on the tab buttons are worked out at build time.
 
@@ -134,6 +135,12 @@ An optional field that is `""` or only spaces counts as left out: a blank `url` 
 **`partners.json`** — one object per column of "Our Partners": `title` (required), `title_zh`, `emoji` (optional) and `partners`. Each partner has `name` (tooltip and alt text, English only) and `logo` (`/images/Logo/<file>`, the file placed in `public/images/Logo/`; its size is read at build time), and optionally `url`; without `url` the logo is shown but is not a link. To add a partner, add an object to that column's `partners`.
 
 **`research.json`** — one object per research pillar, in display order (Research Pillar 01, 02, 03). Required: `id`, `title`, `overview`, `image`, `topics` (each with `title` and `description`, plus optional `title_zh`, `description_zh`); optional: `title_zh`, `overview_zh`, `keywords` (a list of English tags for "Key Technologies"; without them the block is left out). `id` must be one of the research pillars in `researchPillarKeys` of `src/utils/pillars.ts` (`perception`, `inspection`, `robotics`); each has an entry in `pillars` there (icon, link, colour on the Home page) and in `themes` of `src/pages/research.astro` (colours and the short Chinese name of the page's menu; the type of `themes` asks for one per key). `id` is also the anchor `/research/#id`. The English menu name is the part of `title` before `&`. A new pillar therefore needs `pillars` and `researchPillarKeys` in `pillars.ts`, `themes` and `research.json`.
+
+**`career.json`** — the About page's Education and Work Experience cards: two lists, `education` and `experience`, each shown in file order (put a new entry where it should appear; copy one, then change the values). One entry is one card (the props of `TimelineCard`). Required: `title`, `organization`, `period`, `location`, `iconType`; optional: `title_zh`, `organization_zh`, `organizationUrl`, `period_zh`, `location_zh`, `department`, `department_zh`, `certificateUrl`, `certificateLabel`, `certificateLabel_zh`, `watermarkLogo`, `watermarkBottom`, `watermarkRight`.
+- `iconType` picks the icon and the colours (`types` in `src/components/TimelineCard.astro`): `phd`, `masters`, `bachelors`, `professor`, `research`, `visiting`, `industry` or `leadership` (another value gets the colours of `research` and no icon).
+- `period` is shown as written (`"2019 - 2024"`, `"2025"`); one containing `Present` (any case, e.g. `"2025 - Present"`) is a current position and gets the "Current" badge. Its Chinese goes in `period_zh` (`"2025 - 至今"`).
+- `organizationUrl` makes the organization a link. `certificateUrl` (a file in `public/document/`, e.g. `/document/<file>.pdf`) adds a small document link after the title, labelled `certificateLabel` / `certificateLabel_zh` (default "Certificate" / "證明文件").
+- `watermarkLogo` is the faint logo in the card's bottom right corner, an image path as described above (`/images/Logo/<file>`); a path not starting with `/images/` fails the build. Without it the card has no logo. `watermarkBottom` / `watermarkRight` move the logo from its default place, `0.5rem` from the bottom and right edges (CSS lengths such as `"0.25rem"`).
 
 ### Shared components and conventions
 

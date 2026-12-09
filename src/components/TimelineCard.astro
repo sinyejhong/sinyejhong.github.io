@@ -3,48 +3,52 @@ import Icon from "./Icon.astro";
 import LangText from "./i18n/LangText.astro";
 import { getImageSize } from "../utils/imageSize";
 
+// One entry of src/data/career.json (checked in about.astro).
 interface Props {
     title: string;
-    titleZh?: string;
+    title_zh?: string;
     organization: string;
-    organizationZh?: string;
+    organization_zh?: string;
     organizationUrl?: string;
     period: string;
-    periodZh?: string;
+    period_zh?: string;
     location: string;
-    locationZh?: string;
+    location_zh?: string;
     department?: string;
-    departmentZh?: string;
+    department_zh?: string;
     certificateUrl?: string;
     certificateLabel?: string;
-    certificateLabelZh?: string;
-    iconType: keyof typeof types;
-    isCurrent?: boolean;
+    certificateLabel_zh?: string;
+    iconType: string;
     watermarkLogo?: string;
-    watermarkOffset?: { bottom?: string; right?: string };
+    // The logo's distance from the bottom and right edges (CSS lengths)
+    watermarkBottom?: string;
+    watermarkRight?: string;
 }
 
 const {
     title,
-    titleZh,
+    title_zh,
     organization,
-    organizationZh,
+    organization_zh,
     organizationUrl,
     period,
-    periodZh,
+    period_zh,
     location,
-    locationZh,
+    location_zh,
     department,
-    departmentZh,
+    department_zh,
     certificateUrl,
     certificateLabel = "Certificate",
-    certificateLabelZh = "證明文件",
+    certificateLabel_zh = "證明文件",
     iconType,
-    isCurrent = false,
     watermarkLogo,
-    watermarkOffset = { bottom: "0.5rem", right: "0.5rem" },
+    watermarkBottom = "0.5rem",
+    watermarkRight = "0.5rem",
 } = Astro.props;
 
+// "2025 - Present": a current position, with the Current badge
+const isCurrent = /present/i.test(period);
 const logoSize = watermarkLogo ? await getImageSize(watermarkLogo) : undefined;
 
 // Colors [left border, icon box, background tint], in full for Tailwind
@@ -66,7 +70,7 @@ const types = {
     leadership: ["user-group", gray],
 } as const;
 // An unknown type gets the research colors and no icon
-const [icon, [border, iconBox, tint]] = types[iconType] ?? [null, navy];
+const [icon, [border, iconBox, tint]] = types[iconType as keyof typeof types] ?? [null, navy];
 ---
 
 <div
@@ -81,7 +85,7 @@ const [icon, [border, iconBox, tint]] = types[iconType] ?? [null, navy];
         watermarkLogo && (
             <div
                 class="absolute w-24 h-24 opacity-[0.10] group-hover:opacity-[0.20] transition-all duration-500 pointer-events-none select-none transform rotate-[-5deg] group-hover:rotate-0 group-hover:scale-105"
-                style={`bottom: ${watermarkOffset?.bottom || "0.5rem"}; right: ${watermarkOffset?.right || "0.5rem"};`}
+                style={`bottom: ${watermarkBottom}; right: ${watermarkRight};`}
             >
                 <img
                     src={watermarkLogo}
@@ -117,14 +121,14 @@ const [icon, [border, iconBox, tint]] = types[iconType] ?? [null, navy];
                     }
                 </div>
                 <span class="text-sm font-medium text-gray-500">
-                    <LangText en={period} zh={periodZh} />
+                    <LangText en={period} zh={period_zh} />
                 </span>
             </div>
 
             <h3
                 class="text-lg font-semibold text-navy mb-1.5 group-hover:text-accent transition-colors duration-200"
             >
-                <LangText en={title} zh={titleZh} />
+                <LangText en={title} zh={title_zh} />
                 {
                     certificateUrl && (
                         <a
@@ -134,12 +138,12 @@ const [icon, [border, iconBox, tint]] = types[iconType] ?? [null, navy];
                             class="inline-flex items-center gap-1 ml-2 align-middle px-2 py-0.5 rounded-full border border-gray-200 bg-white/70 text-xs font-medium text-gray-600 hover:text-accent hover:border-accent/40 hover:shadow-sm transition-all duration-200"
                             title={certificateLabel}
                             data-i18n-title-en={certificateLabel}
-                            data-i18n-title-zh={certificateLabelZh}
+                            data-i18n-title-zh={certificateLabel_zh}
                         >
                             <Icon name="document-text" class="w-3.5 h-3.5" />
                             <LangText
                                 en={certificateLabel}
-                                zh={certificateLabelZh}
+                                zh={certificateLabel_zh}
                             />
                         </a>
                     )
@@ -155,14 +159,14 @@ const [icon, [border, iconBox, tint]] = types[iconType] ?? [null, navy];
                             rel="noopener noreferrer"
                             class="hover:underline inline-flex items-center gap-1"
                         >
-                            <LangText en={organization} zh={organizationZh} />
+                            <LangText en={organization} zh={organization_zh} />
                             <Icon
                                 name="external-link"
                                 class="w-3.5 h-3.5 opacity-50"
                             />
                         </a>
                     ) : (
-                        <LangText en={organization} zh={organizationZh} />
+                        <LangText en={organization} zh={organization_zh} />
                     )
                 }
             </p>
@@ -173,13 +177,13 @@ const [icon, [border, iconBox, tint]] = types[iconType] ?? [null, navy];
                 {
                     department && (
                         <span>
-                            <LangText en={department} zh={departmentZh} />
+                            <LangText en={department} zh={department_zh} />
                         </span>
                     )
                 }
                 <span class="flex items-center gap-1 sm:ml-auto">
                     <Icon name="location" class="w-3.5 h-3.5" />
-                    <LangText en={location} zh={locationZh} />
+                    <LangText en={location} zh={location_zh} />
                 </span>
             </div>
         </div>

@@ -60,3 +60,12 @@ export const ui = {
 } as const;
 
 export type UIKey = keyof typeof ui;
+
+// Contact details of the footer, Join Us and About, the same in both languages.
+// The number is the university's; the lab (C216) is extension 1916.
+export const contact = {
+  email: "sinyejhong@mail.ntust.edu.tw",
+  phone: "+886-2-8941-5111",
+  tel: "tel:+886289415111",
+  labExt: "1916",
+};

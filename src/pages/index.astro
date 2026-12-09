@@ -44,28 +44,27 @@ const stats = [
 	{ href: "/members/", value: membersCount, k: "home.statMembers" },
 ] as const;
 
-// Structured data: website + research organization
-const siteUrl = "https://sinyejhong.github.io";
+// Structured data: website + research organization (Astro.site ends with "/")
 const jsonLd = {
 	"@context": "https://schema.org",
 	"@graph": [
 		{
 			"@type": "WebSite",
-			"@id": `${siteUrl}/#website`,
-			url: `${siteUrl}/`,
+			"@id": `${Astro.site}#website`,
+			url: `${Astro.site}`,
 			name: "ASI² Lab — NTUST",
 			description:
 				"Autonomous Systems and Intelligent Interaction Laboratory at National Taiwan University of Science and Technology",
 			inLanguage: "en",
-			publisher: { "@id": `${siteUrl}/#organization` },
+			publisher: { "@id": `${Astro.site}#organization` },
 		},
 		{
 			"@type": "ResearchOrganization",
-			"@id": `${siteUrl}/#organization`,
+			"@id": `${Astro.site}#organization`,
 			name: "Autonomous Systems and Intelligent Interaction Laboratory",
 			alternateName: ["ASI² Lab", "自主系統與智慧互動實驗室"],
-			url: `${siteUrl}/`,
-			logo: `${siteUrl}/images/Logo2.png`,
+			url: `${Astro.site}`,
+			logo: `${Astro.site}images/Logo2.png`,
 			parentOrganization: {
 				"@type": "CollegeOrUniversity",
 				name: "National Taiwan University of Science and Technology",
@@ -73,7 +72,7 @@ const jsonLd = {
 			},
 			founder: {
 				"@type": "Person",
-				"@id": `${siteUrl}/about/#person`,
+				"@id": `${Astro.site}about/#person`,
 				name: "Sin-Ye Jhong",
 				jobTitle: "Assistant Professor",
 			},
