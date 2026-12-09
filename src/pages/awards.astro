@@ -22,10 +22,6 @@ const tabs = categories
     .map((c) => ({ ...c, count: sortedAwards.filter((a) => a.category === c.filter).length }))
     .filter((c) => c.count > 0);
 const years = [...new Set(sortedAwards.map((a) => a.year))];
-// The thumbnails of the first two cards (the first row on desktop) load eagerly:
-// one of them can be the page's LCP element. Later cards stay lazy even when a
-// first-row card has no image.
-const eagerIds = sortedAwards.slice(0, 2).map((a) => a.id);
 ---
 
 <BaseLayout
@@ -96,7 +92,7 @@ const eagerIds = sortedAwards.slice(0, 2).map((a) => a.id);
                                         class="award-item"
                                         data-category={award.category}
                                     >
-                                        <AwardCard award={award} eager={eagerIds.includes(award.id)} />
+                                        <AwardCard award={award} />
                                     </div>
                                 ))}
                             </div>

@@ -10,12 +10,9 @@ interface Props {
     // "pi": the PI's honors list on /about, with its own colors and no
     // description, certificate or lightbox (awards.json feeds both pages)
     variant?: "pi";
-    // Load the certificate thumbnail at once: the first ones on /awards/ can be
-    // the page's LCP element
-    eager?: boolean;
 }
 
-const { award, variant, eager = false } = Astro.props;
+const { award, variant } = Astro.props;
 const {
     id,
     title,
@@ -155,7 +152,7 @@ const [cardColors, iconBox, badgeColors] =
                             width={coverSize?.width}
                             height={coverSize?.height}
                             class="w-full h-28 object-cover object-top transition-transform duration-500 group-hover/thumb:scale-105"
-                            loading={eager ? "eager" : "lazy"}
+                            loading="lazy"
                         />
                         <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-300" />
                         <div class="absolute bottom-1.5 right-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-black/55 text-white backdrop-blur-sm border border-white/20">
