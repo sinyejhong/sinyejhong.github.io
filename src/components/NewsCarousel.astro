@@ -2,7 +2,7 @@
 import Icon from "./Icon.astro";
 import LangText from "./i18n/LangText.astro";
 import { getImageSize } from "../utils/imageSize";
-import { pillarOf } from "../utils/pillars";
+import { pillarOf, pillars } from "../utils/pillars";
 import { dateInfo } from "../i18n/format";
 
 interface NewsItem {
@@ -102,12 +102,12 @@ function highlightText(
     return out;
 }
 
-// Localized highlighted HTML: falls back to English fields when a _zh variant
-// is missing, so a partially-translated item never blanks out in Chinese.
+// Localized highlighted HTML: falls back to the English fields when text_zh is
+// missing or empty, so a partially-translated item never blanks out in Chinese.
 function highlightItem(item: NewsItem, lang: "en" | "zh"): string {
-    if (lang === "zh") {
+    if (lang === "zh" && item.text_zh) {
         return highlightText(
-            item.text_zh ?? item.text,
+            item.text_zh,
             item.highlights_zh ?? item.highlights,
             item.links_zh ?? item.links,
             item.emphasis_zh ?? item.emphasis,
@@ -251,7 +251,7 @@ const navButtonClass =
                                                     <span
                                                         class:list={[
                                                             "text-[0.6rem] font-bold tracking-widest uppercase text-right opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0",
-                                                            item.pillar === "inspection" ? "pr-1 pb-0 -mt-3" : "pr-1 pb-1 -mt-2",
+                                                            p === pillars.inspection ? "pr-1 pb-0 -mt-3" : "pr-1 pb-1 -mt-2",
                                                         ]}
                                                     >
                                                         {/* Each label keeps a space on both sides; the modal script trims them */}
@@ -293,7 +293,7 @@ const navButtonClass =
                                                 class="news-open-detail self-start inline-flex items-center gap-1 text-sm font-bold text-accent hover:gap-2 transition-all mb-4"
                                                 aria-label={readMore}
                                                 data-i18n-aria-en={readMore}
-                                                data-i18n-aria-zh={`閱讀更多：${(item.text_zh ?? item.text).slice(0, 40)}`}
+                                                data-i18n-aria-zh={`閱讀更多：${(item.text_zh || item.text).slice(0, 40)}`}
                                             >
                                                 <LangText en="Read more" zh="閱讀更多" />
                                                 <Icon name="chevron-right" class="w-4 h-4" />
@@ -402,10 +402,12 @@ const navButtonClass =
                 const [labelEn, labelZh] = article.querySelectorAll("a[title] [data-lang-en], a[title] [data-lang-zh]");
                 modalPillar.classList.remove("hidden");
                 // An unknown pillar has no watermark: show its key instead
-                modalPillar.innerHTML = labelEn
-                    ? `  <span data-lang-en>${labelEn.innerHTML.trim()}</span> <span data-lang-zh>${labelZh.innerHTML.trim()}</span>  `
-                    : d.pillar;
-                modalPillar.classList.add(...d.pillarClass!.split(" "));
+                if (labelEn && labelZh) {
+                    modalPillar.innerHTML = `  <span data-lang-en>${labelEn.innerHTML.trim()}</span> <span data-lang-zh>${labelZh.innerHTML.trim()}</span>  `;
+                } else {
+                    modalPillar.textContent = d.pillar;
+                }
+                modalPillar.classList.add(...d.pillarClass!.trim().split(/\s+/));
             }
 
             modalGallery.innerHTML = "";
@@ -457,7 +459,8 @@ const navButtonClass =
 
         // Close button, backdrop, or a card (except an inline link in it)
         root.addEventListener("click", (e) => {
-            const target = e.target as Element;
+            const target = e.target;
+            if (!(target instanceof Element)) return;
             if (target === detailModal || target.closest(".detail-close")) {
                 closeDetailModal();
             } else if (!target.closest("a")) {

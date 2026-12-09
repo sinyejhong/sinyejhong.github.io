@@ -7,7 +7,7 @@ import { getImageSize } from "../utils/imageSize";
 
 interface Props {
     // One projects.json entry; `status` is computed by the page.
-    project: (typeof projects)[number];
+    project: Omit<(typeof projects)[number], "status"> & { status: "ongoing" | "completed" };
 }
 
 const {
