@@ -176,6 +176,7 @@ const jsonLd = {
     "@type": "ProfilePage",
     mainEntity: {
         "@type": "Person",
+        "@id": `${siteUrl}/about/#person`,
         name: "Sin-Ye Jhong",
         alternateName: "鍾昕燁",
         jobTitle: "Assistant Professor",
@@ -283,7 +284,7 @@ const jsonLd = {
         </div>
     </section>
 
-    <section class="section-padding bg-gray-bg">
+    <section id="bio" class="section-padding bg-gray-bg">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader title="Biography" titleZh="個人簡介" />
 
@@ -396,7 +397,7 @@ const jsonLd = {
         </div>
     </section>
 
-    <section class="section-padding bg-white">
+    <section id="education" class="section-padding bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader title="Education" titleZh="學歷" />
 
@@ -445,7 +446,7 @@ const jsonLd = {
         </div>
     </section>
 
-    <section class="section-padding bg-gray-bg">
+    <section id="experience" class="section-padding bg-gray-bg">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader title="Work Experience" titleZh="工作經歷" />
 
@@ -635,7 +636,7 @@ const jsonLd = {
                 </div>
             </ServicePanel>
 
-            <ServicePanel emoji="🏛️" title="Professional Memberships" titleZh="學會會員資格">
+            <ServicePanel id="memberships" emoji="🏛️" title="Professional Memberships" titleZh="學會會員資格">
                 <div class="p-4 space-y-2">
                     {
                         memberships.map((m) => (
@@ -654,7 +655,7 @@ const jsonLd = {
                 </div>
             </ServicePanel>
 
-            <ServicePanel emoji="🎯" title="Service & Engagement" titleZh="學術服務與參與">
+            <ServicePanel id="service" emoji="🎯" title="Service & Engagement" titleZh="學術服務與參與">
                 <span id="pa-thesis" class="block scroll-mt-24" aria-hidden="true"></span><span id="pa-conference" class="block scroll-mt-24" aria-hidden="true"></span><span id="pa-talks" class="block scroll-mt-24" aria-hidden="true"></span>
                 <div class="flex flex-wrap gap-2 p-4 border-b border-gray-100">
                     {

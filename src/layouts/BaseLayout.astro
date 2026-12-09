@@ -115,6 +115,7 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
     <meta property="og:image" content={ogImageURL} />
     <meta property="og:image:alt" content="ASI² Lab, NTUST" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_TW" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
@@ -215,7 +216,7 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
                 href={item.href}
                 aria-current={item.active ? "page" : undefined}
                 class:list={[
-                  "block px-4 py-2 text-sm font-medium rounded-lg transition-colors",
+                  "block px-4 py-3 text-sm font-medium rounded-lg transition-colors",
                   item.active
                     ? "text-accent bg-accent/10"
                     : "text-navy hover:text-accent hover:bg-gray-bg",
@@ -255,9 +256,9 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
           </div>
 
           <div>
-            <h3 class="font-heading font-semibold text-lg mb-4">
+            <h2 class="font-heading font-semibold text-lg mb-4">
               <LangText k="footer.quickLinks" />
-            </h3>
+            </h2>
             <div class="flex gap-8 text-sm text-gray-300">
               {footerColumns.map((column) => (
                 <ul class="space-y-2">
@@ -270,9 +271,9 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
           </div>
 
           <div>
-            <h3 class="font-heading font-semibold text-lg mb-4">
+            <h2 class="font-heading font-semibold text-lg mb-4">
               <LangText k="footer.contact" />
-            </h3>
+            </h2>
             <ul class="space-y-2 text-sm text-gray-300">
               <li class="flex items-center gap-2">
                 <Icon name="mail" class="w-4 h-4" />

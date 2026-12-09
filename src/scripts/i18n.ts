@@ -20,10 +20,11 @@ const I18N_ATTRS = [
   ["ph", "placeholder"],
   ["title", "title"],
   ["alt", "alt"],
+  ["href", "href"],
 ] as const;
 
 // Apply a language across the document: data-lang (drives CSS), html lang,
-// data-driven aria-labels/placeholders/titles/alts, and notify islands.
+// data-driven aria-labels/placeholders/titles/alts/hrefs, and notify islands.
 function applyLanguage(lang: Lang): void {
   const html = document.documentElement;
   html.dataset.lang = lang;

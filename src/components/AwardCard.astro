@@ -28,6 +28,8 @@ const {
     description_zh: descriptionZh,
 } = award;
 const pi = variant === "pi";
+// One level below the year heading: h4 on /about, h3 on /awards
+const Name = pi ? "h4" : "h3";
 const images = pi ? [] : (award.images ?? []);
 const photoCount = images.length;
 const coverSize = photoCount ? await getImageSize(images[0]) : undefined;
@@ -117,11 +119,11 @@ const [cardColors, iconBox, badgeColors] =
                 </span>
             </div>
 
-            <h3
+            <Name
                 class="text-lg font-semibold text-navy mb-1.5 group-hover:text-accent transition-colors duration-200"
             >
                 <LangText en={title} zh={titleZh} />
-            </h3>
+            </Name>
 
             <p class:list={["text-sm text-gray-600", !pi && "mb-2"]}>
                 <LangText en={event} zh={eventZh} />
