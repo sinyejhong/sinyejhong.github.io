@@ -5,6 +5,7 @@ import LangText from "./i18n/LangText.astro";
 import { dateInfo } from "../i18n/format";
 import { getImageSize, thumbOf } from "../utils/imageSize";
 import type gallery from "../data/gallery.json";
+import { aria } from "../i18n/config";
 
 interface Props {
     item: (typeof gallery)[number];
@@ -59,9 +60,7 @@ const categoryZh = known?.zh ?? category;
     class="gallery-card group relative overflow-hidden rounded-2xl bg-white shadow-md hover:shadow-2xl transition-all duration-500 cursor-pointer border border-gray-100 hover:border-gray-200"
     role="button"
     tabindex="0"
-    aria-label={openLabel}
-    data-i18n-aria-en={openLabel}
-    data-i18n-aria-zh={`開啟「${zhTitle}」— 檢視 ${photoCount} 張照片`}
+    {...aria(openLabel, `開啟「${zhTitle}」— 檢視 ${photoCount} 張照片`)}
     data-lightbox={dialogId}
 >
     <div class="relative aspect-[4/3] overflow-hidden">

@@ -17,3 +17,7 @@ export const HTML_LANG: Record<Lang, string> = {
   en: "en",
   zh: "zh-Hant-TW",
 };
+
+// The three attributes of a bilingual aria-label, to spread on an element:
+// <nav {...aria("Main navigation", "主要導覽")}> (i18n.ts swaps the label).
+export const aria = (en: string, zh: string) => ({ "aria-label": en, "data-i18n-aria-en": en, "data-i18n-aria-zh": zh });

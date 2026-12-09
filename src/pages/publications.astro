@@ -9,6 +9,7 @@ import Icon from "../components/Icon.astro";
 import LangText from "../components/i18n/LangText.astro";
 import publications from "../data/publications.json";
 import { pillars, pillarOf, researchPillarKeys } from "../utils/pillars";
+import { aria } from "../i18n/config";
 
 // Sort by year descending
 const sortedPubs = [...publications].sort((a, b) => b.year - a.year);
@@ -113,18 +114,14 @@ const jsonLd = {
                     type="text"
                     id="pub-search"
                     placeholder="Search by title, author, or keyword…"
-                    aria-label="Search publications"
-                    data-i18n-aria-en="Search publications"
-                    data-i18n-aria-zh="搜尋學術著作"
+                    {...aria("Search publications", "搜尋學術著作")}
                     data-i18n-ph-en="Search by title, author, or keyword…"
                     data-i18n-ph-zh="以標題、作者或關鍵字搜尋…"
                     class="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all text-sm"
                 />
                 <button type="button"
                     id="search-clear"
-                    aria-label="Clear search"
-                    data-i18n-aria-en="Clear search"
-                    data-i18n-aria-zh="清除搜尋"
+                    {...aria("Clear search", "清除搜尋")}
                     class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 hidden"
                 >
                     <Icon name="close" class="w-5 h-5" />

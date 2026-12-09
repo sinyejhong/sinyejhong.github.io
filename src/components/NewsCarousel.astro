@@ -4,6 +4,7 @@ import LangText from "./i18n/LangText.astro";
 import { getImageSize, thumbOf } from "../utils/imageSize";
 import { pillarOf, pillars } from "../utils/pillars";
 import { dateInfo } from "../i18n/format";
+import { aria } from "../i18n/config";
 
 interface NewsItem {
     text: string;
@@ -154,9 +155,7 @@ const navButtonClass =
                     id={`${idPrefix}-prev`}
                     disabled
                     class={navButtonClass}
-                    aria-label="Previous page"
-                    data-i18n-aria-en="Previous page"
-                    data-i18n-aria-zh="上一頁"
+                    {...aria("Previous page", "上一頁")}
                 >
                     <Icon name="chevron-left" class="w-6 h-6" />
                 </button>
@@ -165,9 +164,7 @@ const navButtonClass =
                     id={`${idPrefix}-next`}
                     disabled={totalPages <= 1}
                     class={navButtonClass}
-                    aria-label="Next page"
-                    data-i18n-aria-en="Next page"
-                    data-i18n-aria-zh="下一頁"
+                    {...aria("Next page", "下一頁")}
                 >
                     <Icon name="chevron-right" class="w-6 h-6" />
                 </button>
@@ -300,9 +297,7 @@ const navButtonClass =
                                             <button
                                                 type="button"
                                                 class="news-open-detail self-start inline-flex items-center gap-1 text-sm font-bold text-accent hover:gap-2 transition-all mb-4"
-                                                aria-label={readMore}
-                                                data-i18n-aria-en={readMore}
-                                                data-i18n-aria-zh={`閱讀更多：${(item.text_zh?.trim() || item.text).slice(0, 40)}`}
+                                                {...aria(readMore, `閱讀更多：${(item.text_zh?.trim() || item.text).slice(0, 40)}`)}
                                             >
                                                 <LangText en="Read More" zh="閱讀更多" />
                                                 <Icon name="chevron-right" class="w-4 h-4" />
@@ -324,9 +319,7 @@ const navButtonClass =
                         aria-current={i === 0 ? "true" : undefined}
                         class="mobile-dot group p-2 cursor-pointer"
                         data-index={i}
-                        aria-label={`Go to page ${i + 1}`}
-                        data-i18n-aria-en={`Go to page ${i + 1}`}
-                        data-i18n-aria-zh={`前往第 ${i + 1} 頁`}
+                        {...aria(`Go to page ${i + 1}`, `前往第 ${i + 1} 頁`)}
                     >
                         <span class="block w-3 h-3 rounded-full bg-gray-300 transition-all duration-300 group-hover:bg-accent/50 group-hover:scale-125 data-[active=true]:bg-accent data-[active=true]:w-8" data-active={i === 0 ? "true" : "false"}></span>
                     </button>
@@ -340,9 +333,7 @@ const navButtonClass =
         class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-navy/90 backdrop-blur-sm opacity-0 transition-opacity duration-300 px-4"
         role="dialog"
         aria-modal="true"
-        aria-label="Item details"
-        data-i18n-aria-en="Item details"
-        data-i18n-aria-zh="詳細內容"
+        {...aria("Item details", "詳細內容")}
     >
         <div
             class="detail-content bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative transform scale-95 transition-transform duration-300 flex flex-col"
@@ -350,9 +341,7 @@ const navButtonClass =
             <button
                 type="button"
                 class="detail-close absolute top-4 right-4 p-2 bg-gray-100 hover:bg-gray-200 rounded-full text-gray-600 hover:text-navy transition-colors z-20"
-                aria-label="Close details"
-                data-i18n-aria-en="Close details"
-                data-i18n-aria-zh="關閉詳細內容"
+                {...aria("Close details", "關閉詳細內容")}
             >
                 <Icon name="close" class="w-5 h-5" />
             </button>

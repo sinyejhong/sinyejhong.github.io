@@ -18,6 +18,7 @@ import LanguageToggle from "../components/i18n/LanguageToggle.astro";
 import NextSteps from "../components/NextSteps.astro";
 import { contact, type UIKey } from "../i18n/ui";
 import { getImageSize } from "../utils/imageSize";
+import { aria } from "../i18n/config";
 
 const {
   title,
@@ -167,7 +168,7 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
 
           {/* Right cluster: desktop nav + language toggle + mobile menu button */}
           <div class="flex items-center gap-1">
-            <nav class="hidden xl:flex items-center gap-1" aria-label="Main navigation" data-i18n-aria-en="Main navigation" data-i18n-aria-zh="主要導覽">
+            <nav class="hidden xl:flex items-center gap-1" {...aria("Main navigation", "主要導覽")}>
               {
                 nav.map((group, i) => (
                   <>
@@ -192,9 +193,7 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
               type="button"
               id="mobile-menu-btn"
               class="xl:hidden p-3 rounded-lg text-navy hover:bg-gray-bg transition-colors"
-              data-i18n-aria-en="Toggle menu"
-              data-i18n-aria-zh="切換選單"
-              aria-label="Toggle menu"
+              {...aria("Toggle menu", "切換選單")}
               aria-controls="mobile-menu"
               aria-expanded="false"
             >
@@ -207,9 +206,7 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
       <nav
         id="mobile-menu"
         class="hidden xl:hidden border-t border-gray-border bg-white max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain"
-        aria-label="Mobile navigation"
-        data-i18n-aria-en="Mobile navigation"
-        data-i18n-aria-zh="行動版導覽"
+        {...aria("Mobile navigation", "行動版導覽")}
       >
         <div class="px-4 py-3 space-y-1">
           {
@@ -336,9 +333,7 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
       type="button"
       id="back-to-top"
       class="fixed bottom-24 right-8 sm:bottom-8 bg-accent text-white p-3 rounded-full shadow-lg opacity-0 invisible transition-all duration-300 z-30 hover:-translate-y-1 hover:shadow-accent/50 group"
-      aria-label="Back to top"
-      data-i18n-aria-en="Back to top"
-      data-i18n-aria-zh="回到頂部"
+      {...aria("Back to top", "回到頂部")}
     >
       <Icon name="arrow-up" class="w-6 h-6" />
     </button>

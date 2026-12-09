@@ -4,6 +4,7 @@ import Lightbox from "./Lightbox.astro";
 import LangText from "./i18n/LangText.astro";
 import { getImageSize, thumbOf } from "../utils/imageSize";
 import type awards from "../data/awards.json";
+import { aria } from "../i18n/config";
 
 interface Props {
     award: (typeof awards)[number];
@@ -124,9 +125,7 @@ const [cardColors, iconBox, badgeColors] = palette[category] ?? purple;
                     <button
                         type="button"
                         class="award-thumb group/thumb relative block w-full mt-3 rounded-lg overflow-hidden border border-gray-200 bg-gray-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                        aria-label={viewLabel}
-                        data-i18n-aria-en={viewLabel}
-                        data-i18n-aria-zh={`檢視獎狀 — ${zhTitle}`}
+                        {...aria(viewLabel, `檢視獎狀 — ${zhTitle}`)}
                         data-lightbox={dialogId}
                     >
                         <img

@@ -10,6 +10,7 @@ import { getImageSize } from "../utils/imageSize";
 import type { IconName } from "../utils/icons";
 import { checkList } from "../utils/checkData";
 import joinus from "../data/joinus.json";
+import { aria } from "../i18n/config";
 
 const zh = ["title_zh", "text_zh"];
 const benefits = checkList("joinus.json benefits", joinus.benefits, ["icon", "color", "title", "text"], zh);
@@ -291,9 +292,7 @@ const mailtoEn = mailto("Interested in Joining ASI² Lab");
                 data-i18n-href-en={mailtoEn}
                 data-i18n-href-zh={mailto("有意加入 ASI² Lab")}
                 class="inline-flex items-center gap-2 px-8 py-4 bg-white text-accent font-semibold rounded-xl hover:bg-gray-100 transition-colors shadow-lg"
-                aria-label="Contact Dr. Jhong"
-                data-i18n-aria-en="Contact Dr. Jhong"
-                data-i18n-aria-zh="聯絡 Dr. Jhong"
+                {...aria("Contact Dr. Jhong", "聯絡 Dr. Jhong")}
             >
                 <Icon name="mail" class="w-5 h-5" />
                 <LangText en="Contact Dr. Jhong" zh="聯絡 Dr. Jhong" />
