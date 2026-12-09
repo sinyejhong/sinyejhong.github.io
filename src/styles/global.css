@@ -1,7 +1,9 @@
 /* Google Fonts are loaded via <link> in BaseLayout.astro <head> so the
    request runs in parallel with this stylesheet (a CSS @import here would
-   serialize it behind the bundle). */
-@import "tailwindcss";
+   serialize it behind the bundle).
+   Tailwind only looks for class names under src/: words in README.md or other
+   project files must not turn into CSS rules. */
+@import "tailwindcss" source("..");
 
 /* Custom Theme Configuration for Tailwind v4 */
 @theme {
