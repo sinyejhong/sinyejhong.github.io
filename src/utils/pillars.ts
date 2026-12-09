@@ -7,7 +7,7 @@
 // concatenation.
 import type { IconName } from "./icons";
 
-export interface Pillar {
+interface Pillar {
   label: string; // English name (watermark label, link title)
   labelZh: string;
   href: string;
@@ -30,8 +30,13 @@ export const pillars = {
 
 export type PillarKey = keyof typeof pillars;
 
+// The research pillars: the ids of research.json (home page cards, research
+// page sections and the keys of its `themes`).
+export const researchPillarKeys = ["perception", "inspection", "robotics"] as const satisfies readonly PillarKey[];
+export type ResearchPillarKey = (typeof researchPillarKeys)[number];
+
 // publications.json `researchArea` → pillar key
-export const areaPillar = { perception: "perception", aiot: "inspection", embodied: "robotics" } as const;
+const areaPillar = { perception: "perception", aiot: "inspection", embodied: "robotics" } as const;
 
 // Pillar for a pillar key or a researchArea value; undefined when unknown or empty.
 export function pillarOf(key?: string | null): Pillar | undefined {

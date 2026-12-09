@@ -3,8 +3,9 @@
 // (html[data-lang]) hides the inactive one. No whitespace between the spans so
 // nothing leaks when switching.
 //   <LangText k="nav.home" />          string from the ui.ts dictionary
-//   <LangText en={title} zh={titleZh} />  without zh (undefined or "") only
-//                                        the en text is rendered, no spans
+//   <LangText en={title} zh={titleZh} />  without zh (undefined, "" or only
+//                                        spaces) only the en text is rendered,
+//                                        no spans
 import { ui, type UIKey } from "../../i18n/ui";
 
 type Props =
@@ -15,4 +16,4 @@ const p = Astro.props as { k?: UIKey; en?: string | number; zh?: string | number
 if (p.k && !Object.hasOwn(ui, p.k)) throw new Error(`LangText: unknown key "${p.k}"`);
 const { en, zh } = p.k ? ui[p.k] : p;
 ---
-{zh != null && zh !== "" ? <><span data-lang-en>{en}</span><span data-lang-zh>{zh}</span></> : en}
+{zh != null && String(zh).trim() !== "" ? <><span data-lang-en>{en}</span><span data-lang-zh>{zh}</span></> : en}

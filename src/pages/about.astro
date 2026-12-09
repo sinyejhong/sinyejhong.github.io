@@ -85,26 +85,29 @@ interface ActivityEntry {
     url?: string;
 }
 const reviewer: ReviewerEntry[] = service.reviewer;
-const memberships: MembershipEntry[] = service.memberships;
+const memberships: MembershipEntry[] = service.memberships.map((m, i) =>
+    checkFields(`service.json memberships[${i}]`, m, ["role", "org"], ["role_zh", "org_zh"]),
+);
 const activities: ActivityEntry[] = service.activities;
 
 // Splits a list into its tabs. Each tab names the fields its entries must fill
 // and may add; an entry with another category or other fields fails the build.
+// The tabs hold the checked copies, without blank fields (checkFields).
 function byTab<T extends { category: string }, Tab extends { filter: string; required: string[]; optional: string[] }>(
     list: string,
     entries: T[],
     tabs: Tab[],
 ) {
-    entries.forEach((entry, i) => {
+    const checked = entries.map((entry, i) => {
         const where = `service.json ${list}[${i}]`;
         const tab = tabs.find((t) => t.filter === entry.category);
         if (!tab) {
             const known = tabs.map((t) => t.filter).join(", ");
             throw new Error(`${where}: unknown category "${entry.category}" (use ${known}) in ${JSON.stringify(entry)}`);
         }
-        checkFields(where, entry, ["category", ...tab.required], tab.optional);
+        return checkFields(where, entry, ["category", ...tab.required], tab.optional);
     });
-    return tabs.map((t) => ({ ...t, items: entries.filter((e) => e.category === t.filter) }));
+    return tabs.map((t) => ({ ...t, items: checked.filter((e) => e.category === t.filter) }));
 }
 
 const reviewerFields = { required: ["role", "venue"], optional: ["role_zh", "venue_zh"] };
@@ -112,7 +115,6 @@ const reviewerTabs = byTab("reviewer", reviewer, [
     { filter: "journal", en: "Journal", zh: "期刊", border: "border-l-blue-500", ...reviewerFields },
     { filter: "conference", en: "Conference", zh: "會議", border: "border-l-teal-500", ...reviewerFields },
 ]);
-memberships.forEach((m, i) => checkFields(`service.json memberships[${i}]`, m, ["role", "org"], ["role_zh", "org_zh"]));
 const activityTabs = byTab("activities", activities, [
     {
         filter: "thesis",

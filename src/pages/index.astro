@@ -15,9 +15,10 @@ import projects from "../data/projects.json";
 import members from "../data/members.json";
 import { getImageSize } from "../utils/imageSize";
 import { pillars, type PillarKey } from "../utils/pillars";
-import { checkResearch } from "../utils/checkData";
+import { checkProjects, checkResearch } from "../utils/checkData";
 
 checkResearch(research);
+checkProjects(projects);
 
 const introPhoto = "/images/members/sinyejhong3.jpg";
 const introPhotoSize = await getImageSize(introPhoto);

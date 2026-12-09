@@ -5,15 +5,28 @@ import SectionHeader from "../components/SectionHeader.astro";
 import Icon from "../components/Icon.astro";
 import LangText from "../components/i18n/LangText.astro";
 import LangBlock from "../components/i18n/LangBlock.astro";
-import courses from "../data/teaching.json";
+import teaching from "../data/teaching.json";
 import { checkFields } from "../utils/checkData";
 
-courses.forEach((course, i) =>
+// One teaching.json entry; the checked copies have no blank fields.
+interface Course {
+    code: string;
+    name: string;
+    name_zh?: string;
+    level: string;
+    level_zh?: string;
+    semester: string;
+    semester_zh?: string;
+    description?: string;
+    description_zh?: string;
+    tags?: string[];
+}
+const courses: Course[] = teaching.map((course, i) =>
     checkFields(
         `teaching.json [${i}]`,
         course,
         ["code", "name", "level", "semester"],
-        ["name_zh", "level_zh", "semester_zh", "description", "description_zh", "tags"],
+        ["name_zh", "level_zh", "semester_zh", "description", "description_zh", "tags[]"],
     ),
 );
 
@@ -103,7 +116,7 @@ const values = [
                                         </LangBlock>
                                     )}
 
-                                    {course.tags?.length > 0 && (
+                                    {course.tags && course.tags.length > 0 && (
                                         <div class="flex flex-wrap items-center gap-2">
                                             {course.tags.map((tag) => (
                                                 <span class="text-xs font-medium text-gray-500 bg-gray-50 px-2 py-1 rounded hover:bg-gray-100 transition-colors italic">#{tag}</span>

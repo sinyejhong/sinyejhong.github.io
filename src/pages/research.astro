@@ -3,16 +3,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
 import LangText from "../components/i18n/LangText.astro";
-import research from "../data/research.json";
-import { pillars, type PillarKey } from "../utils/pillars";
+import researchData from "../data/research.json";
+import { pillars, type PillarKey, type ResearchPillarKey } from "../utils/pillars";
 import { getImageSize } from "../utils/imageSize";
 import { checkResearch } from "../utils/checkData";
 
-checkResearch(research);
+const research = checkResearch(researchData);
 const researchImageSizes = await Promise.all(research.map((area) => getImageSize(area.image)));
 
-// Colours and the short Chinese nav names used only on this page, keyed by
-// research.json id (the pillar key). Complete class names for Tailwind.
+// Colours and the short Chinese nav names used only on this page, one per
+// research pillar (research.json id). Complete class names for Tailwind.
 const themes = {
   perception: {
     navZh: "韌性感知",
@@ -50,11 +50,8 @@ const themes = {
     gradient: "from-purple-600 to-purple-800",
     tag: "text-purple-700 bg-purple-100/50 hover:bg-purple-600 hover:text-white",
   },
-};
-research.forEach(({ id }, i) => {
-  if (!Object.hasOwn(themes, id)) throw new Error(`research.json [${i}]: id "${id}" has no theme in src/pages/research.astro`);
-});
-const themeOf = (id: string) => themes[id as keyof typeof themes];
+} satisfies Record<ResearchPillarKey, Record<string, string>>;
+const themeOf = (id: ResearchPillarKey) => themes[id];
 ---
 
 <BaseLayout
@@ -164,7 +161,7 @@ const themeOf = (id: string) => themes[id as keyof typeof themes];
                     ))}
                   </div>
 
-                  {area.keywords?.length > 0 && (
+                  {area.keywords && area.keywords.length > 0 && (
                     <div class="mt-8">
                       <h3
                         class={`text-xs font-bold uppercase tracking-widest mb-4 ${theme.subtext}`}

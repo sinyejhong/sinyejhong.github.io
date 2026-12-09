@@ -3,7 +3,7 @@ import path from "node:path";
 // Vite's unused-import warning from Astro's own asset-utils barrel file is harmless.
 import { imageMetadata } from "astro/assets/utils";
 
-export interface ImageSize {
+interface ImageSize {
     width: number;
     height: number;
 }

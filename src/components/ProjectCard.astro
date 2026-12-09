@@ -1,13 +1,13 @@
 ---
 import Icon from "./Icon.astro";
 import LangText from "./i18n/LangText.astro";
-import type projects from "../data/projects.json";
+import type { Project } from "../utils/checkData";
 import { pillarOf, pillars } from "../utils/pillars";
 import { getImageSize } from "../utils/imageSize";
 
 interface Props {
-    // One projects.json entry; `status` is computed by the page.
-    project: Omit<(typeof projects)[number], "status"> & { status: "ongoing" | "completed" };
+    // One checked projects.json entry; `status` is worked out by checkProjects.
+    project: Omit<Project, "status"> & { status: "ongoing" | "completed" };
 }
 
 const {

@@ -7,10 +7,9 @@ import FilterBar from "../components/FilterBar.astro";
 import FilterButton from "../components/FilterButton.astro";
 import LangText from "../components/i18n/LangText.astro";
 import projects from "../data/projects.json";
-import partnerGroups from "../data/partners.json";
+import partnerData from "../data/partners.json";
 import { getImageSize } from "../utils/imageSize";
-import { checkFields } from "../utils/checkData";
-import { pillarOf } from "../utils/pillars";
+import { checkFields, checkList, checkProjects } from "../utils/checkData";
 
 // Filter tabs after "All Projects", one per project type.
 const tabs = [
@@ -19,47 +18,9 @@ const tabs = [
     { filter: "university", emoji: "🎓", en: "University", zh: "校內" },
 ];
 
-// duration is "YYYY.MM - YYYY.MM" (the dash may also be "–"). An end left out
-// or "Present" means the project is still running: it sorts after every date.
-// "YYYY.MM" -> YYYYMM, undefined when it is not a year and month.
-const ym = (s: string) => {
-    const m = s.match(/^(\d{4})\.(0?[1-9]|1[0-2])$/);
-    return m ? Number(m[1]) * 100 + Number(m[2]) : undefined;
-};
-
-// A project is ongoing through its last month, counted in Taiwan time
-// whatever the build machine's time zone (CI runs on UTC).
-const now = Object.fromEntries(
-    new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Taipei", year: "numeric", month: "numeric" })
-        .formatToParts()
-        .map((part) => [part.type, part.value]),
-);
-const thisMonth = Number(now.year) * 100 + Number(now.month);
-const statusOf = (end: number): "ongoing" | "completed" => (end >= thisMonth ? "ongoing" : "completed");
-
-// Latest end first, then latest start. An entry typed wrong fails the build.
-const sortedProjects = projects
-    .map((project) => {
-        const where = `projects.json (id=${project.id})`;
-        checkFields(
-            where,
-            project,
-            ["id", "title", "funder", "duration", "role", "type"],
-            // status is not read: it follows from duration.
-            ["funder_zh", "role_zh", "description", "description_zh", "pillar", "logo", "status"],
-        );
-        if (!tabs.some((t) => t.filter === project.type))
-            throw new Error(`${where}: type "${project.type}" is not industry, government or university`);
-        if (project.pillar && !pillarOf(project.pillar))
-            throw new Error(`${where}: pillar "${project.pillar}" is not a key in src/utils/pillars.ts`);
-        const [from, to = "", ...rest] = project.duration.trim().split(/\s*[-–]\s*/);
-        const start = ym(from);
-        const end = to === "" || to.toLowerCase() === "present" ? Number.MAX_SAFE_INTEGER : ym(to);
-        if (!start || !end || rest.length)
-            throw new Error(`${where}: duration "${project.duration}" is not "YYYY.MM - YYYY.MM", "YYYY.MM - Present" or "YYYY.MM"`);
-        return { ...project, status: statusOf(end), start, end };
-    })
-    .sort((a, b) => b.end - a.end || b.start - a.start);
+// Latest end first, then latest start. checkProjects works out start, end and
+// status from duration; an entry typed wrong fails the build.
+const sortedProjects = [...checkProjects(projects)].sort((a, b) => b.end - a.end || b.start - a.start);
 
 const typeCount = (type: string) => sortedProjects.filter((p) => p.type === type).length;
 
@@ -71,12 +32,17 @@ const stats = [
     { value: typeCount("university"), color: "text-purple-400", en: "University", zh: "校內" },
 ];
 
-partnerGroups.forEach((group, i) => {
-    checkFields(`partners.json [${i}]`, group, ["title", "partners"], ["emoji", "title_zh"]);
-    group.partners.forEach((partner, j) =>
-        checkFields(`partners.json [${i}].partners[${j}]`, partner, ["name", "logo"], ["url"]),
-    );
-});
+// One column of "Our Partners"; the checked copies have no blank fields.
+interface PartnerGroup {
+    title: string;
+    title_zh?: string;
+    emoji?: string;
+    partners: { name: string; logo: string; url?: string }[];
+}
+const partnerGroups: PartnerGroup[] = partnerData.map((group, i) => ({
+    ...checkFields(`partners.json [${i}]`, group, ["title", "partners"], ["emoji", "title_zh"]),
+    partners: checkList(`partners.json [${i}].partners`, group.partners, ["name", "logo"], ["url"]),
+}));
 const logoSizes = await Promise.all(
     partnerGroups.map((group) => Promise.all(group.partners.map((partner) => getImageSize(partner.logo)))),
 );
