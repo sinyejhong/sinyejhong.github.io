@@ -8,8 +8,7 @@ import Hl from "../components/Hl.astro";
 import TimelineCard from "../components/TimelineCard.astro";
 import ServicePanel from "../components/ServicePanel.astro";
 import FilterButton from "../components/FilterButton.astro";
-import YearHeader from "../components/YearHeader.astro";
-import AwardCard from "../components/AwardCard.astro";
+import SectionNav from "../components/SectionNav.astro";
 import awards from "../data/awards.json";
 import career from "../data/career.json";
 import service from "../data/service.json";
@@ -192,9 +191,9 @@ const sortedAwards = [...awards]
     .sort((a, b) => b.year - a.year);
 const honorTabs = (
     [
-        { filter: "merit", icon: "badge-check", en: "Merit Awards", zh: "榮譽獎" },
-        { filter: "paper", icon: "document-text", en: "Paper Awards", zh: "論文獎" },
-        { filter: "competition", icon: "gift", en: "Competition Awards", zh: "競賽獎" },
+        { filter: "merit", icon: "badge-check", en: "Merit Awards", zh: "榮譽獎", border: "border-l-amber-500" },
+        { filter: "paper", icon: "document-text", en: "Paper Awards", zh: "論文獎", border: "border-l-blue-500" },
+        { filter: "competition", icon: "gift", en: "Competition Awards", zh: "競賽獎", border: "border-l-emerald-500" },
     ] as const
 ).map((t) => ({ ...t, count: sortedAwards.filter((a) => a.category === t.filter).length }));
 const honorYears = [...new Set(sortedAwards.map((a) => a.year))].map((year) => ({
@@ -320,7 +319,22 @@ const jsonLd = {
         </div>
     </section>
 
-    <section id="bio" class="section-padding bg-gray-bg">
+    {/* -my-[33px], half the bar's height: it straddles the hero's lower edge */}
+    <SectionNav
+        label={["On this page", "本頁內容"]}
+        items={[
+            ["bio", "Biography", "個人簡介"],
+            ["education", "Education", "學歷"],
+            ["experience", "Experience", "經歷"],
+            ["professional-activities", "Service", "學術服務"],
+            ["memberships", "Memberships", "專業會員"],
+            ["honors", "Honors", "榮譽與獎項"],
+        ]}
+        pages={["publications", "teaching"]}
+        class="-my-[33px]"
+    />
+
+    <section id="bio" class="section-padding bg-gray-bg scroll-mt-14">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader title="Biography" titleZh="個人簡介" />
 
@@ -433,7 +447,7 @@ const jsonLd = {
         </div>
     </section>
 
-    <section id="education" class="section-padding bg-white">
+    <section id="education" class="section-padding bg-white scroll-mt-14">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader title="Education" titleZh="學歷" />
 
@@ -443,7 +457,7 @@ const jsonLd = {
         </div>
     </section>
 
-    <section id="experience" class="section-padding bg-gray-bg">
+    <section id="experience" class="section-padding bg-gray-bg scroll-mt-14">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader title="Work Experience" titleZh="工作經歷" />
 
@@ -453,7 +467,7 @@ const jsonLd = {
         </div>
     </section>
 
-    <section id="professional-activities" class="section-padding bg-gray-50">
+    <section id="professional-activities" class="section-padding bg-gray-50 scroll-mt-14">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader title="Professional Activities" titleZh="專業服務與學術活動" />
 
@@ -464,6 +478,8 @@ const jsonLd = {
                 />
             </p>
 
+            {/* Above the card, so that a deep link shows its title */}
+            <span id="reviewer-journal" class="block scroll-mt-32" aria-hidden="true"></span><span id="reviewer-conference" class="block scroll-mt-32" aria-hidden="true"></span>
             <ServicePanel
                 id="reviewer"
                 emoji="📝"
@@ -472,7 +488,6 @@ const jsonLd = {
                 subtitle="Editorial and peer-review service for leading academic journals and international conferences"
                 subtitleZh="為頂尖學術期刊與國際會議提供編輯與審稿服務"
             >
-                <span id="reviewer-journal" class="block scroll-mt-24" aria-hidden="true"></span><span id="reviewer-conference" class="block scroll-mt-24" aria-hidden="true"></span>
                 <div class="flex flex-wrap gap-2 p-4 border-b border-gray-100">
                     {
                         reviewerTabs.map((tab, i) => (
@@ -533,8 +548,8 @@ const jsonLd = {
                 </div>
             </ServicePanel>
 
+            <span id="pa-thesis" class="block scroll-mt-32" aria-hidden="true"></span><span id="pa-conference" class="block scroll-mt-32" aria-hidden="true"></span><span id="pa-talks" class="block scroll-mt-32" aria-hidden="true"></span>
             <ServicePanel id="service" emoji="🎯" title="Service & Engagement" titleZh="學術服務與參與">
-                <span id="pa-thesis" class="block scroll-mt-24" aria-hidden="true"></span><span id="pa-conference" class="block scroll-mt-24" aria-hidden="true"></span><span id="pa-talks" class="block scroll-mt-24" aria-hidden="true"></span>
                 <div class="flex flex-wrap gap-2 p-4 border-b border-gray-100">
                     {
                         activityTabs.map((tab, i) => (
@@ -600,7 +615,7 @@ const jsonLd = {
         </div>
     </section>
 
-    <section id="honors" class="section-padding bg-white">
+    <section id="honors" class="section-padding bg-white scroll-mt-14">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader
                 title="Personal Honors & Awards"
@@ -647,24 +662,24 @@ const jsonLd = {
                 }
             </div>
 
-            <div>
+            <div class="grid gap-6">
                 {
                     honorYears.map(({ year, items }) => (
-                        <div class="pi-year-group mb-12 last:mb-0">
-                            <YearHeader
-                                year={year}
-                                count={items.length}
-                                unit={["award", "awards", "項"]}
-                                tag="div"
-                                countClass="pi-year-count"
-                            />
-                            <div class="grid md:grid-cols-2 gap-6">
+                        <div class="pi-year-group sm:flex gap-6">
+                            <h3 class="w-12 shrink-0 mb-2 sm:pt-1.5 text-lg font-bold text-navy">{year}</h3>
+                            <ul class="flex-1 grid gap-1.5 text-sm sm:text-base text-gray-600">
                                 {items.map((award) => (
-                                    <div class="pi-award-item" data-category={award.category}>
-                                        <AwardCard award={award} variant="pi" />
-                                    </div>
+                                    <li
+                                        class:list={[
+                                            "pi-award-item py-2 px-3 bg-gray-50 rounded-lg border-l-4",
+                                            honorTabs.find((t) => t.filter === award.category)?.border,
+                                        ]}
+                                        data-category={award.category}
+                                    >
+                                        <span class="font-semibold text-navy"><LangText en={award.title} zh={award.title_zh} /></span> · <LangText en={award.event} zh={award.event_zh} />
+                                    </li>
                                 ))}
-                            </div>
+                            </ul>
                         </div>
                     ))
                 }
@@ -673,8 +688,7 @@ const jsonLd = {
     </section>
 
     <script>
-        import { onLangChange } from "../scripts/i18n";
-        import { initFilterTabs, showMatching, updateYearGroups } from "../scripts/filterTabs";
+        import { initFilterTabs, showMatching } from "../scripts/filterTabs";
 
         // Reviewer and service tabs: one category at a time.
         for (const group of ["reviewer", "pa"]) {
@@ -682,14 +696,14 @@ const jsonLd = {
             initFilterTabs(`.${group}-filter-btn`, (filter) => showMatching(items, filter));
         }
 
-        // Honors: filter by category, recount each year in the active language.
+        // Honors: filter by category; a year left without awards is hidden (by the
+        // hidden attribute: the class would lose to sm:flex).
         const honors = document.querySelectorAll(".pi-award-item");
-        function applyHonorsFilter(filter: string) {
+        initFilterTabs(".pi-filter-btn", (filter) => {
             showMatching(honors, filter);
-            updateYearGroups(".pi-year-group", ".pi-award-item", ".pi-year-count", ["award", "awards", "項"]);
-        }
-        const honorsFilter = initFilterTabs(".pi-filter-btn", applyHonorsFilter);
-        onLangChange(() => applyHonorsFilter(honorsFilter()));
+            for (const year of document.querySelectorAll<HTMLElement>(".pi-year-group"))
+                year.hidden = !year.querySelector(".pi-award-item:not(.hidden)");
+        });
 
         // Deep links (#pa-talks, #reviewer-journal, ...): once the page has fully
         // loaded, open the tab and scroll its anchor into view.

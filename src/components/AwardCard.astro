@@ -7,12 +7,9 @@ import type awards from "../data/awards.json";
 
 interface Props {
     award: (typeof awards)[number];
-    // "pi": the PI's honors list on /about, with its own colors and no
-    // description, certificate or lightbox (awards.json feeds both pages)
-    variant?: "pi";
 }
 
-const { award, variant } = Astro.props;
+const { award } = Astro.props;
 const {
     id,
     title,
@@ -24,10 +21,7 @@ const {
     description,
     description_zh: descriptionZh,
 } = award;
-const pi = variant === "pi";
-// One level below the year heading: h4 on /about, h3 on /awards
-const Name = pi ? "h4" : "h3";
-const images = pi ? [] : (award.images ?? []);
+const images = award.images ?? [];
 const photoCount = images.length;
 const coverSize = photoCount ? await getImageSize(images[0]) : undefined;
 const dialogId = `award-${id}`;
@@ -65,31 +59,22 @@ const blue = [
     "bg-blue-50",
     "bg-blue-100 text-blue-700",
 ];
-const emerald = [
-    "border-l-emerald-500 bg-gradient-to-br from-white via-white to-emerald-50/30",
-    "bg-emerald-50",
-    "bg-emerald-100 text-emerald-700",
-];
 const purple = [
     "border-l-purple-500 bg-gradient-to-br from-white via-white to-purple-50/30",
     "bg-purple-50",
     "bg-purple-100 text-purple-700",
 ];
-// Paper awards are blue; competitions amber on /awards but emerald on the PI's
-// list; anything else (merit, student merit) amber there, purple on /awards.
+// Paper awards are blue, competitions amber, anything else (merit, student merit) purple.
 const palette: Record<string, string[]> = {
     paper: blue,
-    competition: pi ? emerald : amber,
+    competition: amber,
 };
-const [cardColors, iconBox, badgeColors] =
-    palette[category] ?? (pi ? amber : purple);
+const [cardColors, iconBox, badgeColors] = palette[category] ?? purple;
 ---
 
 <div
     class:list={[
-        "group p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 cursor-default",
-        pi && "h-full",
-        "border-l-4",
+        "group p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 cursor-default border-l-4",
         cardColors,
     ]}
 >
@@ -116,18 +101,18 @@ const [cardColors, iconBox, badgeColors] =
                 </span>
             </div>
 
-            <Name
+            <h3
                 class="text-lg font-semibold text-navy mb-1.5 group-hover:text-accent transition-colors duration-200"
             >
                 <LangText en={title} zh={titleZh} />
-            </Name>
+            </h3>
 
-            <p class:list={["text-sm text-gray-600", !pi && "mb-2"]}>
+            <p class="text-sm text-gray-600 mb-2">
                 <LangText en={event} zh={eventZh} />
             </p>
 
             {
-                !pi && description && (
+                description && (
                     <p class="text-sm text-gray-500 italic border-t border-gray-100 pt-2 mt-2">
                         <LangText en={description} zh={descriptionZh} />
                     </p>

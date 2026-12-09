@@ -1,0 +1,81 @@
+---
+// Bar of in-page links that sticks under the site header (About, Research);
+// `pages` adds links to other pages (nav.* keys of ui.ts).
+import Icon from "./Icon.astro";
+import LangText from "./i18n/LangText.astro";
+import type { UIKey } from "../i18n/ui";
+
+interface Props {
+    label: [en: string, zh: string];
+    items: [id: string, en: string, zh: string, hover?: string][];
+    pages?: string[];
+    // default -my-2: the band's padding takes no room in the page
+    class?: string;
+}
+
+const { label, items, pages = [], class: margin = "-my-2" } = Astro.props;
+const link = "px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap shrink-0";
+---
+
+<nav
+    data-section-nav
+    class:list={["sticky top-12 lg:top-14 z-40 py-2 data-stuck:bg-white data-stuck:shadow-sm", margin]}
+    aria-label={label[0]}
+    data-i18n-aria-en={label[0]}
+    data-i18n-aria-zh={label[1]}
+>
+    <div
+        class="mx-auto w-fit max-w-[calc(100%-2rem)] bg-white/90 backdrop-blur-xl border border-white/40 ring-1 ring-black/5 shadow-lg rounded-full px-1 py-0.5"
+    >
+        {/* p-1: room for the focus rings */}
+        <div class="relative flex gap-1 p-1 overflow-x-auto [scrollbar-width:none] motion-safe:scroll-smooth">
+            {
+                items.map(([id, en, zh, hover = "hover:text-navy hover:bg-gray-100"]) => (
+                    <a
+                        href={`#${id}`}
+                        class:list={[link, "text-gray-500 aria-[current=true]:bg-accent aria-[current=true]:text-white", hover]}
+                    >
+                        <LangText en={en} zh={zh} />
+                    </a>
+                ))
+            }
+            {pages.length > 0 && <span class="shrink-0 w-px my-2 bg-gray-200" />}
+            {
+                pages.map((page) => (
+                    <a href={`/${page}/`} class:list={[link, "flex items-center gap-1 text-navy hover:text-accent"]}>
+                        <LangText k={`nav.${page}` as UIKey} />
+                        <Icon name="arrow-right" class="w-3.5 h-3.5" />
+                    </a>
+                ))
+            }
+        </div>
+    </div>
+</nav>
+
+<script>
+    // On scroll: an IntersectionObserver can miss the moment the bar sticks. The
+    // current section is the last whose top has passed a line below the bar.
+    const nav = document.querySelector<HTMLElement>("[data-section-nav]")!;
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    const targets = links.map((a) => document.querySelector(a.hash)!);
+    const bar = links[0].parentElement!;
+    let current: Element | undefined;
+
+    function update() {
+        const top = parseFloat(getComputedStyle(nav).top);
+        nav.toggleAttribute("data-stuck", nav.getBoundingClientRect().top <= top);
+        const line = top + nav.offsetHeight + 24;
+        const now = targets.findLast((t) => t.getBoundingClientRect().top < line);
+        if (now === current) return;
+        current = now;
+        for (const a of links) {
+            const on = a.hash === `#${now?.id}`;
+            a.ariaCurrent = String(on);
+            if (on) bar.scrollLeft = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
+        }
+    }
+    update();
+    addEventListener("scroll", update, { passive: true });
+    // A deep link's target again once loaded: fonts arriving late can move it.
+    addEventListener("load", () => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+</script>

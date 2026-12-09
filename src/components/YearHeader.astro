@@ -1,27 +1,23 @@
 ---
 // Year divider of a year-grouped list: year, rule, item count. The page script
 // rewrites the count with updateYearGroups() (src/scripts/filterTabs.ts).
-// tag "div" keeps the body font (about); role="heading" keeps it a level-3 heading.
 import LangText from "./i18n/LangText.astro";
 
 interface Props {
     year: number;
     count: number;
     unit: [one: string, many: string, zh: string];
-    tag?: "h2" | "div";
-    countClass?: string;
     class?: string;
 }
 
-const { year, count, unit, tag: Tag = "h2", countClass = "year-count" } = Astro.props;
+const { year, count, unit } = Astro.props;
 const [one, many, zh] = unit;
-const heading = Tag === "div" ? { role: "heading", "aria-level": 3 } : {};
 ---
 
 <div class:list={["flex items-center gap-4 mb-6 py-2", Astro.props.class]}>
-    <Tag class="text-2xl font-bold text-navy" {...heading}>{year}</Tag>
+    <h2 class="text-2xl font-bold text-navy">{year}</h2>
     <div class="flex-1 h-px bg-gradient-to-r from-accent/50 to-transparent"></div>
-    <span class:list={["text-sm text-gray-600 font-medium", countClass]}>
+    <span class="text-sm text-gray-600 font-medium year-count">
         <LangText en={`${count} ${count === 1 ? one : many}`} zh={`${count} ${zh}`} />
     </span>
 </div>
