@@ -213,19 +213,7 @@ const jsonLd = {
                                             pub.doi,
                                         ].join(" ").toLowerCase()}
                                     >
-                                        <PublicationItem
-                                            title={pub.title}
-                                            authors={pub.authors}
-                                            venue={pub.venue}
-                                            venueDetail={pub.venueDetail}
-                                            year={pub.year}
-                                            type={pub.type}
-                                            badges={pub.badges}
-                                            doi={pub.doi}
-                                            link={pub.link}
-                                            highlight={pub.highlight}
-                                            researchArea={pub.researchArea}
-                                        />
+                                        <PublicationItem pub={pub} />
                                     </div>
                                 ))}
                             </div>

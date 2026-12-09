@@ -296,22 +296,7 @@ const [industryLogoSizes, govLogoSizes] = await Promise.all([
                 {
                     sortedProjects.map((project) => (
                         <div class="project-item" data-type={project.type}>
-                            <ProjectCard
-                                title={project.title}
-                                funder={project.funder}
-                                funderZh={project.funder_zh}
-                                logo={project.logo}
-                                duration={project.duration}
-                                role={project.role}
-                                roleZh={project.role_zh}
-                                status={
-                                    project.status as "ongoing" | "completed"
-                                }
-                                type={project.type}
-                                description={project.description}
-                                descriptionZh={project.description_zh}
-                                pillar={project.pillar}
-                            />
+                            <ProjectCard project={project} />
                         </div>
                     ))
                 }
