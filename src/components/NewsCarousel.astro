@@ -36,6 +36,10 @@ const { data, title, titleZh, subtitle, subtitleZh, idPrefix, bg } = Astro.props
 // Config: 3 items per page for a "Grid" feel
 const itemsPerPage = 3;
 const totalPages = Math.ceil(data.length / itemsPerPage);
+// Pages 1-2 are what the auto-cycle shows. Covers of later pages wait in data-src
+// (src is a 1×1 transparent GIF) until the page is shown or about to be; see the script.
+const eagerPages = 2;
+const blankGif = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const imageSizes = await Promise.all(
     data.map((item) =>
         Promise.all((item.images ?? []).map((img) => (img ? getImageSize(img) : undefined))),
@@ -207,7 +211,8 @@ const navButtonClass =
                                         <div class={`h-48 overflow-hidden relative ${coverImage && containCover ? "bg-white" : "bg-navy/5"}`}>
                                             {coverImage ? (
                                                 <img
-                                                    src={coverImage}
+                                                    src={pageIndex < eagerPages ? coverImage : blankGif}
+                                                    data-src={pageIndex < eagerPages ? undefined : coverImage}
                                                     alt=""
                                                     width={sizes[0]?.width}
                                                     height={sizes[0]?.height}
@@ -390,6 +395,8 @@ const navButtonClass =
         // html[data-lang] CSS shows the active language, so switching while the
         // modal is open just works.
         function openDetailModal(article: HTMLElement) {
+            // Interest in the carousel: have the next page's covers ready
+            loadCovers(currentPage + 1);
             const d = article.dataset;
             const [textEn, textZh] = article.querySelector(".line-clamp-4")!.children;
             modalText.innerHTML = `<div data-lang-en>${textEn.innerHTML}</div><div data-lang-zh>${textZh.innerHTML}</div>`;
@@ -498,9 +505,19 @@ const navButtonClass =
         const nextBtn = root.querySelector<HTMLButtonElement>(`#${idPrefix}-next`)!;
         const mobileDots = root.querySelectorAll<HTMLButtonElement>(".mobile-dot");
 
+        // Pages 3+ get their covers from data-src once the visitor pages around
+        function loadCovers(index: number) {
+            pages[index]?.querySelectorAll<HTMLImageElement>("img[data-src]").forEach((img) => {
+                img.src = img.dataset.src!;
+                img.removeAttribute("data-src");
+            });
+        }
+
         function updateView(newIndex: number) {
             if (newIndex < 0 || newIndex >= totalPages) return;
             currentPage = newIndex;
+            // Whatever shows a page (buttons, dots, swipe, auto-cycle) loads its covers
+            loadCovers(currentPage);
 
             pages.forEach((page, i) => {
                 const shown = i === currentPage;
@@ -524,6 +541,8 @@ const navButtonClass =
             clearInterval(autoPlayTimer!);
             autoPlayTimer = null;
             updateView(page);
+            // The page after the one shown, so the next turn is ready too
+            loadCovers(currentPage + 1);
         }
 
         prevBtn.addEventListener("click", () => go(currentPage - 1));
