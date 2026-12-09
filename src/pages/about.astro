@@ -186,14 +186,15 @@ const linkIcon =
     "w-4 h-4 text-gray-400 group-hover:text-rose-500 transition-colors inline-block align-text-bottom mx-1";
 
 // Personal honors: every award except student merit, newest year first.
+// c: category colour (a row's left edge; its tab's icon when not chosen)
 const sortedAwards = [...awards]
     .filter((a) => a.category !== "student_merit")
     .sort((a, b) => b.year - a.year);
 const honorTabs = (
     [
-        { filter: "merit", icon: "badge-check", en: "Merit Awards", zh: "榮譽獎", border: "border-l-amber-500" },
-        { filter: "paper", icon: "document-text", en: "Paper Awards", zh: "論文獎", border: "border-l-blue-500" },
-        { filter: "competition", icon: "gift", en: "Competition Awards", zh: "競賽獎", border: "border-l-emerald-500" },
+        { filter: "merit", icon: "badge-check", en: "Merit Awards", zh: "榮譽獎", c: "[--c:var(--color-amber-600)]" },
+        { filter: "paper", icon: "document-text", en: "Paper Awards", zh: "論文獎", c: "[--c:var(--color-blue-600)]" },
+        { filter: "competition", icon: "gift", en: "Competition Awards", zh: "競賽獎", c: "[--c:var(--color-emerald-600)]" },
     ] as const
 ).map((t) => ({ ...t, count: sortedAwards.filter((a) => a.category === t.filter).length }));
 const honorYears = [...new Set(sortedAwards.map((a) => a.year))].map((year) => ({
@@ -275,7 +276,7 @@ const jsonLd = {
                     <h1
                         class="text-4xl md:text-5xl font-heading font-bold mb-3 text-white"
                     >
-                        Dr. Sin-Ye Jhong <span class="whitespace-nowrap">鍾昕燁</span>
+                        Dr. Sin-Ye Jhong <span lang="zh-Hant" class="whitespace-nowrap">鍾昕燁</span>
                     </h1>
                     <p class="text-lg mb-6">
                         <span data-lang-en
@@ -319,7 +320,7 @@ const jsonLd = {
         </div>
     </section>
 
-    {/* -my-[33px], half the bar's height: it straddles the hero's lower edge */}
+    {/* -my-8, half the bar's height: it straddles the hero's lower edge */}
     <SectionNav
         label={["On this page", "本頁內容"]}
         items={[
@@ -331,10 +332,10 @@ const jsonLd = {
             ["honors", "Honors", "榮譽與獎項"],
         ]}
         pages={["publications", "teaching"]}
-        class="-my-[33px]"
+        class="-my-8"
     />
 
-    <section id="bio" class="section-padding bg-gray-bg scroll-mt-14">
+    <section id="bio" class="section-padding bg-gray-bg">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader title="Biography" titleZh="個人簡介" />
 
@@ -447,7 +448,7 @@ const jsonLd = {
         </div>
     </section>
 
-    <section id="education" class="section-padding bg-white scroll-mt-14">
+    <section id="education" class="section-padding bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader title="Education" titleZh="學歷" />
 
@@ -457,7 +458,7 @@ const jsonLd = {
         </div>
     </section>
 
-    <section id="experience" class="section-padding bg-gray-bg scroll-mt-14">
+    <section id="experience" class="section-padding bg-gray-bg">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader title="Work Experience" titleZh="工作經歷" />
 
@@ -467,7 +468,7 @@ const jsonLd = {
         </div>
     </section>
 
-    <section id="professional-activities" class="section-padding bg-gray-50 scroll-mt-14">
+    <section id="professional-activities" class="section-padding bg-gray-50">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader title="Professional Activities" titleZh="專業服務與學術活動" />
 
@@ -479,7 +480,7 @@ const jsonLd = {
             </p>
 
             {/* Above the card, so that a deep link shows its title */}
-            <span id="reviewer-journal" class="block scroll-mt-32" aria-hidden="true"></span><span id="reviewer-conference" class="block scroll-mt-32" aria-hidden="true"></span>
+            <span id="reviewer-journal"></span><span id="reviewer-conference"></span>
             <ServicePanel
                 id="reviewer"
                 emoji="📝"
@@ -548,7 +549,7 @@ const jsonLd = {
                 </div>
             </ServicePanel>
 
-            <span id="pa-thesis" class="block scroll-mt-32" aria-hidden="true"></span><span id="pa-conference" class="block scroll-mt-32" aria-hidden="true"></span><span id="pa-talks" class="block scroll-mt-32" aria-hidden="true"></span>
+            <span id="pa-thesis"></span><span id="pa-conference"></span><span id="pa-talks"></span>
             <ServicePanel id="service" emoji="🎯" title="Service & Engagement" titleZh="學術服務與參與">
                 <div class="flex flex-wrap gap-2 p-4 border-b border-gray-100">
                     {
@@ -615,7 +616,7 @@ const jsonLd = {
         </div>
     </section>
 
-    <section id="honors" class="section-padding bg-white scroll-mt-14">
+    <section id="honors" class="section-padding bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader
                 title="Personal Honors & Awards"
@@ -656,8 +657,8 @@ const jsonLd = {
                     class="cursor-pointer hover:-translate-y-0.5"
                 />
                 {
-                    honorTabs.map((t) => (
-                        <FilterButton hook="pi-filter-btn" {...t} class="cursor-pointer hover:-translate-y-0.5" />
+                    honorTabs.map(({ c, ...t }) => (
+                        <FilterButton hook="pi-filter-btn" {...t} class={`cursor-pointer hover:-translate-y-0.5 [&:not(.active)>svg]:text-(--c) ${c}`} />
                     ))
                 }
             </div>
@@ -668,17 +669,18 @@ const jsonLd = {
                         <div class="pi-year-group sm:flex gap-6">
                             <h3 class="w-12 shrink-0 mb-2 sm:pt-1.5 text-lg font-bold text-navy">{year}</h3>
                             <ul class="flex-1 grid gap-1.5 text-sm sm:text-base text-gray-600">
-                                {items.map((award) => (
-                                    <li
-                                        class:list={[
-                                            "pi-award-item py-2 px-3 bg-gray-50 rounded-lg border-l-4",
-                                            honorTabs.find((t) => t.filter === award.category)?.border,
-                                        ]}
-                                        data-category={award.category}
-                                    >
-                                        <span class="font-semibold text-navy"><LangText en={award.title} zh={award.title_zh} /></span> · <LangText en={award.event} zh={award.event_zh} />
-                                    </li>
-                                ))}
+                                {items.map((award) => {
+                                    const tab = honorTabs.find((t) => t.filter === award.category)!;
+                                    return (
+                                        <li
+                                            class:list={["pi-award-item py-2 px-3 bg-gray-50 rounded-lg border-l-4 border-l-(--c)", tab.c]}
+                                            data-category={award.category}
+                                        >
+                                            <span class="sr-only"><LangText en={`${tab.en}:\u00a0`} zh={`${tab.zh}：`} /></span><span
+                                                class="font-semibold text-navy"><LangText en={award.title} zh={award.title_zh} /></span> · <LangText en={award.event} zh={award.event_zh} />
+                                        </li>
+                                    );
+                                })}
                             </ul>
                         </div>
                     ))
@@ -705,24 +707,12 @@ const jsonLd = {
                 year.hidden = !year.querySelector(".pi-award-item:not(.hidden)");
         });
 
-        // Deep links (#pa-talks, #reviewer-journal, ...): once the page has fully
-        // loaded, open the tab and scroll its anchor into view.
+        // Deep links (#pa-talks, #reviewer-journal, ...) open their tab.
         function activateActivityHash() {
             const m = location.hash.match(/^#(pa|reviewer)-(\w+)$/);
-            if (!m) return;
-            document.querySelector<HTMLElement>(`.${m[1]}-filter-btn[data-filter="${m[2]}"]`)?.click();
-            document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "start" });
+            if (m) document.querySelector<HTMLElement>(`.${m[1]}-filter-btn[data-filter="${m[2]}"]`)?.click();
         }
-
-        function initActivityHash() {
-            activateActivityHash();
-            window.addEventListener("hashchange", activateActivityHash);
-        }
-
-        if (document.readyState === "complete") {
-            initActivityHash();
-        } else {
-            window.addEventListener("load", initActivityHash, { once: true });
-        }
+        activateActivityHash();
+        addEventListener("hashchange", activateActivityHash);
     </script>
 </BaseLayout>

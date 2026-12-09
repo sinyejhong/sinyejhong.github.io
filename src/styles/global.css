@@ -80,9 +80,24 @@ h6 {
   font-weight: 700;
 }
 
-/* Smooth Scrolling */
+/* Anchors and focus stop below the sticky bars (README) */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
+html:has([data-section-nav]) {
+  scroll-padding-top: 8rem;
+}
+
+html:has(.md\:sticky) {
+  scroll-padding-top: 8.5rem;
+}
+
+@media (width >= 48rem) {
+  html:has(#pub-filter-bar) {
+    scroll-padding-top: calc(var(--pub-year-top, 17.5rem) + 3.5rem);
+  }
 }
 
 /* Custom Scrollbar */
@@ -116,6 +131,8 @@ button:focus-visible,
 .section-padding {
   padding-top: 5rem;
   padding-bottom: 5rem;
+  /* an anchor's heading: 1.5rem+ below the bars */
+  scroll-margin-top: -3.5rem;
 }
 
 /* Badge Styles */

@@ -3,6 +3,7 @@
 // `pages` adds links to other pages (nav.* keys of ui.ts).
 import Icon from "./Icon.astro";
 import LangText from "./i18n/LangText.astro";
+import { aria } from "../i18n/config";
 import type { UIKey } from "../i18n/ui";
 
 interface Props {
@@ -20,20 +21,17 @@ const link = "px-4 py-2 rounded-full text-sm font-medium transition-all duration
 <nav
     data-section-nav
     class:list={["sticky top-12 lg:top-14 z-40 py-2 data-stuck:bg-white data-stuck:shadow-sm", margin]}
-    aria-label={label[0]}
-    data-i18n-aria-en={label[0]}
-    data-i18n-aria-zh={label[1]}
+    {...aria(...label)}
 >
-    <div
-        class="mx-auto w-fit max-w-[calc(100%-2rem)] bg-white/90 backdrop-blur-xl border border-white/40 ring-1 ring-black/5 shadow-lg rounded-full px-1 py-0.5"
-    >
-        {/* p-1: room for the focus rings */}
-        <div class="relative flex gap-1 p-1 overflow-x-auto [scrollbar-width:none] motion-safe:scroll-smooth">
+    <div class="mx-auto w-fit max-w-[calc(100%-2rem)] bg-white ring-1 ring-black/5 shadow-lg rounded-full py-0.5">
+        <div
+            class="relative flex gap-1 py-1 px-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask:linear-gradient(90deg,#0000,#000_1rem_calc(100%-1rem),#0000)] motion-safe:scroll-smooth"
+        >
             {
                 items.map(([id, en, zh, hover = "hover:text-navy hover:bg-gray-100"]) => (
                     <a
                         href={`#${id}`}
-                        class:list={[link, "text-gray-500 aria-[current=true]:bg-accent aria-[current=true]:text-white", hover]}
+                        class:list={[link, "text-gray-600 aria-[current=true]:bg-accent aria-[current=true]:text-white", hover]}
                     >
                         <LangText en={en} zh={zh} />
                     </a>
@@ -53,29 +51,39 @@ const link = "px-4 py-2 rounded-full text-sm font-medium transition-all duration
 </nav>
 
 <script>
-    // On scroll: an IntersectionObserver can miss the moment the bar sticks. The
-    // current section is the last whose top has passed a line below the bar.
+    // On scroll: an IntersectionObserver can miss the moment the bar sticks.
+    // Which link is current: README, SectionNav.
     const nav = document.querySelector<HTMLElement>("[data-section-nav]")!;
-    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
-    const targets = links.map((a) => document.querySelector(a.hash)!);
-    const bar = links[0].parentElement!;
+    const target = (url: { hash: string }) => document.getElementById(url.hash.slice(1));
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].filter(target);
+    const targets = links.map((a) => target(a)!);
     let current: Element | undefined;
+    let moved = false;
+    for (const type of ["wheel", "touchmove", "keydown"]) addEventListener(type, () => (moved = true), { passive: true });
 
     function update() {
         const top = parseFloat(getComputedStyle(nav).top);
-        nav.toggleAttribute("data-stuck", nav.getBoundingClientRect().top <= top);
-        const line = top + nav.offsetHeight + 24;
-        const now = targets.findLast((t) => t.getBoundingClientRect().top < line);
-        if (now === current) return;
-        current = now;
-        for (const a of links) {
-            const on = a.hash === `#${now?.id}`;
-            a.ariaCurrent = String(on);
-            if (on) bar.scrollLeft = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
+        const box = nav.getBoundingClientRect();
+        const line = top + box.height + 24;
+        const rects = targets.map((t) => t.getBoundingClientRect());
+        const end = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+        let i = end ? rects.length - 1 : rects.map((r) => r.top <= line && r.bottom > line).lastIndexOf(true);
+        if (i < 0) i = rects.map((r) => r.top <= line).lastIndexOf(true);
+        const a = links[i];
+        if (a !== current) {
+            current = a;
+            const bar = a?.parentElement;
+            const left = bar ? a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2 : 0;
+            for (const l of links) {
+                if (l === a) l.setAttribute("aria-current", "true");
+                else l.removeAttribute("aria-current");
+            }
+            if (bar) bar.scrollLeft = left;
         }
+        nav.toggleAttribute("data-stuck", box.top <= top + 1);
     }
     update();
     addEventListener("scroll", update, { passive: true });
-    // A deep link's target again once loaded: fonts arriving late can move it.
-    addEventListener("load", () => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+    // once loaded, the hash target again (late fonts move it) unless scrolled
+    addEventListener("load", () => moved || target(location)?.scrollIntoView());
 </script>
