@@ -1,8 +1,10 @@
 // Icon registry for <Icon name="…" /> (src/components/Icon.astro). An entry is
 // the path data of one graphic: a string (one <path>), an array (several), or
 // { t, p } when the <svg> uses a template other than "line".
-// Entries ending in -alt draw the same picture as the entry without the suffix
-// but keep the markup of the copy they replace, so the HTML stays identical.
+// academic-cap-full-alt, beaker-alt and document-text-alt draw the same picture
+// as the entry without the suffix but keep the markup of the copy they replace,
+// so the HTML stays identical. globe-alt and pencil-alt are pictures of their
+// own (those are their Heroicons names): do not fold them into another entry.
 
 // <svg> attributes in output order; `class` goes where it is listed. A template
 // with `stroke` gives each <path> stroke-linecap/-linejoin, and stroke-width

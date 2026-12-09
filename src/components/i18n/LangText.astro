@@ -7,9 +7,12 @@
 //                                        the en text is rendered, no spans
 import { ui, type UIKey } from "../../i18n/ui";
 
-type Props = { k: UIKey } | { en: string | number; zh?: string | number | null };
+type Props =
+  | { k: UIKey; en?: never; zh?: never }
+  | { k?: never; en: string | number; zh?: string | number | null };
 
 const p = Astro.props as { k?: UIKey; en?: string | number; zh?: string | number | null };
+if (p.k && !Object.hasOwn(ui, p.k)) throw new Error(`LangText: unknown key "${p.k}"`);
 const { en, zh } = p.k ? ui[p.k] : p;
 ---
 {zh != null && zh !== "" ? <><span data-lang-en>{en}</span><span data-lang-zh>{zh}</span></> : en}

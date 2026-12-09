@@ -36,8 +36,8 @@ export const areaPillar = { perception: "perception", aiot: "inspection", embodi
 // Pillar for a pillar key or a researchArea value; undefined when unknown or empty.
 export function pillarOf(key?: string | null): Pillar | undefined {
   if (!key) return undefined;
-  const k = (areaPillar as Record<string, PillarKey>)[key] ?? key;
-  return (pillars as Record<string, Pillar>)[k];
+  const k = Object.hasOwn(areaPillar, key) ? areaPillar[key as keyof typeof areaPillar] : key;
+  return Object.hasOwn(pillars, k) ? pillars[k as PillarKey] : undefined;
 }
 
 // members.json `research_group` (free text) → pillar key, as MemberCard has matched it.

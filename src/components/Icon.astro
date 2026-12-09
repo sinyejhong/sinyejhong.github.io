@@ -3,9 +3,10 @@
 // hand-written <svg> it replaces, attributes in the same order:
 //   <svg class="…" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="…"></path> </svg>
 // Props: name; class; sw = stroke-width of each <path> of a "line" icon
-// (default 2); tight = no whitespace between the tags, for an <svg> that was
-// written on one line; classLast = class after viewBox; any other attribute
-// (aria-hidden, …) is added to the <svg> after the template's own.
+// (default 2); any other attribute (aria-hidden, …) is added to the <svg>
+// after the template's own. A new icon only needs name and class.
+// tight (no whitespace between the tags) and classLast (class after viewBox)
+// only reproduce how some older hand-written <svg> were typed.
 import { icons, svgTemplates, type IconName } from "../utils/icons";
 
 interface Props {
@@ -18,8 +19,9 @@ interface Props {
 }
 
 const { name, class: cls, sw = 2, tight, classLast, ...rest } = Astro.props;
+if (!Object.hasOwn(icons, name)) throw new Error(`Icon: unknown name "${name}"`);
+if (!/^\d+(\.\d+)?$/.test(String(sw))) throw new Error(`Icon: sw must be a number, got "${sw}"`);
 const entry = icons[name];
-if (!entry) throw new Error(`Icon: unknown name "${name}"`);
 const { t = "line", p } = typeof entry === "string" || Array.isArray(entry) ? { p: entry } : entry;
 const tpl = svgTemplates[t];
 const attrs: Record<string, unknown> = { ...tpl, ...rest };
@@ -30,7 +32,7 @@ const sp = tight ? "" : " ";
 const paths = [p].flat().map((d) =>
   typeof d === "string"
     ? `<path${stroke} d="${d}"></path>`
-    : `<path fill-rule="evenodd" d="${d.evenodd}" clip-rule="evenodd"></path>`,
+    : `<path${stroke} fill-rule="evenodd" d="${d.evenodd}" clip-rule="evenodd"></path>`,
 );
 ---
 <svg {...attrs} set:html={sp + paths.join(sp) + sp} />

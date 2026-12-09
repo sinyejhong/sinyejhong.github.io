@@ -60,6 +60,10 @@ export function formatDateFull(dateStr: string, lang: Lang): string {
 export function dateInfo(iso: string) {
   const [y, m, d] = iso.split("-").map(Number);
   const time = Date.UTC(y, m - 1, d);
+  const utc = new Date(time);
+  // Fail the build on a mistyped date instead of printing "Invalid Date".
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || utc.getUTCMonth() !== m - 1 || utc.getUTCDate() !== d)
+    throw new Error(`dateInfo: "${iso}" is not a valid YYYY-MM-DD date`);
   const en = (o: Intl.DateTimeFormatOptions) =>
     new Date(time).toLocaleDateString("en-US", { timeZone: "UTC", ...o });
   const age = Date.now() - time;
