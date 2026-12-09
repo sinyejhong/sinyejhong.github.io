@@ -702,7 +702,7 @@ const jsonLd = {
                                                     zh={talk ? a.title_zh && `「${a.title_zh}」` : a.role_zh}
                                                 /></span
                                             >{a.url && <>{" "}<Icon name="external-link-v2" class={linkIcon} /></>}<LangText en=", " zh="，" />{a.session && (
-                                                <LangText en={`"${a.session}", `} zh={`"${a.session_zh ?? a.session}"，`} />
+                                                <LangText en={`"${a.session}", `} zh={a.session_zh ? `「${a.session_zh}」，` : `"${a.session}"，`} />
                                             )}<LangText
                                                 en={venue ? a.venue! : a.org!}
                                                 zh={venue ? a.venue_zh : a.org_zh}
