@@ -63,7 +63,7 @@ const jsonLd = {
 			"@type": "ResearchOrganization",
 			"@id": `${siteUrl}/#organization`,
 			name: "Autonomous Systems and Intelligent Interaction Laboratory",
-			alternateName: "ASI² Lab",
+			alternateName: ["ASI² Lab", "自主系統與智慧互動實驗室"],
 			url: `${siteUrl}/`,
 			logo: `${siteUrl}/images/Logo2.png`,
 			parentOrganization: {
@@ -216,22 +216,21 @@ const jsonLd = {
 							please visit our <a
 								href="/joinus/"
 								class="text-accent hover:underline transition-all"
-								>contact page</a
+								>Join Us page</a
 							> for more information.
 						</p>
 					</Fragment>
 					<Fragment slot="zh">
 						<p>
 							<span class="font-semibold text-navy">真正的智慧</span
-							>不僅體現於個體能力，更展現在互動與協作之中。這份雙重理念驅動著我們在 <strong
+							>不僅體現於個體能力，更展現在互動與協作之中。這份雙重理念驅動著我們在<strong
 								class="text-navy"
-								>Autonomous Systems and Intelligent Interaction
-								Laboratory (ASI² Lab)</strong
-							> 的研究。我們致力於打造同時兼具兩種特質的系統：既擁有能獨立感知並適應非結構化環境的 <strong
+								>自主系統與智慧互動實驗室（ASI² Lab）</strong
+							>的研究。我們致力於打造同時兼具兩種特質的系統：既擁有能獨立感知並適應非結構化環境的<strong
 								class="text-navy">「Autonomy」（自主）</strong
 							>，又具備與人類及其他代理協作所需的 <strong
 								class="text-navy">「Interaction」（互動）</strong
-							> 能力。
+							>能力。
 						</p>
 						<p>
 							我們的研究整合 <strong class="text-navy"
@@ -248,17 +247,17 @@ const jsonLd = {
 						<p>
 							<strong class="text-accent"
 								>Dr. Sin-Ye Jhong（鍾昕燁）</strong
-							>為 <strong class="text-navy">國立臺灣科技大學</strong> 智慧製造科技研究所（GIMT）助理教授，並主持
-							ASI² Lab。他曾擔任 <a
+							>為<strong class="text-navy">國立臺灣科技大學</strong> 智慧製造科技研究所（GIMT）助理教授，並主持
+							ASI² Lab。他曾擔任<a
 								href="https://www.powerdata.com.tw/"
 								target="_blank"
 								rel="noopener noreferrer"
 								class="text-accent hover:underline transition-all"
 								>勝力數智股份有限公司的 AI 應用顧問</a
-							>，將先進 AI 理論轉化為真實場域的部署。若您有意以研究生身分加入團隊，或在工業解決方案上合作，歡迎造訪我們的 <a
+							>，將先進 AI 理論轉化為真實場域的部署。若您有意以研究生身分加入團隊，或在工業解決方案上合作，歡迎造訪<a
 								href="/joinus/"
 								class="text-accent hover:underline transition-all"
-								>聯絡頁面</a
+								>「加入我們」頁面</a
 							>以了解更多。
 						</p>
 					</Fragment>
@@ -350,7 +349,7 @@ const jsonLd = {
 										class="text-4xl font-heading font-bold text-accent mb-1 stat-number"
 										data-target={s.value}
 									>
-										{s.value}+
+										{s.value}
 									</div>
 									<div
 										class="text-sm font-bold text-gray-500 group-hover:text-navy transition-colors uppercase tracking-wider"
@@ -477,7 +476,7 @@ const jsonLd = {
 			if (reduceMotion) {
 				showContent();
 				document.querySelectorAll<HTMLElement>(".stat-number").forEach((stat) => {
-					stat.textContent = (stat.dataset.target || "0") + "+";
+					stat.textContent = stat.dataset.target || "0";
 				});
 				return;
 			}
@@ -499,7 +498,7 @@ const jsonLd = {
 									current = targetValue;
 									clearInterval(timer);
 								}
-								target.textContent = current + "+";
+								target.textContent = String(current);
 							}, 30);
 							statObserver.unobserve(target);
 						}

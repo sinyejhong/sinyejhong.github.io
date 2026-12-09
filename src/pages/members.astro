@@ -14,12 +14,12 @@ const currentMembers = members.filter((m) => m.status === "current");
 // Gallery tabs: filter is a gallery.json category ("all": every item).
 const galleryTabs = [
     { filter: "all", icon: "view-grid", en: "All", zh: "全部" },
-    { filter: "Activity", icon: "calendar", en: "Activity / Event", zh: "活動 / 事件" },
+    { filter: "Activity", icon: "calendar", en: "Activity", zh: "活動" },
     { filter: "Equipment", icon: "cpu", en: "Equipment", zh: "設備" },
 ] as const;
 ---
 
-<BaseLayout title="Members" description="Meet the ASI² Lab team at NTUST — director Dr. Sin-Ye Jhong and graduate researchers in resilient perception, industrial AIoT, and embodied intelligence.">
+<BaseLayout title="Members" description="Meet the ASI² Lab team at NTUST — director Dr. Sin-Ye Jhong and graduate researchers in resilient perception, industrial AIoT, and embodied AI.">
     <PageHero
         title="Our Team"
         titleZh="研究團隊"
@@ -79,7 +79,7 @@ const galleryTabs = [
                 title="Lab Gallery"
                 titleZh="實驗室相簿"
                 subtitle="A glimpse into our activities, events, and research equipment"
-                subtitleZh="記錄實驗室的活動、事件與研究設備"
+                subtitleZh="記錄實驗室的活動與研究設備"
             />
 
             <div class="flex flex-wrap justify-center gap-3 mb-8">

@@ -76,14 +76,14 @@ const linkIcons: Record<string, IconName> = {
 // students -> their research area). Otherwise it stays non-interactive.
 const navUrl = director ? "/about/" : area ? area.href : null;
 const navLabel = director
-    ? `${name} — View lab director profile`
+    ? `${name} — view lab director profile`
     : area
-      ? `${name} — go to ${area.label} research`
+      ? `${name} — go to ${area.label}`
       : null;
 const navLabelZh = director
     ? `${name}：查看主持人簡介`
     : area
-      ? `${name}：前往${area.labelZh}${/[A-Za-z]$/.test(area.labelZh) ? " " : ""}研究領域`
+      ? `${name}：前往${area.labelZh}`
       : null;
 ---
 

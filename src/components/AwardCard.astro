@@ -48,9 +48,9 @@ const [coverAlt, coverAltZh] = certAlt(1, 1);
 // Badge [icon, en, zh] per category; any other category shows its name.
 const badges: Record<string, string[]> = {
     merit: ["🏅", "Merit Award", "榮譽獎"],
-    student_merit: ["🏅", "Student Merit", "學生榮譽獎"],
+    student_merit: ["🏅", "Student Merit Award", "學生榮譽獎"],
     paper: ["📄", "Paper Award", "論文獎"],
-    competition: ["🏆", "Competition", "競賽獎"],
+    competition: ["🏆", "Competition Award", "競賽獎"],
 };
 const name = category.replace("_", " ");
 const [icon, badgeEn, badgeZh] = badges[category] ?? ["🏅", name, name];

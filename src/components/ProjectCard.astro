@@ -37,7 +37,7 @@ const statusBadges: Record<string, string[]> = {
 const typeBadges: Record<string, string[]> = {
     industry: ["bg-orange-100 text-orange-800", "🏭 Industry", "🏭 產業"],
     university: ["bg-purple-100 text-purple-800", "🎓 University", "🎓 校內"],
-    government: ["bg-cyan-100 text-cyan-800", "🏛️ Government", "🏛️ 政府機構"],
+    government: ["bg-cyan-100 text-cyan-800", "🏛️ Government / Research Center", "🏛️ 政府機構 / 研究中心"],
 };
 const [statusClass, statusEn, statusZh] =
     statusBadges[status] ?? statusBadges.completed;
@@ -82,11 +82,11 @@ const funderTitle = {
     }
 
     <div class="relative z-10 w-full h-full flex flex-col">
-        <div class="flex items-center justify-between mb-4">
-            <span class:list={["badge", statusClass]}>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class:list={["badge whitespace-nowrap", statusClass]}>
                 <LangText en={statusEn} zh={statusZh} />
             </span>
-            <span class:list={["badge", typeClass]}>
+            <span class:list={["badge whitespace-nowrap", typeClass]}>
                 <LangText en={typeEn} zh={typeZh} />
             </span>
         </div>

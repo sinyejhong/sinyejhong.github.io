@@ -34,8 +34,8 @@ const eagerIds = sortedAwards.filter((a) => a.images?.length).slice(0, 2).map((a
     <PageHero
         title="Lab & Student Awards"
         titleZh="實驗室與學生獲獎"
-        subtitle="Celebrating our students' excellence and team achievements under Dr. Jhong's guidance"
-        subtitleZh="記錄本實驗室學生與團隊在競賽與學術活動中的獲獎成果"
+        subtitle="Awards won by our students and team under Dr. Jhong's guidance"
+        subtitleZh="本實驗室學生與團隊在 Dr. Jhong 指導下獲得的獎項"
         subtitleClass="mb-4"
         counter={{
             value: sortedAwards.length,
@@ -54,9 +54,7 @@ const eagerIds = sortedAwards.filter((a) => a.images?.length).slice(0, 2).map((a
                 >.
             </Fragment>
             <Fragment slot="zh">
-                ASI² Lab 成員獲得的各項競賽與學術肯定。
-                主持人的個人學術榮譽請見
-                <a href="/about/#honors" class="text-accent hover:underline"
+                ASI² Lab 成員獲得的各項競賽與學術肯定。主持人的個人學術榮譽請見<a href="/about/#honors" class="text-accent hover:underline"
                     >個人榮譽與獎項</a
                 >。
             </Fragment>
@@ -89,7 +87,7 @@ const eagerIds = sortedAwards.filter((a) => a.images?.length).slice(0, 2).map((a
                             <YearHeader
                                 year={year}
                                 count={yearAwards.length}
-                                unit={["award", "awards", "個獎項"]}
+                                unit={["award", "awards", "項"]}
                             />
                             <div class="grid md:grid-cols-2 gap-6">
                                 {yearAwards.map((award) => (
@@ -125,7 +123,7 @@ const eagerIds = sortedAwards.filter((a) => a.images?.length).slice(0, 2).map((a
         updateYearGroups(".year-group", ".award-item", ".year-count", [
             "award",
             "awards",
-            "個獎項",
+            "項",
         ]);
     }
 

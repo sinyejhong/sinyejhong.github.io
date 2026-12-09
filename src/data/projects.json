@@ -52,12 +52,12 @@
         "role": "Principal Investigator",
         "status": "ongoing",
         "type": "industry",
-        "description": "Cloud-based proof of concept for bear detection in Japanese mountain areas: building field datasets and evaluation benchmarks for night-time infrared and snow conditions, comparing open-vocabulary object detection (OVOD) with few-shot adaptation against purely supervised detectors, then two rounds of field-feedback fine-tuning, reproducible pipeline packaging and handover to the company's R&D team for validation.",
+        "description": "Cloud-based proof of concept for bear detection in Japanese mountain areas: building field datasets and evaluation benchmarks for nighttime infrared and snow conditions, comparing open-vocabulary object detection (OVOD) with few-shot adaptation against purely supervised detectors, then two rounds of field-feedback fine-tuning, reproducible pipeline packaging and handover to the company's R&D team for validation.",
         "pillar": "inspection",
         "logo": "/images/Logo/ThroughTek.png",
         "role_zh": "主持人",
         "funder_zh": "物聯智慧股份有限公司",
-        "description_zh": "以日本山區熊類偵測為核心，建立夜間紅外線與積雪場域資料及評估基準，比較開放詞彙物件偵測（OVOD）少樣本適應與純監督式模型兩條路線的雲端 POC，再依場域回饋完成兩輪微調、流程封裝與公司 RD 接手驗證。"
+        "description_zh": "以日本山區熊類偵測為核心，建立夜間紅外線與積雪場域資料及評估基準，比較開放詞彙物件偵測（OVOD）少樣本適應與純監督式模型兩條路線的雲端 POC，再依場域回饋完成兩輪微調、流程封裝與公司研發團隊接手驗證。"
     },
     {
         "id": 15,
@@ -82,7 +82,7 @@
         "role": "Principal Investigator",
         "status": "completed",
         "type": "industry",
-        "description": "Development of Advanced AI-Driven Automated Optical Inspection (AOI) Systems for PCBA Quality Assurance.",
+        "description": "Development of advanced AI-driven automated optical inspection (AOI) systems for PCBA quality assurance.",
         "pillar": "inspection",
         "logo": "/images/Logo/AAEON.png",
         "role_zh": "主持人",

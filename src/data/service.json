@@ -129,22 +129,26 @@
         {
             "role": "Life Member",
             "role_zh": "永久會員",
-            "org": "CACS – Chinese Automatic Control Society (中華民國自動控制學會)"
+            "org": "CACS – Chinese Automatic Control Society (中華民國自動控制學會)",
+            "org_zh": "中華民國自動控制學會（CACS）"
         },
         {
             "role": "Life Member",
             "role_zh": "永久會員",
-            "org": "TASSE – Taiwan Association of Systems Science and Engineering (中華民國系統學會)"
+            "org": "TASSE – Taiwan Association of Systems Science and Engineering (中華民國系統學會)",
+            "org_zh": "中華民國系統學會（TASSE）"
         },
         {
             "role": "Life Member",
             "role_zh": "永久會員",
-            "org": "CIAE – Chinese Institute of Automation Engineers (中華民國自動化科技學會)"
+            "org": "CIAE – Chinese Institute of Automation Engineers (中華民國自動化科技學會)",
+            "org_zh": "中華民國自動化科技學會（CIAE）"
         },
         {
             "role": "Member",
             "role_zh": "會員",
-            "org": "TCES – Taiwan Consumer Electronics Society (中華民國消費電子學會)"
+            "org": "TCES – Taiwan Consumer Electronics Society (中華民國消費電子學會)",
+            "org_zh": "中華民國消費電子學會（TCES）"
         }
     ],
     "activities": [
@@ -264,7 +268,8 @@
             "role": "Special Session Chair",
             "role_zh": "特別議程主持人",
             "session": "Advanced Multimodal AI and Foundation Models for Visual Perception and Understanding",
-            "venue": "Conference on Computer Vision, Graphics and Image Processing (CVGIP)"
+            "venue": "Conference on Computer Vision, Graphics and Image Processing (CVGIP)",
+            "venue_zh": "電腦視覺、圖學暨影像處理研討會（CVGIP）"
         },
         {
             "category": "conference",
@@ -393,19 +398,22 @@
             "category": "talks",
             "date": "2021",
             "title": "Python Workshop for Beginners",
-            "org": "Dept. of Health, Taipei City Government (臺北市衛生局)"
+            "org": "Dept. of Health, Taipei City Government (臺北市政府衛生局)",
+            "org_zh": "臺北市政府衛生局"
         },
         {
             "category": "talks",
             "date": "2020",
             "title": "AI Practices and Applications",
-            "org": "Directorate General of Budget, Accounting & Statistics, Executive Yuan (行政院主計總處)"
+            "org": "Directorate General of Budget, Accounting & Statistics, Executive Yuan (行政院主計總處)",
+            "org_zh": "行政院主計總處"
         },
         {
             "category": "talks",
             "date": "2020",
             "title": "AI Computer Vision in Practice",
-            "org": "Taiwan Network Information Center (TWNIC; 財團法人台灣網路資訊中心)"
+            "org": "Taiwan Network Information Center (TWNIC; 財團法人台灣網路資訊中心)",
+            "org_zh": "財團法人台灣網路資訊中心（TWNIC）"
         }
     ]
 }

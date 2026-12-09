@@ -92,7 +92,7 @@ export function onLangChange(fn: (lang: Lang) => void): void {
 }
 
 // Count + noun, handling English plural and Chinese measure words.
-// countUnit(3, "publication", "publications", "篇") -> "3 publications" / "3 篇"
+// countUnit(3, "publication", "publications", "項") -> "3 publications" / "3 項"
 export function countUnit(
   n: number,
   enOne: string,

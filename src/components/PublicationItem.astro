@@ -165,9 +165,7 @@ const hasLink = !!link && link !== "#";
                 authors.map((author, index) => (
                     <>
                         {highlightAuthor(author) ? (
-                            <span class="font-semibold text-accent">
-                                {author}
-                            </span>
+                            <span class="font-semibold text-accent">{author}</span>
                         ) : (
                             <span>{author}</span>
                         )}

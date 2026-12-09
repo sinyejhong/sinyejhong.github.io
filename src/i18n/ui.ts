@@ -38,7 +38,7 @@ export const ui = {
   },
 
   // --- Common (cross-page) ---
-  "common.showMore": { en: "Show More", zh: "了解更多" },
+  "common.showMore": { en: "Learn More", zh: "了解更多" },
   "common.viewFullProfile": { en: "View Full Profile", zh: "查看完整簡介" },
   "common.piTitleShort": {
     en: "Assistant Professor, GIMT, NTUST",

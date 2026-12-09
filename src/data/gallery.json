@@ -69,7 +69,7 @@
             "/images/news/GoldenSilicon2026_honorable.jpg"
         ],
         "title": "Honorable Mention at the 26th Golden Silicon Awards",
-        "description": "ASI² Lab team wins Honorable Mention in the Application Category at the 26th Macronix Golden Silicon Awards Semiconductor Design and Application Competition.",
+        "description": "ASI² Lab team wins Honorable Mention in the Application category at the 26th Macronix Golden Silicon Awards Semiconductor Design and Application Competition.",
         "category": "Activity",
         "date": "2026-07-25",
         "title_zh": "榮獲第 26 屆旺宏金矽獎應用組優勝獎",
@@ -86,7 +86,7 @@
         "category": "Activity",
         "date": "2026-04-29",
         "title_zh": "榮獲 ITAC 2026 最佳論文獎",
-        "description_zh": "ASI² Lab 團隊榮獲 2026 資訊科技應用國際學術研討會（ITAC 2026）最佳論文獎。"
+        "description_zh": "ASI² Lab 團隊榮獲 2026資訊科技應用國際學術研討會（ITAC 2026）最佳論文獎。"
     },
     {
         "id": 2,
@@ -135,7 +135,7 @@
             "/images/news/Automation2025_Student_1.jpg",
             "/images/news/Automation2025_Best_1.jpg"
         ],
-        "title": "Top Honors at Automation 2025",
+        "title": "Paper Awards at Automation 2025",
         "description": "ASI² Lab team wins First Prize in the Best Student Paper Award and Second Prize in the Best Paper Award at the International Conference on Automation Technology (Automation).",
         "category": "Activity",
         "date": "2025-11-30",
@@ -149,7 +149,7 @@
             "/images/news/NCHU2025_2.jpg"
         ],
         "title": "1st Place at NCHU Capstone Competition",
-        "description": "ASI² Lab team wins 1st Place and NT$200,000 prize at the NCHU Capstone Competition for AI Empowerment and Robotics Applications in Manufacturing.",
+        "description": "ASI² Lab team wins 1st Place and an NT$200,000 prize at the NCHU Capstone Competition for AI Empowerment and Robotics Applications in Manufacturing.",
         "category": "Activity",
         "date": "2025-11-22",
         "title_zh": "榮獲中興大學專題競賽第一名",
@@ -161,11 +161,11 @@
             "/images/news/CACS2025_1.jpg",
             "/images/news/CACS2025_2.jpg"
         ],
-        "title": "Best Paper Award at CACS 2025",
+        "title": "Best Paper Award (Second Place) at CACS 2025",
         "description": "ASI² Lab team wins Second Prize in the Best Paper Award at the International Automatic Control Conference (CACS).",
         "category": "Activity",
         "date": "2025-11-08",
-        "title_zh": "榮獲 CACS 2025 最佳論文獎",
+        "title_zh": "榮獲 CACS 2025 最佳論文獎第二名",
         "description_zh": "ASI² Lab 團隊於國際自動控制研討會（CACS）榮獲最佳論文獎第二名。"
     },
     {
@@ -203,7 +203,7 @@
         "description": "ASI² Lab team receives Honorable Mention in the Best Paper Award at the International Conference on Advanced Robotics and Intelligent Systems (ARIS).",
         "category": "Activity",
         "date": "2025-08-19",
-        "title_zh": "榮獲 ARIS 2025 最佳論文佳作",
+        "title_zh": "榮獲 ARIS 2025 最佳論文獎佳作",
         "description_zh": "ASI² Lab 團隊於 International Conference on Advanced Robotics and Intelligent Systems（ARIS）榮獲最佳論文獎佳作。"
     },
     {

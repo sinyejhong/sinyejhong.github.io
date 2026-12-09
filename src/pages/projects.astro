@@ -28,7 +28,7 @@ const stats = [
     { value: sortedProjects.length, color: "text-accent", en: "Total Projects", zh: "全部計畫" },
     { value: sortedProjects.filter((p) => p.status === "ongoing").length, color: "text-green-400", en: "Ongoing", zh: "進行中" },
     { value: typeCount("industry"), color: "text-orange-400", en: "Industry", zh: "產業" },
-    { value: typeCount("government"), color: "text-cyan-400", en: "Government", zh: "政府機構" },
+    { value: typeCount("government"), color: "text-cyan-400", en: "Government / Research Center", zh: "政府機構 / 研究中心" },
     { value: typeCount("university"), color: "text-purple-400", en: "University", zh: "校內" },
 ];
 
@@ -118,7 +118,7 @@ const logoSizes = await Promise.all(
     </section>
 
     <FilterBar>
-        <FilterButton hook="filter-btn" filter="all" active en="All Projects" zh="全部計畫" count={sortedProjects.length} />
+        <FilterButton hook="filter-btn" filter="all" active en="All" zh="全部" count={sortedProjects.length} />
         {
             tabs.map((tab) => (
                 <FilterButton hook="filter-btn" {...tab} count={typeCount(tab.filter)} />

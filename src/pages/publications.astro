@@ -46,9 +46,9 @@ const jsonLd = {
                     "@type": "Person",
                     name: a.replace(/\*/g, "").trim(),
                 })),
-                ...(p.type === "patent"
-                    ? {}
-                    : { isPartOf: { "@type": "Periodical", name: p.venue } }),
+                ...(p.type === "journal"
+                    ? { isPartOf: { "@type": "Periodical", name: p.venue } }
+                    : {}),
                 ...(p.doi
                     ? { identifier: p.doi, sameAs: `https://doi.org/${p.doi}` }
                     : {}),
@@ -65,8 +65,8 @@ const jsonLd = {
 >
     <PageHero
         title="Publications"
-        titleZh="論文發表"
-        subtitle="Our research contributions to journals, conferences, and patents"
+        titleZh="學術著作"
+        subtitle="Our journal articles, conference papers, and patents"
         subtitleZh="我們在期刊、會議與專利上的研究貢獻"
         subtitleClass="mb-8"
     >
@@ -89,11 +89,11 @@ const jsonLd = {
                 <input
                     type="text"
                     id="pub-search"
-                    placeholder="Search by title, author, or keyword..."
+                    placeholder="Search by title, author, or keyword…"
                     aria-label="Search publications"
                     data-i18n-aria-en="Search publications"
-                    data-i18n-aria-zh="搜尋論文"
-                    data-i18n-ph-en="Search by title, author, or keyword..."
+                    data-i18n-aria-zh="搜尋學術著作"
+                    data-i18n-ph-en="Search by title, author, or keyword…"
                     data-i18n-ph-zh="以標題、作者或關鍵字搜尋…"
                     class="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all text-sm"
                 />
@@ -122,9 +122,7 @@ const jsonLd = {
             class="text-center mt-3 text-sm text-gray-500 hidden"
         >
             <span id="search-count">0</span>
-            <span id="search-label-en" data-lang-en>results found for</span><span data-lang-zh
-                >筆結果，符合</span
-            > "<span id="search-term"></span>"
+            <span id="search-label-en" data-lang-en>results found for</span><span data-lang-zh>筆結果符合</span><span data-lang-en> "</span><span data-lang-zh>「</span><span id="search-term"></span><span data-lang-en>"</span><span data-lang-zh>」</span>
         </div>
     </FilterBar>
 
@@ -167,9 +165,9 @@ const jsonLd = {
 
             <div id="no-results" role="status" class="hidden text-center py-12">
                 <Icon name="emoji-sad" class="w-16 h-16 mx-auto text-gray-300 mb-4" sw={1.5} />
-                <p class="text-gray-500 text-lg"><LangText en="No publications found matching your search." zh="找不到符合搜尋的論文。" /></p>
+                <p class="text-gray-500 text-lg"><LangText en="No publications found matching your search." zh="找不到符合搜尋的著作。" /></p>
                 <button type="button" id="clear-search" class="mt-4 text-accent hover:underline font-medium">
-                    <LangText en="Clear search" zh="清除搜尋" />
+                    <LangText en="Clear Search" zh="清除搜尋" />
                 </button>
             </div>
         </div>
