@@ -81,7 +81,6 @@ const values = [
                 {
                     courses.map((course) => (
                         <div class="group relative bg-white border border-gray-100 rounded-2xl overflow-hidden p-6 hover:shadow-lg hover:border-accent/30 transition-all duration-300 ease-in-out">
-                            {/* Hover Line Indicator */}
                             <div class="absolute left-0 top-0 bottom-0 w-1 bg-accent transform scale-y-0 group-hover:scale-y-100 transition-transform duration-300 rounded-l-xl origin-center"></div>
 
                             <div class="flex flex-col md:flex-row md:items-start gap-6">
@@ -116,7 +115,7 @@ const values = [
                                         </LangBlock>
                                     )}
 
-                                    {course.tags && course.tags.length > 0 && (
+                                    {course.tags && (
                                         <div class="flex flex-wrap items-center gap-2">
                                             {course.tags.map((tag) => (
                                                 <span class="text-xs font-medium text-gray-500 bg-gray-50 px-2 py-1 rounded hover:bg-gray-100 transition-colors italic">#{tag}</span>

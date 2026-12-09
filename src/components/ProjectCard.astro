@@ -28,9 +28,9 @@ const {
 const logoSize = logo ? await getImageSize(logo) : undefined;
 const p = pillarOf(pillar);
 
-// Badge class and label (en, zh). As before, any status other than "ongoing"
-// shows as completed and any other type as government.
-const statusBadges: Record<string, string[]> = {
+// Badge class and label (en, zh) of each status and type (checkProjects
+// allows no other).
+const statusBadges = {
     ongoing: ["badge-ongoing", "🔄 Ongoing", "🔄 進行中"],
     completed: ["badge-completed", "✓ Completed", "✓ 已完成"],
 };
@@ -39,9 +39,8 @@ const typeBadges: Record<string, string[]> = {
     university: ["bg-purple-100 text-purple-800", "🎓 University", "🎓 校內"],
     government: ["bg-cyan-100 text-cyan-800", "🏛️ Government / Research Center", "🏛️ 政府機構 / 研究中心"],
 };
-const [statusClass, statusEn, statusZh] =
-    statusBadges[status] ?? statusBadges.completed;
-const [typeClass, typeEn, typeZh] = typeBadges[type] ?? typeBadges.government;
+const [statusClass, statusEn, statusZh] = statusBadges[status];
+const [typeClass, typeEn, typeZh] = typeBadges[type];
 
 // The funder name sits next to the logo in a box titled "Funder". Without a
 // logo an emoji carries the title and the name follows it with no box.
@@ -55,7 +54,6 @@ const funderTitle = {
 <div
     class="relative p-6 bg-white rounded-2xl border border-gray-border shadow-sm hover:shadow-lg transition-all duration-300 card-hover overflow-hidden group"
 >
-    {/* Watermark Pillar Graphic */}
     {
         p && (
             <div

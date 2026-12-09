@@ -71,42 +71,35 @@ const linkIcons: Record<string, IconName> = {
     university: "office-building",
     "id-card": "identification",
 };
+// The director's email and profile links
+const linkText = "text-sm font-medium text-slate-600 transition-colors hover:underline group-hover:text-amber-800";
+const linkIcon = "flex-shrink-0 text-slate-400 group-hover:text-amber-600 transition-colors";
 
 // Card is only navigable when there's a destination (director -> /about/,
 // students -> their research area). Otherwise it stays non-interactive.
-const navUrl = director ? "/about/" : area ? area.href : null;
-const navLabel = director
-    ? `${name} — view lab director profile`
-    : area
-      ? `${name} — go to ${area.label}`
-      : null;
-const navLabelZh = director
-    ? `${name}：查看主持人簡介`
-    : area
-      ? `${name}：前往${area.labelZh}`
-      : null;
+const nav = director
+    ? { url: "/about/", en: `${name} — view lab director profile`, zh: `${name}：查看主持人簡介` }
+    : area && { url: area.href, en: `${name} — go to ${area.label}`, zh: `${name}：前往${area.labelZh}` };
+const navigate = nav && `window.location.href='${nav.url}'`;
 ---
 
 <div
     class:list={[
         "group relative overflow-hidden transition-all duration-300 isolate member-card",
-        navUrl && "cursor-pointer",
-        director
-            ? "bg-white rounded-2xl shadow-sm hover:-translate-y-1 py-5 px-4 border-2 h-full flex flex-col hover:shadow-xl border-amber-200 hover:border-amber-500 hover:bg-amber-50/30"
-            : "bg-white rounded-2xl shadow-sm hover:-translate-y-1 p-4 border-2 h-full flex flex-col hover:shadow-xl border-gray-200",
+        nav && "cursor-pointer",
+        "bg-white rounded-2xl shadow-sm hover:-translate-y-1",
+        director ? "py-5 px-4" : "p-4",
+        "border-2 h-full flex flex-col hover:shadow-xl",
+        director ? "border-amber-200 hover:border-amber-500 hover:bg-amber-50/30" : "border-gray-200",
         tint?.card,
     ]}
-    role={navUrl ? "link" : undefined}
-    tabindex={navUrl ? "0" : undefined}
-    aria-label={navLabel ?? undefined}
-    data-i18n-aria-en={navLabel ?? undefined}
-    data-i18n-aria-zh={navLabelZh ?? undefined}
-    onclick={navUrl
-        ? `if(!event.target.closest('a')) window.location.href='${navUrl}'`
-        : undefined}
-    onkeydown={navUrl
-        ? `if(event.key==='Enter'&&!event.target.closest('a')) window.location.href='${navUrl}'`
-        : undefined}
+    role={nav ? "link" : undefined}
+    tabindex={nav ? "0" : undefined}
+    aria-label={nav?.en}
+    data-i18n-aria-en={nav?.en}
+    data-i18n-aria-zh={nav?.zh}
+    onclick={navigate && `if(!event.target.closest('a')) ${navigate}`}
+    onkeydown={navigate && `if(event.key==='Enter'&&!event.target.closest('a')) ${navigate}`}
 >
     {/* Watermark: the research area of a student, a star for the director */}
     {
@@ -185,12 +178,9 @@ const navLabelZh = director
                     {email && (
                         <a
                             href={`mailto:${email}`}
-                            class="flex items-center justify-center sm:justify-start gap-2 text-sm font-medium text-slate-600 transition-colors hover:underline group-hover:text-amber-800"
+                            class:list={["flex items-center justify-center sm:justify-start gap-2", linkText]}
                         >
-                            <Icon
-                                name="mail"
-                                class="w-5 h-5 flex-shrink-0 text-slate-400 group-hover:text-amber-600 transition-colors"
-                            />
+                            <Icon name="mail" class:list={["w-5 h-5", linkIcon]} />
                             {email}
                         </a>
                     )}
@@ -206,14 +196,9 @@ const navLabelZh = director
                                         href={link.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        class="flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:underline group-hover:text-amber-800"
+                                        class:list={["flex items-center gap-1.5", linkText]}
                                     >
-                                        {icon && (
-                                            <Icon
-                                                name={icon}
-                                                class="w-4 h-4 flex-shrink-0 text-slate-400 group-hover:text-amber-600 transition-colors"
-                                            />
-                                        )}
+                                        {icon && <Icon name={icon} class:list={["w-4 h-4", linkIcon]} />}
                                         <LangText
                                             en={link.label}
                                             zh={link.label_zh}

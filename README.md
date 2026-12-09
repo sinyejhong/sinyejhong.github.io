@@ -80,6 +80,7 @@ Most content is data-driven. Edit the JSON files under `src/data/` and the site 
 | `src/data/career.json`        | About page: Education and Work Experience                                           |
 | `src/data/service.json`       | About page: reviewer & editorial service, memberships, thesis committees, conference organization, invited talks |
 | `src/data/teaching.json`      | Courses (Teaching page)                                                             |
+| `src/data/joinus.json`        | Join Us page: "Why Join", "Open Positions" and "What We're Looking For"             |
 | `src/data/members.json`       | Director and current members                                                        |
 | `src/data/gallery.json`       | Lab Gallery (Members page)                                                          |
 
@@ -101,7 +102,7 @@ The order on the pages:
 
 - `news.json`, `engagements.json`, `gallery.json`, `service.json` and `teaching.json` are shown in file order: a new entry goes first (newest first; `service.json` has its own rule below).
 - `members.json` is shown in file order: the entry with `status` `director` heads the page, then every `current` member in the order of the file; entries with another `status` are not shown.
-- `partners.json`, `research.json` and `career.json` keep their file order (columns and logos; Research Pillar 01, 02, 03; About's cards).
+- `partners.json`, `research.json`, `career.json` and `joinus.json` keep their file order (columns and logos; Research Pillar 01, 02, 03; About's cards; Join Us cards and list items).
 - `projects.json` is sorted by the page: latest end first, then latest start (see `duration` below).
 - `publications.json` and `awards.json` are sorted by `year` only, newest year first; within a year they keep their file order. `publications.json` is grouped by `type` (journal, then conference, then patent), newest first: a new publication goes first in its group. `awards.json` is grouped by `category` (in the file now: `merit`, `paper`, `competition`), newest first: a new award goes first in its group.
 
@@ -113,7 +114,7 @@ For `service.json`, `teaching.json`, `projects.json`, `partners.json`, `research
 - a field is not one the page reads (a typo, or a field of another kind of entry);
 - a value is not one of those allowed below.
 
-An optional field that is `""` or only spaces counts as left out: a blank `url` gives no link, a blank `_zh` the English text. A field whose name starts with `_` (e.g. `"_note": "grant number to follow"`) is a private note: the build accepts it and no page shows it. This holds in these six files; the other six have no field check, so a misspelt or extra field there (with or without `_`) is not reported and simply not shown.
+An optional field that is `""` or only spaces counts as left out: a blank `url` gives no link, a blank `_zh` the English text. A field whose name starts with `_` (e.g. `"_note": "grant number to follow"`) is a private note: the build accepts it and no page shows it. This holds in these six files; the other seven have no field check, so a misspelt or extra field there (with or without `_`) is not reported and simply not shown.
 
 **`service.json`** — three lists: `reviewer`, `memberships` and `activities`. To add an entry, copy one of the same kind, change the values and put it **first among the entries of its category** (newest first); reviewer and membership entries go where they should appear. The page adds all punctuation: do not put quotes around `title` or `session`, brackets around `note`, or a trailing comma after `role`. The counts on the tab buttons are worked out at build time.
 
@@ -137,6 +138,8 @@ An optional field that is `""` or only spaces counts as left out: a blank `url` 
 **`partners.json`** — one object per column of "Our Partners": `title` (required), `title_zh`, `emoji` (optional) and `partners`. Each partner has `name` (tooltip and alt text, English only) and `logo` (`/images/Logo/<file>`, the file placed in `public/images/Logo/`; its size is read at build time), and optionally `url`; without `url` the logo is shown but is not a link. To add a partner, add an object to that column's `partners`.
 
 **`research.json`** — one object per research pillar, in display order (Research Pillar 01, 02, 03). Required: `id`, `title`, `overview`, `image`, `topics` (each with `title` and `description`, plus optional `title_zh`, `description_zh`); optional: `title_zh`, `overview_zh`, `keywords` (a list of English tags for "Key Technologies"; without them the block is left out). `id` must be one of the research pillars in `researchPillarKeys` of `src/utils/pillars.ts` (`perception`, `inspection`, `robotics`); each has an entry in `pillars` there (icon, link, colour on the Home page) and in `themes` of `src/pages/research.astro` (colours and the short Chinese name of the page's menu; the type of `themes` asks for one per key). `id` is also the anchor `/research/#id`. The English menu name is the part of `title` before `&`. A new pillar therefore needs `pillars` and `researchPillarKeys` in `pillars.ts`, `themes` and `research.json`.
+
+**`joinus.json`** — the three card groups of the Join Us page, each shown in file order: `benefits` ("Why Join": `icon`, `color`, `title`, `text`), `positions` ("Open Positions": `icon`, `title`, `text` and `tags`, each tag with `color` and `text`) and `requirements` ("What We're Looking For": `title` and `items`, each item with `text`). Every `title` and `text` may have a `_zh`. `icon` is a name from `src/utils/icons.ts` (an unknown name fails the build); `color` is the Tailwind classes of the icon or tag (copy those of a neighbouring entry). The contact details, addresses and the map stay in the page and in `src/i18n/ui.ts`.
 
 **`career.json`** — the About page's Education and Work Experience cards: two lists, `education` and `experience`, each shown in file order (put a new entry where it should appear; copy one, then change the values). One entry is one card (the props of `TimelineCard`). Required: `title`, `organization`, `period`, `location`, `iconType`; optional: `title_zh`, `organization_zh`, `organizationUrl`, `period_zh`, `location_zh`, `department`, `department_zh`, `certificateUrl`, `certificateLabel`, `certificateLabel_zh`, `watermarkLogo`, `watermarkBottom`, `watermarkRight`.
 - `iconType` picks the icon and the colours (`types` in `src/components/TimelineCard.astro`): `phd`, `masters`, `bachelors`, `professor`, `research`, `visiting`, `industry` or `leadership`; any other value fails the build.

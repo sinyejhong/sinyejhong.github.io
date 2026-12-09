@@ -48,8 +48,8 @@ export function pillarOf(key?: string | null): Pillar | undefined {
 // members.json `research_group` (free text) → pillar key, as MemberCard has matched it.
 export function groupPillar(group?: string): PillarKey | undefined {
   const g = group?.toLowerCase() ?? "";
-  if (g.includes("perception") || g.includes("driving")) return "perception";
-  if (g.includes("inspection") || g.includes("aiot") || g.includes("smart")) return "inspection";
-  if (g.includes("embodied") || g.includes("robot")) return "robotics";
+  if (/perception|driving/.test(g)) return "perception";
+  if (/inspection|aiot|smart/.test(g)) return "inspection";
+  if (/embodied|robot/.test(g)) return "robotics";
   return undefined;
 }

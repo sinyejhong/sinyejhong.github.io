@@ -7,6 +7,11 @@ import LangText from "../components/i18n/LangText.astro";
 import LangBlock from "../components/i18n/LangBlock.astro";
 import { contact } from "../i18n/ui";
 import { getImageSize } from "../utils/imageSize";
+import type { IconName } from "../utils/icons";
+import joinus from "../data/joinus.json";
+
+// Why join, the open positions and what we look for
+const { benefits, positions, requirements } = joinus;
 
 // A 1024 px copy of Logo2.png sized for this watermark (Logo2.png itself is also
 // the lab logo of the home page JSON-LD, a gallery cover and a news image).
@@ -17,99 +22,19 @@ const mapSrc = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1051.32506
 
 const gradientText = "text-transparent bg-clip-text bg-gradient-to-r from-accent-light to-rose-400";
 
+// The two contact cards
+const card = "p-8 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300";
+const cardTitle = "text-xl font-semibold text-navy mb-6 flex items-center gap-3";
+
+// The office and the lab: one campus and phone number, the lab with its street address
+const places = [
+    { icon: "office-building", en: "Office", zh: "辦公室", room: "C209-3", ext: "1963", street: false },
+    { icon: "location", en: "Lab Address", zh: "實驗室地址", room: "C216", ext: contact.labExt, street: true },
+] as const;
+
 // The CTA's mail subject in the page language (data-i18n-href-*, see i18n.ts)
 const mailto = (subject: string) => `mailto:${contact.email}?subject=${encodeURIComponent(subject)}`;
 const mailtoEn = mailto("Interested in Joining ASI² Lab");
-
-const benefits = [
-    {
-        icon: "beaker-alt",
-        color: "text-accent",
-        en: "Cutting-Edge Research",
-        zh: "尖端研究",
-        text: "Work on state-of-the-art projects in Resilient Perception, Industrial AIoT, and Embodied AI funded by top agencies.",
-        textZh: "參與由頂尖機構資助的最新 Resilient Perception、Industrial AIoT 與 Embodied AI 專案。",
-    },
-    {
-        icon: "users",
-        color: "text-teal-600",
-        en: "Mentorship & Growth",
-        zh: "導師輔導與成長",
-        text: "Receive personalized guidance from Dr. Jhong and regular feedback to prepare you for top-tier academic or industrial careers.",
-        textZh: "由 Dr. Jhong 提供個人化指導與定期回饋，協助您邁向頂尖學術或業界職涯。",
-    },
-    {
-        icon: "globe-alt",
-        color: "text-purple-600",
-        en: "Global Impact",
-        zh: "國際影響力",
-        text: "Collaborate with international partners and publish your work in prestigious journals and conferences (e.g., IEEE/ACM Trans., CVPR, ICRA).",
-        textZh: "與國際夥伴合作，並在頂尖期刊與會議（如 IEEE/ACM Trans.、CVPR、ICRA）發表研究成果。",
-    },
-] as const;
-
-// Each tag: [color classes, en, zh]
-const positions = [
-    {
-        icon: "academic-cap-full",
-        en: "Ph.D. Students",
-        zh: "博士生",
-        text: "We are looking for highly motivated Ph.D. candidates with a strong background in computer science, electrical engineering, or related fields.",
-        textZh: "我們尋找具高度積極性、擁有資訊工程、電機工程或相關領域紮實背景的博士班學生。",
-        tags: [
-            ["bg-green-100 text-green-800", "Fully Funded", "全額獎學金"],
-            ["bg-blue-100 text-blue-800", "RA Support", "研究助理補助"],
-        ],
-    },
-    {
-        icon: "book-open",
-        en: "Master's Students",
-        zh: "碩士生",
-        text: "Opportunities to work on industry-sponsored projects and publish at top conferences in AI and robotics.",
-        textZh: "有機會參與業界合作專案，並在 AI 與機器人領域頂尖會議發表論文。",
-        tags: [
-            ["bg-purple-100 text-purple-800", "Research Projects", "研究專案"],
-            ["bg-orange-100 text-orange-800", "Industry Collaboration", "產學合作"],
-        ],
-    },
-    {
-        icon: "light-bulb",
-        en: "Undergraduate Researchers",
-        zh: "大學部專題生",
-        text: "Join via independent study or research assistantship. Great opportunity to gain hands-on experience and prepare for graduate school.",
-        textZh: "透過獨立研究或研究助理職位加入，累積實作經驗並為研究所做準備。",
-        tags: [
-            ["bg-cyan-100 text-cyan-800", "Independent Study", "獨立研究"],
-            ["bg-pink-100 text-pink-800", "Capstone Projects", "專題製作"],
-        ],
-    },
-] as const;
-
-// Each item: [en, zh]
-const requirements = [
-    {
-        en: "Technical Skills",
-        zh: "技術能力",
-        items: [
-            ["Strong programming skills (Python, C/C++)", "紮實的程式設計能力（Python、C/C++）"],
-            ["Experience with deep learning frameworks (PyTorch, TensorFlow)", "熟悉深度學習框架（PyTorch、TensorFlow）"],
-            ["Background in computer vision or robotics", "具備電腦視覺或機器人領域背景"],
-            ["Familiarity with Linux and version control (Git)", "熟悉 Linux 及版本控制（Git）"],
-            ["Experience with ROS is a plus", "具備 ROS 經驗者尤佳"],
-        ],
-    },
-    {
-        en: "Personal Qualities",
-        zh: "個人特質",
-        items: [
-            ["Self-motivated and passionate about research", "自我驅動、對研究充滿熱情"],
-            ["Strong problem-solving abilities", "優秀的問題解決能力"],
-            ["Good communication skills in English", "良好的英文溝通能力"],
-            ["Ability to work both independently and in teams", "能獨立作業也能融入團隊合作"],
-            ["Curiosity and willingness to learn new things", "充滿好奇心，樂於持續學習新事物"],
-        ],
-    },
-];
 ---
 
 <BaseLayout
@@ -144,9 +69,7 @@ const requirements = [
             />
 
             <div class="grid md:grid-cols-2 gap-8">
-                <div
-                    class="p-8 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group/card relative isolate overflow-hidden"
-                >
+                <div class:list={[card, "group/card relative isolate overflow-hidden"]}>
                     <div
                         class="absolute -z-10 -bottom-10 left-1/2 -translate-x-1/2 w-80 h-50 opacity-[0.50] group-hover/card:opacity-[0.80] transition-all duration-500 group-hover/card:scale-110 pointer-events-none"
                     >
@@ -159,9 +82,7 @@ const requirements = [
                         />
                     </div>
 
-                    <h3
-                        class="text-xl font-semibold text-navy mb-6 flex items-center gap-3"
-                    >
+                    <h3 class={cardTitle}>
                         <span
                             class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center text-accent group-hover/card:bg-accent group-hover/card:text-white transition-colors duration-300"
                         >
@@ -188,63 +109,39 @@ const requirements = [
                             >
                         </a>
 
-                        <div class="flex items-start gap-3 text-navy">
-                            <div
-                                class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center flex-shrink-0 mt-1"
-                            >
-                                <Icon name="office-building" class="w-4 h-4 text-accent" />
-                            </div>
-                            <div class="flex-grow text-sm">
-                                <p class="font-medium text-base text-navy mb-1">
-                                    <LangText en="Office" zh="辦公室" />
-                                </p>
-                                <LangBlock as="p" class="text-gray-600 leading-relaxed">
-                                    <Fragment slot="en">C209-3, 2F, General Education Building<br />
-                                    <span class="font-medium text-navy"
-                                        >TaiwanTech Hwa Hsia Campus</span
-                                    ><br />
-                                    Tel: <a href={contact.tel} class="hover:text-accent transition-colors">{contact.phone}</a> ext. 1963</Fragment>
-                                    <Fragment slot="zh">新北市 <span class="font-medium text-navy">國立臺灣科技大學 華夏校區</span><br />
-                                    教學大樓 2 樓 C209-3<br />
-                                    電話：<a href={contact.tel} class="hover:text-accent transition-colors">{contact.phone}</a> 分機 1963</Fragment>
-                                </LangBlock>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-3 text-navy">
-                            <div
-                                class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center flex-shrink-0 mt-1"
-                            >
-                                <Icon name="location" class="w-4 h-4 text-accent" />
-                            </div>
-                            <div class="flex-grow text-sm">
-                                <p class="font-medium text-base text-navy mb-1">
-                                    <LangText en="Lab Address" zh="實驗室地址" />
-                                </p>
-                                <LangBlock as="p" class="text-gray-600 leading-relaxed">
-                                    <Fragment slot="en">C216, 2F, General Education Building<br />
-                                    <span class="font-medium text-navy"
-                                        >TaiwanTech Hwa Hsia Campus</span
-                                    ><br />
-                                    No.111, Gongzhuan Rd., Zhonghe Dist.,<br />
-                                    New Taipei City, Taiwan<br />
-                                    Tel: <a href={contact.tel} class="hover:text-accent transition-colors">{contact.phone}</a> ext. {contact.labExt}</Fragment>
-                                    <Fragment slot="zh">新北市 <span class="font-medium text-navy">國立臺灣科技大學 華夏校區</span><br />
-                                    教學大樓 2 樓 C216<br />
-                                    中和區公專路 111 號<br />
-                                    電話：<a href={contact.tel} class="hover:text-accent transition-colors">{contact.phone}</a> 分機 {contact.labExt}</Fragment>
-                                </LangBlock>
-                            </div>
-                        </div>
+                        {
+                            places.map((place) => (
+                                <>
+                                    {" "}
+                                    <div class="flex items-start gap-3 text-navy">
+                                        <div class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center flex-shrink-0 mt-1">
+                                            <Icon name={place.icon} class="w-4 h-4 text-accent" />
+                                        </div>
+                                        <div class="flex-grow text-sm">
+                                            <p class="font-medium text-base text-navy mb-1">
+                                                <LangText en={place.en} zh={place.zh} />
+                                            </p>
+                                            <LangBlock as="p" class="text-gray-600 leading-relaxed">
+                                                <Fragment slot="en">{place.room}, 2F, General Education Building<br />
+                                                <span class="font-medium text-navy">TaiwanTech Hwa Hsia Campus</span>{place.street && <><br />
+                                                No.111, Gongzhuan Rd., Zhonghe Dist.,<br />
+                                                New Taipei City, Taiwan</>}<br />
+                                                Tel: <a href={contact.tel} class="hover:text-accent transition-colors">{contact.phone}</a> ext. {place.ext}</Fragment>
+                                                <Fragment slot="zh">新北市 <span class="font-medium text-navy">國立臺灣科技大學 華夏校區</span><br />
+                                                教學大樓 2 樓 {place.room}{place.street && <><br />
+                                                中和區公專路 111 號</>}<br />
+                                                電話：<a href={contact.tel} class="hover:text-accent transition-colors">{contact.phone}</a> 分機 {place.ext}</Fragment>
+                                            </LangBlock>
+                                        </div>
+                                    </div>
+                                </>
+                            ))
+                        }
                     </div>
                 </div>
 
-                <div
-                    class="p-8 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
-                >
-                    <h3
-                        class="text-xl font-semibold text-navy mb-6 flex items-center gap-3"
-                    >
+                <div class={card}>
+                    <h3 class={cardTitle}>
                         <span
                             class="w-12 h-12 bg-navy/10 rounded-xl flex items-center justify-center text-navy"
                         >
@@ -290,13 +187,13 @@ const requirements = [
                                     b.color,
                                 ]}
                             >
-                                <Icon name={b.icon} class="w-6 h-6" />
+                                <Icon name={b.icon as IconName} class="w-6 h-6" />
                             </div>
                             <h3 class="text-xl font-semibold text-navy mb-2">
-                                <LangText en={b.en} zh={b.zh} />
+                                <LangText en={b.title} zh={b.title_zh} />
                             </h3>
                             <p class="text-gray-600 text-sm leading-relaxed">
-                                <LangText en={b.text} zh={b.textZh} />
+                                <LangText en={b.text} zh={b.text_zh} />
                             </p>
                         </div>
                     ))
@@ -321,22 +218,22 @@ const requirements = [
                             <div class="absolute top-0 right-0 w-24 h-24 bg-accent/5 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-150"></div>
                             <div class="relative z-10">
                                 <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent group-hover:text-white transition-colors text-accent">
-                                    <Icon name={p.icon} class="w-7 h-7" />
+                                    <Icon name={p.icon as IconName} class="w-7 h-7" />
                                 </div>
                                 <h3 class="text-xl font-semibold text-navy mb-3 group-hover:text-accent transition-colors">
-                                    <LangText en={p.en} zh={p.zh} />
+                                    <LangText en={p.title} zh={p.title_zh} />
                                 </h3>
                                 <p class="text-gray-600 mb-6 text-sm leading-relaxed">
-                                    <LangText en={p.text} zh={p.textZh} />
+                                    <LangText en={p.text} zh={p.text_zh} />
                                 </p>
                                 <div class="flex flex-wrap gap-2 mt-auto">
-                                    {p.tags.map(([color, en, zh]) => (
+                                    {p.tags.map((tag) => (
                                         <span
                                             class:list={[
                                                 "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium",
-                                                color,
+                                                tag.color,
                                             ]}
-                                            ><LangText en={en} zh={zh} /></span
+                                            ><LangText en={tag.text} zh={tag.text_zh} /></span
                                         >
                                     ))}
                                 </div>
@@ -362,15 +259,15 @@ const requirements = [
                     requirements.map((group) => (
                         <div class="space-y-4">
                             <h3 class="text-lg font-semibold text-navy mb-4">
-                                <LangText en={group.en} zh={group.zh} />
+                                <LangText en={group.title} zh={group.title_zh} />
                             </h3>
                             <ul class="space-y-3">
-                                {group.items.map(([en, zh]) => (
+                                {group.items.map((item) => (
                                     <li class="flex items-start gap-4 p-3 rounded-xl hover:bg-gray-50 transition-colors border border-transparent hover:border-gray-100">
                                         <div class="flex-shrink-0 w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center mt-0.5 text-accent">
                                             <Icon name="check" class="w-3.5 h-3.5" sw={3} />
                                         </div>
-                                        <span class="text-gray-600 font-medium leading-relaxed"><LangText en={en} zh={zh} /></span>
+                                        <span class="text-gray-600 font-medium leading-relaxed"><LangText en={item.text} zh={item.text_zh} /></span>
                                     </li>
                                 ))}
                             </ul>

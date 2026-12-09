@@ -24,9 +24,7 @@ const {
 
 // Highlight PI name in author list (English + Traditional/Simplified Chinese)
 const piNames = ["S.-Y. Jhong", "鍾昕燁", "钟昕烨"];
-const highlightAuthor = (author: string) => {
-    return piNames.some((name) => author.includes(name));
-};
+const highlightAuthor = (author: string) => piNames.some((name) => author.includes(name));
 
 // Research area of the watermark (its label is English only)
 const p = pillarOf(researchArea);
@@ -97,7 +95,6 @@ const hasLink = !!link && link !== "#";
                 />
             </span>
 
-            {/* Awards and metrics */}
             {
                 badges.map((badge) => (
                     <span
@@ -163,14 +160,7 @@ const hasLink = !!link && link !== "#";
         <p class="text-sm text-gray-text mb-2">
             {
                 authors.map((author, index) => (
-                    <>
-                        {highlightAuthor(author) ? (
-                            <span class="font-semibold text-accent">{author}</span>
-                        ) : (
-                            <span>{author}</span>
-                        )}
-                        {index < authors.length - 1 && ", "}
-                    </>
+                    <><span class={highlightAuthor(author) ? "font-semibold text-accent" : undefined}>{author}</span>{index < authors.length - 1 && ", "}</>
                 ))
             }
         </p>

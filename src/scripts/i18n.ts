@@ -1,5 +1,9 @@
 import { STORAGE_KEY, HTML_LANG, type Lang } from "../i18n/config";
 
+function currentLang(): Lang {
+  return document.documentElement.dataset.lang === "zh" ? "zh" : "en";
+}
+
 function readLang(): Lang {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
@@ -7,11 +11,7 @@ function readLang(): Lang {
   } catch {}
   // Fallback to whatever the no-FOUC head script already set on <html>, so the
   // toggle still flips correctly even when localStorage is unavailable.
-  return document.documentElement.dataset.lang === "zh" ? "zh" : "en";
-}
-
-function currentLang(): Lang {
-  return document.documentElement.dataset.lang === "zh" ? "zh" : "en";
+  return currentLang();
 }
 
 // Localized attributes: an element with data-i18n-<key>-en / -zh gets <attribute>.
@@ -24,7 +24,8 @@ const I18N_ATTRS = [
 ] as const;
 
 // Apply a language across the document: data-lang (drives CSS), html lang,
-// data-driven aria-labels/placeholders/titles/alts/hrefs, and notify islands.
+// data-driven aria-labels/placeholders/titles/alts/hrefs, and notify the
+// scripts that re-render their JS-generated text ("langchange", onLangChange).
 function applyLanguage(lang: Lang): void {
   const html = document.documentElement;
   html.dataset.lang = lang;
@@ -37,8 +38,6 @@ function applyLanguage(lang: Lang): void {
     });
   }
 
-  // Notify language-aware islands (carousel, gallery, search, counts) to
-  // re-render their JS-generated text in the active language.
   document.dispatchEvent(new CustomEvent("langchange", { detail: { lang } }));
 }
 
@@ -50,17 +49,12 @@ function toggleLanguage(): void {
   applyLanguage(next);
 }
 
-let initialized = false;
-
+// Called once, by BaseLayout. The head is:inline script already set
+// html[data-lang] before paint (no FOUC). Here we sync the rest (aria,
+// listeners, islands) on load.
 export function initLanguage(): void {
-  if (initialized) return;
-  initialized = true;
-  // The head is:inline script already set html[data-lang] before paint (no
-  // FOUC). Here we sync the rest (aria, listeners, islands) on load.
   document.addEventListener("click", (e) => {
-    const target = e.target;
-    if (!(target instanceof Element)) return;
-    if (target.closest("[data-lang-toggle]")) {
+    if (e.target instanceof Element && e.target.closest("[data-lang-toggle]")) {
       e.preventDefault();
       toggleLanguage();
     }
@@ -70,7 +64,7 @@ export function initLanguage(): void {
     if (
       e.key === STORAGE_KEY &&
       (lang === "zh" || lang === "en") &&
-      lang !== document.documentElement.dataset.lang
+      lang !== currentLang()
     ) {
       applyLanguage(lang);
     }
@@ -86,10 +80,7 @@ export function initLanguage(): void {
 // can't localize.
 export function onLangChange(fn: (lang: Lang) => void): void {
   fn(currentLang());
-  document.addEventListener("langchange", (e) => {
-    const lang = (e as CustomEvent).detail?.lang ?? currentLang();
-    fn(lang);
-  });
+  document.addEventListener("langchange", () => fn(currentLang()));
 }
 
 // Count + noun, handling English plural and Chinese measure words.

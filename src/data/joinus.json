@@ -1,0 +1,141 @@
+{
+    "benefits": [
+        {
+            "icon": "beaker",
+            "color": "text-accent",
+            "title": "Cutting-Edge Research",
+            "title_zh": "尖端研究",
+            "text": "Work on state-of-the-art projects in Resilient Perception, Industrial AIoT, and Embodied AI funded by top agencies.",
+            "text_zh": "參與由頂尖機構資助的最新 Resilient Perception、Industrial AIoT 與 Embodied AI 專案。"
+        },
+        {
+            "icon": "users",
+            "color": "text-teal-600",
+            "title": "Mentorship & Growth",
+            "title_zh": "導師輔導與成長",
+            "text": "Receive personalized guidance from Dr. Jhong and regular feedback to prepare you for top-tier academic or industrial careers.",
+            "text_zh": "由 Dr. Jhong 提供個人化指導與定期回饋，協助您邁向頂尖學術或業界職涯。"
+        },
+        {
+            "icon": "globe-alt",
+            "color": "text-purple-600",
+            "title": "Global Impact",
+            "title_zh": "國際影響力",
+            "text": "Collaborate with international partners and publish your work in prestigious journals and conferences (e.g., IEEE/ACM Trans., CVPR, ICRA).",
+            "text_zh": "與國際夥伴合作，並在頂尖期刊與會議（如 IEEE/ACM Trans.、CVPR、ICRA）發表研究成果。"
+        }
+    ],
+    "positions": [
+        {
+            "icon": "academic-cap-full",
+            "title": "Ph.D. Students",
+            "title_zh": "博士生",
+            "text": "We are looking for highly motivated Ph.D. candidates with a strong background in computer science, electrical engineering, or related fields.",
+            "text_zh": "我們尋找具高度積極性、擁有資訊工程、電機工程或相關領域紮實背景的博士班學生。",
+            "tags": [
+                {
+                    "color": "bg-green-100 text-green-800",
+                    "text": "Fully Funded",
+                    "text_zh": "全額獎學金"
+                },
+                {
+                    "color": "bg-blue-100 text-blue-800",
+                    "text": "RA Support",
+                    "text_zh": "研究助理補助"
+                }
+            ]
+        },
+        {
+            "icon": "book-open",
+            "title": "Master's Students",
+            "title_zh": "碩士生",
+            "text": "Opportunities to work on industry-sponsored projects and publish at top conferences in AI and robotics.",
+            "text_zh": "有機會參與業界合作專案，並在 AI 與機器人領域頂尖會議發表論文。",
+            "tags": [
+                {
+                    "color": "bg-purple-100 text-purple-800",
+                    "text": "Research Projects",
+                    "text_zh": "研究專案"
+                },
+                {
+                    "color": "bg-orange-100 text-orange-800",
+                    "text": "Industry Collaboration",
+                    "text_zh": "產學合作"
+                }
+            ]
+        },
+        {
+            "icon": "light-bulb",
+            "title": "Undergraduate Researchers",
+            "title_zh": "大學部專題生",
+            "text": "Join via independent study or research assistantship. Great opportunity to gain hands-on experience and prepare for graduate school.",
+            "text_zh": "透過獨立研究或研究助理職位加入，累積實作經驗並為研究所做準備。",
+            "tags": [
+                {
+                    "color": "bg-cyan-100 text-cyan-800",
+                    "text": "Independent Study",
+                    "text_zh": "獨立研究"
+                },
+                {
+                    "color": "bg-pink-100 text-pink-800",
+                    "text": "Capstone Projects",
+                    "text_zh": "專題製作"
+                }
+            ]
+        }
+    ],
+    "requirements": [
+        {
+            "title": "Technical Skills",
+            "title_zh": "技術能力",
+            "items": [
+                {
+                    "text": "Strong programming skills (Python, C/C++)",
+                    "text_zh": "紮實的程式設計能力（Python、C/C++）"
+                },
+                {
+                    "text": "Experience with deep learning frameworks (PyTorch, TensorFlow)",
+                    "text_zh": "熟悉深度學習框架（PyTorch、TensorFlow）"
+                },
+                {
+                    "text": "Background in computer vision or robotics",
+                    "text_zh": "具備電腦視覺或機器人領域背景"
+                },
+                {
+                    "text": "Familiarity with Linux and version control (Git)",
+                    "text_zh": "熟悉 Linux 及版本控制（Git）"
+                },
+                {
+                    "text": "Experience with ROS is a plus",
+                    "text_zh": "具備 ROS 經驗者尤佳"
+                }
+            ]
+        },
+        {
+            "title": "Personal Qualities",
+            "title_zh": "個人特質",
+            "items": [
+                {
+                    "text": "Self-motivated and passionate about research",
+                    "text_zh": "自我驅動、對研究充滿熱情"
+                },
+                {
+                    "text": "Strong problem-solving abilities",
+                    "text_zh": "優秀的問題解決能力"
+                },
+                {
+                    "text": "Good communication skills in English",
+                    "text_zh": "良好的英文溝通能力"
+                },
+                {
+                    "text": "Ability to work both independently and in teams",
+                    "text_zh": "能獨立作業也能融入團隊合作"
+                },
+                {
+                    "text": "Curiosity and willingness to learn new things",
+                    "text_zh": "充滿好奇心，樂於持續學習新事物"
+                }
+            ]
+        }
+    ]
+}

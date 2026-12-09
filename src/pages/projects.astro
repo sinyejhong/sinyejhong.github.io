@@ -11,25 +11,22 @@ import partnerData from "../data/partners.json";
 import { getImageSize } from "../utils/imageSize";
 import { checkFields, checkList, checkProjects } from "../utils/checkData";
 
-// Filter tabs after "All Projects", one per project type.
-const tabs = [
-    { filter: "industry", emoji: "🏭", en: "Industry", zh: "產業" },
-    { filter: "government", emoji: "🏛️", en: "Government / Research Center", zh: "政府機構 / 研究中心" },
-    { filter: "university", emoji: "🎓", en: "University", zh: "校內" },
-];
-
 // Latest end first, then latest start. checkProjects works out start, end and
 // status from duration; an entry typed wrong fails the build.
 const sortedProjects = [...checkProjects(projects)].sort((a, b) => b.end - a.end || b.start - a.start);
 
-const typeCount = (type: string) => sortedProjects.filter((p) => p.type === type).length;
+// One per project type: a filter tab after "All Projects" and a count in the
+// hero (in `color`).
+const tabs = [
+    { filter: "industry", emoji: "🏭", en: "Industry", zh: "產業", color: "text-orange-400" },
+    { filter: "government", emoji: "🏛️", en: "Government / Research Center", zh: "政府機構 / 研究中心", color: "text-cyan-400" },
+    { filter: "university", emoji: "🎓", en: "University", zh: "校內", color: "text-purple-400" },
+].map((tab) => ({ ...tab, count: sortedProjects.filter((p) => p.type === tab.filter).length }));
 
 const stats = [
-    { value: sortedProjects.length, color: "text-accent", en: "Total Projects", zh: "全部計畫" },
-    { value: sortedProjects.filter((p) => p.status === "ongoing").length, color: "text-green-400", en: "Ongoing", zh: "進行中" },
-    { value: typeCount("industry"), color: "text-orange-400", en: "Industry", zh: "產業" },
-    { value: typeCount("government"), color: "text-cyan-400", en: "Government / Research Center", zh: "政府機構 / 研究中心" },
-    { value: typeCount("university"), color: "text-purple-400", en: "University", zh: "校內" },
+    { count: sortedProjects.length, color: "text-accent", en: "Total Projects", zh: "全部計畫" },
+    { count: sortedProjects.filter((p) => p.status === "ongoing").length, color: "text-green-400", en: "Ongoing", zh: "進行中" },
+    ...tabs,
 ];
 
 // One column of "Our Partners"; the checked copies have no blank fields.
@@ -63,7 +60,7 @@ const logoSizes = await Promise.all(
             {
                 stats.map((stat) => (
                     <div class="px-6 py-4 bg-white/10 rounded-2xl backdrop-blur-sm">
-                        <span class:list={["text-4xl font-bold", stat.color]}>{stat.value}</span>
+                        <span class:list={["text-4xl font-bold", stat.color]}>{stat.count}</span>
                         <div class="text-gray-300 mt-1"><LangText en={stat.en} zh={stat.zh} /></div>
                     </div>
                 ))
@@ -121,7 +118,7 @@ const logoSizes = await Promise.all(
         <FilterButton hook="filter-btn" filter="all" active en="All" zh="全部" count={sortedProjects.length} />
         {
             tabs.map((tab) => (
-                <FilterButton hook="filter-btn" {...tab} count={typeCount(tab.filter)} />
+                <FilterButton hook="filter-btn" {...tab} />
             ))
         }
     </FilterBar>
