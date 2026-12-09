@@ -1,0 +1,34 @@
+---
+import Icon from "./Icon.astro";
+import LangText from "./i18n/LangText.astro";
+import type { UIKey } from "../i18n/ui";
+
+const next: Record<string, string> = {
+    about: "publications teaching research",
+    research: "members projects joinus",
+    publications: "research projects about",
+    awards: "members publications joinus",
+    projects: "collab patents research",
+    members: "joinus research awards",
+    teaching: "research joinus about",
+};
+// A name links /<name>/ (label nav.<name>), except these
+const hrefs: Record<string, string> = { collab: "/joinus/#contact", patents: "/publications/#patent" };
+const names = next[Astro.url.pathname.split("/")[1]]?.split(" ") ?? [];
+---
+
+{
+    names.length > 0 && (
+        <nav aria-labelledby="next-steps" class="border-t border-gray-border px-4 py-8 flex flex-wrap items-center justify-center gap-x-8">
+            <h2 id="next-steps" class="w-full sm:w-auto text-center text-xs font-bold uppercase tracking-wider text-gray-500">
+                <LangText en="Continue exploring" zh="接著看" />
+            </h2>
+            {names.map((name) => (
+                <a href={hrefs[name] ?? `/${name}/`} class="inline-flex items-center gap-1.5 py-2.5 font-semibold text-navy hover:text-accent transition-colors">
+                    <LangText k={`nav.${name}` as UIKey} />
+                    <Icon name="arrow-right" class="w-4 h-4 text-accent" />
+                </a>
+            ))}
+        </nav>
+    )
+}

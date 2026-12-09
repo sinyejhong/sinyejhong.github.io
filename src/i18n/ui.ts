@@ -12,6 +12,9 @@ export const ui = {
   "nav.members": { en: "Members", zh: "實驗室成員" },
   "nav.teaching": { en: "Teaching", zh: "教學課程" },
   "nav.joinus": { en: "Join Us", zh: "加入我們" },
+  "nav.contact": { en: "Contact", zh: "聯絡我們" },
+  "nav.collab": { en: "Contact & collaboration", zh: "聯絡與合作" },
+  "nav.patents": { en: "Patents", zh: "專利" },
 
   // --- Footer ---
   "footer.labFullName": {
@@ -26,7 +29,6 @@ export const ui = {
     en: "National Taiwan University of Science and Technology",
     zh: "國立臺灣科技大學",
   },
-  "footer.quickLinks": { en: "Quick Links", zh: "快速連結" },
   "footer.contact": { en: "Contact", zh: "聯絡資訊" },
   "footer.rights": { en: "All rights reserved.", zh: "版權所有。" },
 

@@ -15,6 +15,7 @@ import Icon from "../components/Icon.astro";
 import LangText from "../components/i18n/LangText.astro";
 import LangBlock from "../components/i18n/LangBlock.astro";
 import LanguageToggle from "../components/i18n/LanguageToggle.astro";
+import NextSteps from "../components/NextSteps.astro";
 import { contact, type UIKey } from "../i18n/ui";
 import { getImageSize } from "../utils/imageSize";
 
@@ -31,16 +32,18 @@ const {
 const navLogoSrc = "/images/logo.png";
 const navLogoSize = await getImageSize(navLogoSrc);
 
-const navItems: { href: string; key: UIKey }[] = [
+// `sep`: a divider before (Home | the PI's | the lab's | Contact)
+const navItems: { href: string; key: UIKey; sep?: boolean }[] = [
   { href: "/", key: "nav.home" },
-  { href: "/about/", key: "nav.about" },
-  { href: "/research/", key: "nav.research" },
+  { href: "/about/", key: "nav.about", sep: true },
   { href: "/publications/", key: "nav.publications" },
-  { href: "/awards/", key: "nav.awards" },
+  { href: "/teaching/", key: "nav.teaching" },
+  { href: "/research/", key: "nav.research", sep: true },
   { href: "/projects/", key: "nav.projects" },
   { href: "/members/", key: "nav.members" },
-  { href: "/teaching/", key: "nav.teaching" },
+  { href: "/awards/", key: "nav.awards" },
   { href: "/joinus/", key: "nav.joinus" },
+  { href: "/joinus/#contact", key: "nav.contact", sep: true },
 ];
 
 // An item is active on its own page and on any page below it.
@@ -50,10 +53,12 @@ const nav = navItems.map((item) => {
   const itemPath = normalizePath(item.href);
   const active = currentPath === itemPath ||
     (itemPath !== "/" && currentPath.startsWith(`${itemPath}/`));
-  return { ...item, active };
+  return { ...item, active, state: active ? "text-accent bg-accent/10" : "text-navy hover:text-accent hover:bg-gray-bg" };
 });
-// Footer Quick Links: navItems in three columns of three.
-const footerColumns = [navItems.slice(0, 3), navItems.slice(3, 6), navItems.slice(6)];
+const footerGroups = [
+  { en: "PI", zh: "主持人", items: navItems.slice(1, 4) },
+  { en: "Lab", zh: "實驗室", items: navItems.slice(4, 9) },
+];
 // Copyright year in Taiwan time, whatever the build machine's time zone.
 const year = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Taipei", year: "numeric" }).format(new Date());
 
@@ -168,18 +173,16 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
             <nav class="hidden xl:flex items-center gap-1" aria-label="Main navigation" data-i18n-aria-en="Main navigation" data-i18n-aria-zh="主要導覽">
               {
                 nav.map((item) => (
-                  <a
-                    href={item.href}
-                    aria-current={item.active ? "page" : undefined}
-                    class:list={[
-                      "px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-200",
-                      item.active
-                        ? "text-accent bg-accent/10"
-                        : "text-navy hover:text-accent hover:bg-gray-bg",
-                    ]}
-                  >
-                    <LangText k={item.key} />
-                  </a>
+                  <>
+                    {item.sep && <span class="w-px h-5 mx-1 bg-gray-300" />}
+                    <a
+                      href={item.href}
+                      aria-current={item.active ? "page" : undefined}
+                      class:list={["px-2.5 py-2 text-sm font-medium rounded-lg transition-colors duration-200", item.state]}
+                    >
+                      <LangText k={item.key} />
+                    </a>
+                  </>
                 ))
               }
             </nav>
@@ -212,18 +215,16 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
         <div class="px-4 py-3 space-y-1">
           {
             nav.map((item) => (
-              <a
-                href={item.href}
-                aria-current={item.active ? "page" : undefined}
-                class:list={[
-                  "block px-4 py-3 text-sm font-medium rounded-lg transition-colors",
-                  item.active
-                    ? "text-accent bg-accent/10"
-                    : "text-navy hover:text-accent hover:bg-gray-bg",
-                ]}
-              >
-                <LangText k={item.key} />
-              </a>
+              <>
+                {item.sep && <div class="h-px my-2 bg-gray-300" />}
+                <a
+                  href={item.href}
+                  aria-current={item.active ? "page" : undefined}
+                  class:list={["block px-4 py-3 text-sm font-medium rounded-lg transition-colors", item.state]}
+                >
+                  <LangText k={item.key} />
+                </a>
+              </>
             ))
           }
         </div>
@@ -232,6 +233,7 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
 
     <main id="main-content" class="flex-1 focus:outline-none" tabindex="-1">
       <slot />
+      <NextSteps />
     </main>
 
     <footer class="bg-navy text-white">
@@ -255,19 +257,19 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
             </div>
           </div>
 
-          <div>
-            <h2 class="font-heading font-semibold text-lg mb-4">
-              <LangText k="footer.quickLinks" />
-            </h2>
-            <div class="flex gap-8 text-sm text-gray-300">
-              {footerColumns.map((column) => (
-                <ul class="space-y-2">
-                  {column.map((item) => (
+          <div class="flex gap-8">
+            {footerGroups.map((group) => (
+              <div>
+                <h2 class="font-heading font-semibold text-lg mb-4">
+                  <LangText en={group.en} zh={group.zh} />
+                </h2>
+                <ul class="space-y-2 text-sm text-gray-300">
+                  {group.items.map((item) => (
                     <li><a href={item.href} class="hover:text-accent transition-colors"><LangText k={item.key} /></a></li>
                   ))}
                 </ul>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
 
           <div>
@@ -310,6 +312,10 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
                 </LangBlock>
               </li>
             </ul>
+            <a href="/joinus/#contact" class="inline-flex items-center gap-2 mt-5 px-4 py-2.5 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent-light transition-colors">
+              <LangText k="nav.collab" />
+              <Icon name="arrow-right" class="w-4 h-4" />
+            </a>
           </div>
         </div>
 

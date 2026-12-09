@@ -1,6 +1,6 @@
 // Filter tabs (FilterButton) and the lists they filter. Counts are in the HTML
 // from the build; scripts rewrite only those that change after load: the year
-// counts (per filter and language) and publications' search counts.
+// counts (per filter and language) and publications' tab counts.
 import { countUnit } from "./i18n";
 
 const ON = ["active", "bg-accent", "text-white", "shadow-lg", "shadow-accent/30"];
@@ -29,6 +29,37 @@ export function initFilterTabs(
     });
   }
   return () => current;
+}
+
+// Tab groups filtering one list together, kept in the address (#conference&robotics)
+export function initFacets(
+  items: HTMLElement[],
+  groups: [selector: string, attr: string][],
+  keep: (item: HTMLElement) => boolean,
+  onUpdate: (shown: number) => void,
+): () => void {
+  const current = groups.map(([selector]) =>
+    initFilterTabs(selector, () => {
+      update();
+      const hash = current.map((get) => get()).filter((f) => f !== "all").join("&");
+      history.replaceState(null, "", Object.assign(new URL(location.href), { hash }));
+    }),
+  );
+  const matching = (filters: string[]) =>
+    items.filter((item) => keep(item) && groups.every(([, attr], i) => filters[i] === "all" || item.dataset[attr] === filters[i]));
+  function update() {
+    const filters = current.map((get) => get());
+    groups.forEach(([selector], i) => {
+      for (const button of document.querySelectorAll<HTMLElement>(selector))
+        button.querySelector(".filter-count")!.textContent = String(matching(filters.with(i, button.dataset.filter!)).length);
+    });
+    const shown = matching(filters);
+    for (const item of items) item.classList.toggle("hidden", !shown.includes(item));
+    onUpdate(shown.length);
+  }
+  for (const name of location.hash.slice(1).split("&"))
+    for (const [selector] of groups) document.querySelector<HTMLElement>(`${selector}[data-filter="${CSS.escape(name)}"]`)?.click();
+  return update;
 }
 
 // Shows the items whose data-<attr> equals filter ("all": every item), hides
@@ -60,14 +91,5 @@ export function updateYearGroups(
     const el = group.querySelector(count);
     if (el) el.textContent = countUnit(n, ...unit);
     group.classList.toggle("hidden", n === 0);
-  }
-}
-
-// Writes counts[data-filter] into each button's .filter-count (the number
-// only: the parentheses stay outside it).
-export function setCounts(selector: string, counts: Record<string, number>): void {
-  for (const button of document.querySelectorAll<HTMLElement>(selector)) {
-    const el = button.querySelector(".filter-count");
-    if (el) el.textContent = String(counts[button.dataset.filter ?? ""] ?? 0);
   }
 }

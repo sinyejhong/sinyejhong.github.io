@@ -4,7 +4,9 @@ import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
 import LangText from "../components/i18n/LangText.astro";
 import researchData from "../data/research.json";
-import { pillars, researchPillarKeys, type ResearchPillarKey } from "../utils/pillars";
+import publications from "../data/publications.json";
+import projects from "../data/projects.json";
+import { pillars, pillarOf, researchPillarKeys, type ResearchPillarKey } from "../utils/pillars";
 import { getImageSize } from "../utils/imageSize";
 import { checkResearch } from "../utils/checkData";
 
@@ -57,6 +59,12 @@ for (const key of researchPillarKeys) {
     throw new Error(`src/pages/research.astro: themes has no entry for the research pillar "${key}"`);
 }
 const themeOf = (id: ResearchPillarKey) => themes[id];
+
+// /projects/ has no pillar tabs
+const related = (id: ResearchPillarKey) => [
+  { href: `/publications/#${id}`, en: "Related publications", zh: "相關論文", n: publications.filter((p) => pillarOf(p.researchArea) === pillars[id]).length },
+  { href: "/projects/", en: "Related projects", zh: "相關計畫", n: projects.filter((p) => p.pillar === id).length },
+];
 ---
 
 <BaseLayout
@@ -184,6 +192,15 @@ const themeOf = (id: ResearchPillarKey) => themes[id];
                       </div>
                     </div>
                   )}
+
+                  <div class={`mt-8 pt-4 border-t ${theme.border} flex flex-wrap gap-x-8 font-semibold ${theme.subtext}`}>
+                    {related(area.id).map((link) => (
+                      <a href={link.href} class="inline-flex items-center gap-1.5 py-2 hover:underline">
+                        <LangText en={`${link.en} (${link.n})`} zh={`${link.zh}（${link.n}）`} />
+                        <Icon name="arrow-right" class="w-4 h-4" />
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
