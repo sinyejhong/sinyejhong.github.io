@@ -85,5 +85,8 @@ const link = "px-4 py-2 rounded-full text-sm font-medium transition-all duration
     update();
     addEventListener("scroll", update, { passive: true });
     // once loaded, the hash target again (late fonts move it) unless scrolled
-    addEventListener("load", () => moved || target(location)?.scrollIntoView());
+    addEventListener("load", () => {
+        if (!moved) target(location)?.scrollIntoView();
+        update();
+    });
 </script>
