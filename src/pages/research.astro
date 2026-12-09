@@ -116,6 +116,7 @@ const themeOf = (id: string) => themes[id as keyof typeof themes];
                       width={imageSize?.width}
                       height={imageSize?.height}
                       loading={index === 0 ? "eager" : "lazy"}
+                      fetchpriority={index === 0 ? "high" : undefined}
                       decoding="async"
                       class="w-full object-cover transform transition-transform duration-700 group-hover:scale-105"
                     />

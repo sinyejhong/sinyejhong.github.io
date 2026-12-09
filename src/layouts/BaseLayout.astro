@@ -6,6 +6,8 @@ interface Props {
   type?: string;
   jsonLd?: unknown;
   noindex?: boolean;
+  // An image the page shows at the top (its LCP element), fetched early
+  preloadImage?: string;
 }
 
 import "../styles/global.css";
@@ -23,6 +25,7 @@ const {
   type = "website",
   jsonLd,
   noindex = false,
+  preloadImage,
 } = Astro.props;
 
 const navLogoSrc = "/images/logo.png";
@@ -126,6 +129,8 @@ const fullTitle = `${title} | Dr. Sin-Ye Jhong 鍾昕燁 - ASI² Lab`;
         />
       )
     }
+
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
