@@ -70,3 +70,9 @@ export function getImageSize(src?: string | null): Promise<ImageSize | undefined
     if (!import.meta.env.DEV) cache.set(key, result);
     return result;
 }
+
+// The card copy of a cover made by astro.config.mjs, or the original if there is none.
+export function thumbOf(src: string): string {
+    const thumb = `/thumbs${src}.webp`;
+    return fs.existsSync(path.join("public", thumb)) ? thumb : src;
+}

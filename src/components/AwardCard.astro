@@ -2,7 +2,7 @@
 import Icon from "./Icon.astro";
 import Lightbox from "./Lightbox.astro";
 import LangText from "./i18n/LangText.astro";
-import { getImageSize } from "../utils/imageSize";
+import { getImageSize, thumbOf } from "../utils/imageSize";
 import type awards from "../data/awards.json";
 
 interface Props {
@@ -145,7 +145,7 @@ const [cardColors, iconBox, badgeColors] =
                         data-lightbox={dialogId}
                     >
                         <img
-                            src={images[0]}
+                            src={thumbOf(images[0])}
                             alt={coverAlt}
                             data-i18n-alt-en={coverAlt}
                             data-i18n-alt-zh={coverAltZh}

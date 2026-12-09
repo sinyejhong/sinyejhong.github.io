@@ -3,7 +3,7 @@ import Icon from "./Icon.astro";
 import Lightbox from "./Lightbox.astro";
 import LangText from "./i18n/LangText.astro";
 import { dateInfo } from "../i18n/format";
-import { getImageSize } from "../utils/imageSize";
+import { getImageSize, thumbOf } from "../utils/imageSize";
 import type gallery from "../data/gallery.json";
 
 interface Props {
@@ -66,7 +66,7 @@ const categoryZh = known?.zh ?? category;
 >
     <div class="relative aspect-[4/3] overflow-hidden">
         <img
-            src={images[0]}
+            src={thumbOf(images[0])}
             alt={title}
             data-i18n-alt-en={title}
             data-i18n-alt-zh={zhTitle}

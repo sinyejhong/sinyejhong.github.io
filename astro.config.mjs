@@ -1,9 +1,45 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
 
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+
+// Card covers (first image of each item) get a smaller WebP copy for the cards at
+// public/thumbs/<image path>.webp, at least twice the largest card box (717 x 454 px).
+function coverThumbs() {
+  return {
+    name: 'cover-thumbs',
+    hooks: {
+      'astro:config:setup': async ({ logger }) => {
+        const covers = new Set(['news', 'engagements', 'gallery', 'awards'].flatMap((name) =>
+          JSON.parse(fs.readFileSync(`src/data/${name}.json`, 'utf8')).map((item) => item.images?.[0])));
+        await Promise.all([...covers].filter((src) => /\.(jpe?g|png|webp)$/i.test(src)).map(async (src) => {
+          const from = path.join('public', src);
+          const to = path.join('public/thumbs', `${src}.webp`);
+          try {
+            const { mtime, size } = fs.statSync(from);
+            if (fs.statSync(to, { throwIfNoEntry: false })?.mtime.getTime() === mtime.getTime()) return;
+            fs.mkdirSync(path.dirname(to), { recursive: true });
+            const out = await sharp(from)
+              .rotate()
+              .resize({ width: 1440, height: 910, fit: 'outside', withoutEnlargement: true })
+              .keepIccProfile()
+              .webp({ quality: 80 })
+              .toFile(to);
+            // Kept only if smaller; the original's time stamp marks it up to date
+            if (out.size < size) fs.utimesSync(to, mtime, mtime);
+            else fs.rmSync(to);
+          } catch (e) {
+            logger.warn(`${src}: no thumbnail (${e})`);
+          }
+        }));
+      },
+    },
+  };
+}
 
 // Alias /sitemap.xml -> /sitemap-index.xml so crawlers/tools that probe the
 // conventional /sitemap.xml path still get a valid sitemap (Astro emits
@@ -44,5 +80,5 @@ export default defineConfig({
           : undefined,
     },
   },
-  integrations: [sitemap(), sitemapAlias()]
+  integrations: [coverThumbs(), sitemap(), sitemapAlias()]
 });

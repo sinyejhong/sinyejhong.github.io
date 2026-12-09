@@ -48,9 +48,10 @@ src/
 │                  #   image lightbox (lightbox.ts)
 ├── styles/        # Global styles
 └── utils/         # Build-time helpers: icon registry (icons.ts), research pillars (pillars.ts),
-                   #   image sizes (imageSize.ts), data checks (checkData.ts)
+                   #   image sizes and cover thumbnails (imageSize.ts), data checks (checkData.ts)
 public/
 ├── images/        # News, member, partner, and research photos
+├── thumbs/        # Card-cover thumbnails, made on dev and build (not in git)
 ├── videos/        # Hero background video
 └── document/      # CV and supporting documents (PDF)
 ```
@@ -93,6 +94,8 @@ The biography in `src/pages/about.astro` is still written in the page (highlight
 Drop image files into `public/images/<section>/` and reference them as `/images/<section>/<file>` (without `public`). `getImageSize()` reads only files under `public/images/`, so every image path, `logo` included, must start with `/images/`; any other path gets no `width` / `height` (the build only prints a warning) and may not load.
 
 Files in `public/images/` go online exactly as they are: the build does not resize or recompress them. Save a new image at 2–3 times the size it is shown at, never the camera original: about 270 px on the short side for a member photo (shown in a 90 px circle), about 480 px on the long side for a partner or university logo (PNG with a transparent background), and about 680 px wide for the director's photo on the About page (`members/sinyejhong.jpg`). Two files are reduced copies of another image: `members/sinyejhong2-card.jpg` (530 × 707, the director's card on the Members page) of `members/sinyejhong2.jpg`, and `Logo2-watermark.png` (1024 × 296, the Join Us watermark) of `Logo2.png`. When you replace one of those originals, make its copy again at the same size.
+
+Card covers are the one exception, and it needs no work: for the first image of every item in `news.json`, `engagements.json`, `gallery.json` and `awards.json`, `astro dev` and `astro build` write a smaller WebP copy to `public/thumbs/` (same path plus `.webp`; not in git), and the Home carousel, gallery and award cards show it (`thumbOf()` in `src/utils/imageSize.ts`). The detail view and the lightboxes still open the original. A cover without a copy (another format, a copy that would not be smaller, or an image added while `astro dev` runs; that one gets its copy on the next start) shows the original. After changing the size or quality in `astro.config.mjs`, delete `public/thumbs/`.
 
 ### Rules of the data files
 

@@ -1,7 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import LangText from "./i18n/LangText.astro";
-import { getImageSize } from "../utils/imageSize";
+import { getImageSize, thumbOf } from "../utils/imageSize";
 import { pillarOf, pillars } from "../utils/pillars";
 import { dateInfo } from "../i18n/format";
 
@@ -217,8 +217,8 @@ const navButtonClass =
                                         <div class={`h-48 overflow-hidden relative ${coverImage && containCover ? "bg-white" : "bg-navy/5"}`}>
                                             {coverImage ? (
                                                 <img
-                                                    src={pageIndex < eagerPages ? coverImage : blankGif}
-                                                    data-src={pageIndex < eagerPages ? undefined : coverImage}
+                                                    src={pageIndex < eagerPages ? thumbOf(coverImage) : blankGif}
+                                                    data-src={pageIndex < eagerPages ? undefined : thumbOf(coverImage)}
                                                     alt=""
                                                     width={sizes[0]?.width}
                                                     height={sizes[0]?.height}

@@ -1,5 +1,7 @@
 # build output
 dist/
+# card-cover thumbnails, made by astro.config.mjs on dev and build
+public/thumbs/
 # generated types
 .astro/
 
