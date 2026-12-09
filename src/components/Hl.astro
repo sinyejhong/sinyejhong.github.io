@@ -1,0 +1,9 @@
+---
+// Emphasis in about's biography: <Hl>Best Paper Award</Hl> (rose, bold) or
+// <Hl year>2025</Hl> (blue). The slot is output as is, spaces included.
+interface Props {
+    year?: boolean;
+}
+---
+
+<span class={Astro.props.year ? "text-blue-600 font-semibold" : "text-[#d83d70] font-bold"}><slot /></span>

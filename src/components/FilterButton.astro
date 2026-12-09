@@ -1,0 +1,44 @@
+---
+// Filter tab in the site's pill style (active: accent, inactive: gray), wired
+// by initFilterTabs() in src/scripts/filterTabs.ts through its hook class.
+// Content: icon or emoji, label, then " (count)". A count laid out otherwise
+// (publications' live count) is passed in the slot instead of `count`.
+import Icon from "./Icon.astro";
+import LangText from "./i18n/LangText.astro";
+import type { IconName } from "../utils/icons";
+
+interface Props {
+    hook: string;
+    filter: string;
+    en: string;
+    zh: string;
+    active?: boolean;
+    count?: number;
+    icon?: IconName;
+    emoji?: string;
+    // "sm": about's reviewer and service tabs
+    size?: "sm" | "md";
+    class?: string;
+}
+
+const { hook, filter, en, zh, active, count, icon, emoji, size } = Astro.props;
+---
+
+<button
+    type="button"
+    class:list={[
+        hook,
+        active && "active",
+        size === "sm" ? "px-4 py-2" : "px-5 py-2.5",
+        "rounded-full text-sm font-medium transition-all duration-200",
+        active
+            ? "bg-accent text-white shadow-lg shadow-accent/30"
+            : "bg-gray-100 text-gray-700 hover:bg-gray-200",
+        Astro.props.class,
+    ]}
+    data-filter={filter}
+    aria-pressed={active ? "true" : "false"}
+>
+    {icon && <Icon name={icon} class="w-4 h-4" />}
+    {emoji && `${emoji} `}<LangText en={en} zh={zh} />{count != null && ` (${count})`}<slot />
+</button>

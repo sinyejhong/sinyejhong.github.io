@@ -1,0 +1,31 @@
+---
+// Card of about's Professional Activities: a gray header (emoji, title,
+// optional subtitle) above the content in the slot.
+import LangText from "./i18n/LangText.astro";
+
+interface Props {
+    emoji: string;
+    title: string;
+    titleZh: string;
+    subtitle?: string;
+    subtitleZh?: string;
+}
+
+const { emoji, title, titleZh, subtitle, subtitleZh } = Astro.props;
+---
+
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-8">
+    <div class="p-4 border-b border-gray-100 bg-gray-50">
+        <h3 class="text-lg font-bold flex items-center gap-2">
+            <span class="text-xl">{emoji}</span> <LangText en={title} zh={titleZh} />
+        </h3>
+        {
+            subtitle && (
+                <p class="text-sm text-gray-500 mt-1">
+                    <LangText en={subtitle} zh={subtitleZh} />
+                </p>
+            )
+        }
+    </div>
+    <slot />
+</div>

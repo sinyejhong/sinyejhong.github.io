@@ -1,0 +1,17 @@
+---
+// Sticky bar under the page hero: FilterButtons in the default slot, extra rows
+// in the slots "before" / "after" (publications' search box and result line).
+interface Props {
+    id?: string;
+}
+---
+
+<section id={Astro.props.id} class="md:sticky top-12 lg:top-14 z-40 bg-white border-b border-gray-border shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <slot name="before" />
+        <div class="flex flex-wrap justify-center gap-2">
+            <slot />
+        </div>
+        <slot name="after" />
+    </div>
+</section>
