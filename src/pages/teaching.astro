@@ -1,101 +1,50 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
 import SectionHeader from "../components/SectionHeader.astro";
+import Icon from "../components/Icon.astro";
+import LangText from "../components/i18n/LangText.astro";
 import LangBlock from "../components/i18n/LangBlock.astro";
+import courses from "../data/teaching.json";
 
-const courses = [
+const badge ="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium";
+
+const values = [
     {
-        code: "SI5202701",
-        name: "Intelligent Manufacturing Systems",
-        nameZh: "智慧型製造系統",
-        level: "Graduate",
-        levelZh: "研究所",
-        semester: "Fall 2026",
-        semesterZh: "2026 秋季",
-        description:
-            "Problem-based exploration of Embodied AI for next-generation manufacturing, covering robot learning, Vision-Language Navigation (VLN), and Vision-Language-Action (VLA) models, with students reproducing and extending state-of-the-art papers in simulation.",
-        descriptionZh:
-            "以問題導向學習探索新世代製造的具身智慧 AI，涵蓋機器人學習、視覺語言導航（VLN）與視覺語言動作（VLA）模型，於模擬環境重現並延伸前沿論文。",
-        tags: ["Embodied AI", "Robot Learning", "VLN/VLA"]
+        icon: "light-bulb",
+        en: "Innovation",
+        zh: "創新思維",
+        text: "Encouraging creative problem-solving and novel approaches",
+        textZh: "鼓勵創意解題與突破傳統的新穎方法",
     },
     {
-        code: "SI5011701",
-        name: "Multimedia Information Systems",
-        nameZh: "多媒體系統",
-        level: "Graduate",
-        levelZh: "研究所",
-        semester: "Spring 2026",
-        semesterZh: "2026 春季",
-        description:
-            "Advanced exploration of Multimodal Machine Learning (MMML), emphasizing mathematical foundations and state-of-the-art models for integrating linguistic, acoustic, and visual data streams.",
-        descriptionZh:
-            "深入探討多模態機器學習（MMML），著重數學基礎與前沿模型，整合語言、聲學與視覺資料流。",
-        tags: ["Multimodal Learning", "MMML", "Cross-Modal AI"]
+        icon: "beaker",
+        en: "Hands-On",
+        zh: "動手實作",
+        text: "Learning by doing through projects and experiments",
+        textZh: "透過專題與實驗，在做中學",
     },
     {
-        code: "SI5102701",
-        name: "AI-Based Visual Inspection",
-        nameZh: "智慧視覺檢測",
-        level: "Graduate",
-        levelZh: "研究所",
-        semester: "Spring 2026",
-        semesterZh: "2026 春季",
-        description:
-            "Practical application of advanced AI techniques for precision visual analysis. Covers medical lesion detection and industrial defect inspection using real-world datasets for hands-on model training.",
-        descriptionZh:
-            "運用先進 AI 技術於精密視覺分析，涵蓋醫學病灶偵測與工業缺陷檢測，以真實資料集進行實作模型訓練。",
-        tags: ["Visual Inspection", "Medical AI", "Industrial AI"]
+        icon: "user-group",
+        en: "Collaboration",
+        zh: "協作精神",
+        text: "Building teamwork and communication skills",
+        textZh: "培養團隊合作與溝通能力",
     },
-    {
-        code: "SI5033701",
-        name: "Automated Sensing and Smart Data Acquisition",
-        nameZh: "自動化感測與智慧資料擷取",
-        level: "Graduate",
-        levelZh: "研究所",
-        semester: "Fall 2025",
-        semesterZh: "2025 秋季",
-        description:
-            "In-depth study of sensor fusion technologies and practical data processing for autonomous perception through real-world, problem-based projects.",
-        descriptionZh:
-            "深入研究感測器融合技術與自主感知的實用資料處理，透過真實情境的問題導向專題實作。",
-        tags: ["Sensor Fusion", "IoT", "Autonomous Systems"]
-    },
-    {
-        code: "SI5007701",
-        name: "Deep Learning Based Image Recognition",
-        nameZh: "基於深度學習之影像辨識",
-        level: "Graduate",
-        levelZh: "研究所",
-        semester: "Fall 2025",
-        semesterZh: "2025 秋季",
-        description:
-            "Advanced course focused on researching and deploying contemporary image recognition solutions through independent study and practical model implementation.",
-        descriptionZh:
-            "以自主研究與實作模型為核心，探索並部署當代影像辨識解決方案的進階課程。",
-        tags: ["Computer Vision", "Deep Learning", "AI Deployment"]
-    },
-];
+] as const;
 ---
 
 <BaseLayout
     title="Teaching"
     description="Courses taught by Dr. Sin-Ye Jhong at NTUST — machine learning, computer vision, deep learning, and intelligent systems for graduate students."
 >
-    <!-- Hero -->
-    <section class="bg-gradient-to-br from-navy to-navy-light text-white py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1
-                class="text-4xl md:text-5xl font-heading font-bold mb-4 text-white"
-            >
-                <span data-lang-en>Teaching</span><span data-lang-zh>教學</span>
-            </h1>
-            <p class="text-xl text-gray-300 max-w-3xl mx-auto">
-                <span data-lang-en>Courses taught at National Taiwan University of Science and Technology</span><span data-lang-zh>國立臺灣科技大學授課課程</span>
-            </p>
-        </div>
-    </section>
+    <PageHero
+        title="Teaching"
+        titleZh="教學"
+        subtitle="Courses taught at National Taiwan University of Science and Technology"
+        subtitleZh="國立臺灣科技大學授課課程"
+    />
 
-    <!-- Courses -->
     <section class="section-padding bg-white">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader
@@ -109,44 +58,41 @@ const courses = [
                 {
                     courses.map((course) => (
                         <div class="group relative bg-white border border-gray-100 rounded-2xl overflow-hidden p-6 hover:shadow-lg hover:border-accent/30 transition-all duration-300 ease-in-out">
-                            <!-- Hover Line Indicator -->
+                            {/* Hover Line Indicator */}
                             <div class="absolute left-0 top-0 bottom-0 w-1 bg-accent transform scale-y-0 group-hover:scale-y-100 transition-transform duration-300 rounded-l-xl origin-center"></div>
 
                             <div class="flex flex-col md:flex-row md:items-start gap-6">
-                                <!-- Course Code & Semester Block (Left) -->
                                 <div class="md:w-48 flex-shrink-0 flex flex-col items-start gap-2">
                                     <span class="font-mono text-sm font-bold text-navy bg-navy/5 px-3 py-1.5 rounded-lg border border-navy/10 group-hover:bg-navy/10 transition-colors">
                                         {course.code}
                                     </span>
                                     <div class="flex flex-wrap gap-2">
-                                         <span class:list={[
-                                            "inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium",
+                                        <span class:list={[
+                                            badge,
                                             course.level === "Graduate" ? "bg-purple-50 text-purple-700 border border-purple-100" : "bg-blue-50 text-blue-700 border border-blue-100"
                                         ]}>
-                                            <span data-lang-en>{course.level}</span><span data-lang-zh>{course.levelZh}</span>
+                                            <LangText en={course.level} zh={course.levelZh} />
                                         </span>
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600 border border-gray-200">
-                                            <span data-lang-en>{course.semester}</span><span data-lang-zh>{course.semesterZh}</span>
+                                        <span class:list={[badge, "bg-gray-100 text-gray-600 border border-gray-200"]}>
+                                            <LangText en={course.semester} zh={course.semesterZh} />
                                         </span>
                                     </div>
                                 </div>
 
-                                <!-- Course Content (Middle) -->
                                 <div class="flex-grow">
                                     <div class="flex items-center justify-between mb-2">
                                         <h3 class="text-xl font-heading font-bold text-navy group-hover:text-accent transition-colors">
-                                            <span data-lang-en>{course.name}</span><span data-lang-zh>{course.nameZh}</span>
+                                            <LangText en={course.name} zh={course.nameZh} />
                                         </h3>
                                     </div>
-                                    
+
                                     <LangBlock as="p" class="text-gray-600 mb-4 leading-relaxed group-hover:text-gray-700">
                                         <Fragment slot="en">{course.description}</Fragment>
                                         <Fragment slot="zh">{course.descriptionZh}</Fragment>
                                     </LangBlock>
 
-                                    <!-- Tags -->
                                     <div class="flex flex-wrap items-center gap-2">
-                                        {course.tags && course.tags.map(tag => (
+                                        {course.tags.map((tag) => (
                                             <span class="text-xs font-medium text-gray-500 bg-gray-50 px-2 py-1 rounded hover:bg-gray-100 transition-colors italic">#{tag}</span>
                                         ))}
                                     </div>
@@ -159,97 +105,40 @@ const courses = [
         </div>
     </section>
 
-    <!-- Teaching Philosophy -->
     <section class="section-padding bg-gray-bg">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader title="Teaching Philosophy" titleZh="教學理念" />
 
-            <div class="prose prose-lg max-w-none">
+            <div class="max-w-none">
                 <div class="p-8 bg-white rounded-2xl shadow-sm">
                     <blockquote
                         class="text-xl text-navy italic border-l-4 border-accent pl-6 mb-6"
                     >
-                        <span data-lang-en>"My goal is to inspire students to explore the frontiers of AI and robotics, combining rigorous theoretical foundations with hands-on practical experience."</span><span data-lang-zh>「我的目標是啟發學生探索 AI 與機器人的前沿，將嚴謹的理論基礎與實作經驗融為一體。」</span>
+                        <LangText
+                            en='"My goal is to inspire students to explore the frontiers of AI and robotics, combining rigorous theoretical foundations with hands-on practical experience."'
+                            zh="「我的目標是啟發學生探索 AI 與機器人的前沿，將嚴謹的理論基礎與實作經驗融為一體。」"
+                        />
                     </blockquote>
 
                     <div class="grid md:grid-cols-3 gap-6 mt-8">
-                        <div class="text-center p-4">
-                            <div
-                                class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4"
-                            >
-                                <svg
-                                    class="w-8 h-8 text-accent"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-                                    ></path>
-                                </svg>
-                            </div>
-                            <h3 class="font-semibold text-navy mb-2">
-                                <span data-lang-en>Innovation</span><span data-lang-zh>創新思維</span>
-                            </h3>
-                            <p class="text-sm text-gray-text">
-                                <span data-lang-en>Encouraging creative problem-solving and novel approaches</span><span data-lang-zh>鼓勵創意解題與突破傳統的新穎方法</span>
-                            </p>
-                        </div>
-
-                        <div class="text-center p-4">
-                            <div
-                                class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4"
-                            >
-                                <svg
-                                    class="w-8 h-8 text-accent"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"
-                                    ></path>
-                                </svg>
-                            </div>
-                            <h3 class="font-semibold text-navy mb-2">
-                                <span data-lang-en>Hands-On</span><span data-lang-zh>動手實作</span>
-                            </h3>
-                            <p class="text-sm text-gray-text">
-                                <span data-lang-en>Learning by doing through projects and experiments</span><span data-lang-zh>透過專題與實驗，在做中學</span>
-                            </p>
-                        </div>
-
-                        <div class="text-center p-4">
-                            <div
-                                class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4"
-                            >
-                                <svg
-                                    class="w-8 h-8 text-accent"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                                    ></path>
-                                </svg>
-                            </div>
-                            <h3 class="font-semibold text-navy mb-2">
-                                <span data-lang-en>Collaboration</span><span data-lang-zh>協作精神</span>
-                            </h3>
-                            <p class="text-sm text-gray-text">
-                                <span data-lang-en>Building teamwork and communication skills</span><span data-lang-zh>培養團隊合作與溝通能力</span>
-                            </p>
-                        </div>
+                        {
+                            values.map((v) => (
+                                <>
+                                    {" "}
+                                    <div class="text-center p-4">
+                                        <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                            <Icon name={v.icon} class="w-8 h-8 text-accent" />
+                                        </div>
+                                        <h3 class="font-semibold text-navy mb-2">
+                                            <LangText en={v.en} zh={v.zh} />
+                                        </h3>
+                                        <p class="text-sm text-gray-text">
+                                            <LangText en={v.text} zh={v.textZh} />
+                                        </p>
+                                    </div>
+                                </>
+                            ))
+                        }
                     </div>
                 </div>
             </div>

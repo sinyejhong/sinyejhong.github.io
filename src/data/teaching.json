@@ -1,0 +1,82 @@
+[
+    {
+        "code": "SI5202701",
+        "name": "Intelligent Manufacturing Systems",
+        "nameZh": "智慧型製造系統",
+        "level": "Graduate",
+        "levelZh": "研究所",
+        "semester": "Fall 2026",
+        "semesterZh": "2026 秋季",
+        "description": "Problem-based exploration of Embodied AI for next-generation manufacturing, covering robot learning, Vision-Language Navigation (VLN), and Vision-Language-Action (VLA) models, with students reproducing and extending state-of-the-art papers in simulation.",
+        "descriptionZh": "以問題導向學習探索新世代製造的具身智慧 AI，涵蓋機器人學習、視覺語言導航（VLN）與視覺語言動作（VLA）模型，於模擬環境重現並延伸前沿論文。",
+        "tags": [
+            "Embodied AI",
+            "Robot Learning",
+            "VLN/VLA"
+        ]
+    },
+    {
+        "code": "SI5011701",
+        "name": "Multimedia Information Systems",
+        "nameZh": "多媒體系統",
+        "level": "Graduate",
+        "levelZh": "研究所",
+        "semester": "Spring 2026",
+        "semesterZh": "2026 春季",
+        "description": "Advanced exploration of Multimodal Machine Learning (MMML), emphasizing mathematical foundations and state-of-the-art models for integrating linguistic, acoustic, and visual data streams.",
+        "descriptionZh": "深入探討多模態機器學習（MMML），著重數學基礎與前沿模型，整合語言、聲學與視覺資料流。",
+        "tags": [
+            "Multimodal Learning",
+            "MMML",
+            "Cross-Modal AI"
+        ]
+    },
+    {
+        "code": "SI5102701",
+        "name": "AI-Based Visual Inspection",
+        "nameZh": "智慧視覺檢測",
+        "level": "Graduate",
+        "levelZh": "研究所",
+        "semester": "Spring 2026",
+        "semesterZh": "2026 春季",
+        "description": "Practical application of advanced AI techniques for precision visual analysis. Covers medical lesion detection and industrial defect inspection using real-world datasets for hands-on model training.",
+        "descriptionZh": "運用先進 AI 技術於精密視覺分析，涵蓋醫學病灶偵測與工業缺陷檢測，以真實資料集進行實作模型訓練。",
+        "tags": [
+            "Visual Inspection",
+            "Medical AI",
+            "Industrial AI"
+        ]
+    },
+    {
+        "code": "SI5033701",
+        "name": "Automated Sensing and Smart Data Acquisition",
+        "nameZh": "自動化感測與智慧資料擷取",
+        "level": "Graduate",
+        "levelZh": "研究所",
+        "semester": "Fall 2025",
+        "semesterZh": "2025 秋季",
+        "description": "In-depth study of sensor fusion technologies and practical data processing for autonomous perception through real-world, problem-based projects.",
+        "descriptionZh": "深入研究感測器融合技術與自主感知的實用資料處理，透過真實情境的問題導向專題實作。",
+        "tags": [
+            "Sensor Fusion",
+            "IoT",
+            "Autonomous Systems"
+        ]
+    },
+    {
+        "code": "SI5007701",
+        "name": "Deep Learning Based Image Recognition",
+        "nameZh": "基於深度學習之影像辨識",
+        "level": "Graduate",
+        "levelZh": "研究所",
+        "semester": "Fall 2025",
+        "semesterZh": "2025 秋季",
+        "description": "Advanced course focused on researching and deploying contemporary image recognition solutions through independent study and practical model implementation.",
+        "descriptionZh": "以自主研究與實作模型為核心，探索並部署當代影像辨識解決方案的進階課程。",
+        "tags": [
+            "Computer Vision",
+            "Deep Learning",
+            "AI Deployment"
+        ]
+    }
+]

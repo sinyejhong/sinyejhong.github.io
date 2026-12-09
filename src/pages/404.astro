@@ -1,6 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import LangText from "../components/i18n/LangText.astro";
 import LangBlock from "../components/i18n/LangBlock.astro";
+
+const links = [
+    { href: "/", k: "nav.home" },
+    { href: "/publications/", k: "nav.publications" },
+    { href: "/members/", k: "nav.members" },
+    { href: "/about/", k: "nav.about" },
+] as const;
+// The first link is the primary (navy) one, the others are gray
+const primary = "px-5 py-2.5 rounded-lg bg-navy text-white font-medium hover:bg-navy-light transition-colors";
+const secondary = "px-5 py-2.5 rounded-lg bg-gray-bg text-navy font-medium hover:bg-gray-border transition-colors";
 ---
 
 <BaseLayout
@@ -20,29 +31,23 @@ import LangBlock from "../components/i18n/LangBlock.astro";
             <h1
                 class="text-2xl md:text-3xl font-heading font-bold text-navy mb-4"
             >
-                <span data-lang-en>Page Not Found</span><span data-lang-zh>找不到此頁面</span>
+                <LangText en="Page Not Found" zh="找不到此頁面" />
             </h1>
             <LangBlock as="p" class="text-gray-text text-lg mb-8">
                 <Fragment slot="en">Sorry, the page you're looking for doesn't exist or may have moved. Here are some helpful links instead:</Fragment>
                 <Fragment slot="zh">抱歉，您找的頁面不存在或已移動。以下提供幾個常用連結：</Fragment>
             </LangBlock>
             <div class="flex flex-wrap justify-center gap-3">
-                <a
-                    href="/"
-                    class="px-5 py-2.5 rounded-lg bg-navy text-white font-medium hover:bg-navy-light transition-colors"
-                    ><span data-lang-en>Home</span><span data-lang-zh>首頁</span></a>
-                <a
-                    href="/publications/"
-                    class="px-5 py-2.5 rounded-lg bg-gray-bg text-navy font-medium hover:bg-gray-border transition-colors"
-                    ><span data-lang-en>Publications</span><span data-lang-zh>學術著作</span></a>
-                <a
-                    href="/members/"
-                    class="px-5 py-2.5 rounded-lg bg-gray-bg text-navy font-medium hover:bg-gray-border transition-colors"
-                    ><span data-lang-en>Members</span><span data-lang-zh>實驗室成員</span></a>
-                <a
-                    href="/about/"
-                    class="px-5 py-2.5 rounded-lg bg-gray-bg text-navy font-medium hover:bg-gray-border transition-colors"
-                    ><span data-lang-en>About PI</span><span data-lang-zh>主持人簡介</span></a>
+                {
+                    links.map(({ href, k }, i) => (
+                        <>
+                            {" "}
+                            <a href={href} class={i === 0 ? primary : secondary}
+                                ><LangText k={k} /></a
+                            >
+                        </>
+                    ))
+                }
             </div>
         </div>
     </section>
