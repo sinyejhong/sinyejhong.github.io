@@ -52,22 +52,7 @@ const currentMembers = members.filter((m) => m.status === "current");
 
             <div class="flex justify-center">
                 <div class="w-full max-w-2xl">
-                    {
-                        director && (
-                            <MemberCard
-                                name={director.name}
-                                photo={director.photo}
-                                role={director.role}
-                                roleZh={director.role_zh}
-                                topic={director.topic}
-                                email={director.email}
-                                affiliations={director.affiliations}
-                                affiliationsZh={director.affiliations_zh}
-                                links={director.links}
-                                isDirector={true}
-                            />
-                        )
-                    }
+                    {director && <MemberCard member={director} director />}
                 </div>
             </div>
         </div>
@@ -88,17 +73,7 @@ const currentMembers = members.filter((m) => m.status === "current");
             >
                 {
                     currentMembers.map((member) => (
-                        <MemberCard
-                            name={member.name}
-                            photo={member.photo}
-                            role={member.role}
-                            roleZh={member.role_zh}
-                            topic={member.topic}
-                            email={member.email}
-                            coadvisor={member.coadvisor}
-                            coadvisorZh={member.coadvisor_zh}
-                            research_group={member.research_group}
-                        />
+                        <MemberCard member={member} />
                     ))
                 }
             </div>
@@ -190,16 +165,7 @@ const currentMembers = members.filter((m) => m.status === "current");
                 {
                     galleryItems.map((item) => (
                         <div class="gallery-item" data-category={item.category}>
-                            <GalleryCard
-                                id={item.id}
-                                images={item.images}
-                                title={item.title}
-                                titleZh={item.title_zh}
-                                description={item.description}
-                                descriptionZh={item.description_zh}
-                                category={item.category}
-                                date={item.date}
-                            />
+                            <GalleryCard item={item} />
                         </div>
                     ))
                 }
@@ -243,17 +209,4 @@ const currentMembers = members.filter((m) => m.status === "current");
             });
         });
     </script>
-
-    <style>
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
 </BaseLayout>

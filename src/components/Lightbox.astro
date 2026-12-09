@@ -1,0 +1,119 @@
+---
+// Image lightbox: a modal <dialog> with a close button and a scrolling panel
+// that shows the caller's header (default slot) above all of its images.
+//   <Lightbox id="gallery-3" images={srcs} alt={(i, n) => [en, zh]}>
+//       …header, with the heading id="gallery-3-title" (aria-labelledby)…
+//   </Lightbox>
+// alt(i, n) returns the English and Chinese alt text of image i (1-based) of
+// n. Any element with data-lightbox="gallery-3" opens it (see the script).
+import Icon from "./Icon.astro";
+import { getImageSize } from "../utils/imageSize";
+
+interface Props {
+    id: string;
+    images: string[];
+    alt: (i: number, n: number) => [string, string];
+}
+
+const { id, images, alt } = Astro.props;
+const sizes = await Promise.all(images.map(getImageSize));
+---
+
+<dialog
+    id={id}
+    aria-labelledby={`${id}-title`}
+    class="lightbox fixed inset-0 m-auto bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] p-0 overflow-hidden"
+>
+    <button
+        type="button"
+        data-lightbox-close
+        aria-label="Close"
+        data-i18n-aria-en="Close"
+        data-i18n-aria-zh="關閉"
+        class="absolute top-4 right-4 z-20 p-2 bg-gray-100 hover:bg-gray-200 rounded-full text-gray-600 hover:text-navy transition-colors"
+    >
+        <Icon name="close" class="w-5 h-5" />
+    </button>
+
+    <div class="overflow-y-auto max-h-[90vh] p-8 custom-scrollbar">
+        <slot />
+
+        <div class="space-y-4">
+            {
+                images.map((src, i) => {
+                    const [en, zh] = alt(i + 1, images.length);
+                    return (
+                        <div class="rounded-xl overflow-hidden bg-gray-50 border border-gray-100 shadow-sm">
+                            <img
+                                src={src}
+                                width={sizes[i]?.width}
+                                height={sizes[i]?.height}
+                                alt={en}
+                                data-i18n-alt-en={en}
+                                data-i18n-alt-zh={zh}
+                                class="w-full h-auto max-h-[70vh] object-contain mx-auto"
+                                loading="lazy"
+                            />
+                        </div>
+                    );
+                })
+            }
+        </div>
+    </div>
+</dialog>
+
+<script>
+    // Delegated listeners for every lightbox on the page (Astro includes this
+    // script once). The page cannot scroll while a lightbox is open; on close
+    // the browser returns focus to the opener.
+    function open(opener: Element) {
+        const id = opener.getAttribute("data-lightbox") ?? "";
+        (document.getElementById(id) as HTMLDialogElement).showModal();
+        document.body.style.overflow = "hidden";
+    }
+
+    document.addEventListener("click", (e) => {
+        const target = e.target;
+        if (!(target instanceof Element)) return;
+        const dialog = target.closest<HTMLDialogElement>("dialog.lightbox");
+        if (dialog) {
+            // The close button, or a click outside the dialog box (backdrop)
+            const r = dialog.getBoundingClientRect();
+            const outside =
+                e.clientY < r.top ||
+                e.clientY > r.bottom ||
+                e.clientX < r.left ||
+                e.clientX > r.right;
+            if (outside || target.closest("[data-lightbox-close]")) {
+                dialog.close();
+            }
+            return;
+        }
+        const opener = target.closest("[data-lightbox]");
+        if (opener) open(opener);
+    });
+
+    // Enter and Space on an opener that is not a <button> (a button turns
+    // them into a click by itself); Space must not scroll the page.
+    document.addEventListener("keydown", (e) => {
+        const target = e.target;
+        if (!(target instanceof Element)) return;
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const opener = target.closest("[data-lightbox]:not(button)");
+        if (opener) {
+            e.preventDefault();
+            open(opener);
+        }
+    });
+
+    // A dialog's "close" event does not bubble: listen in the capture phase.
+    document.addEventListener(
+        "close",
+        (e) => {
+            if ((e.target as Element).matches("dialog.lightbox")) {
+                document.body.style.overflow = "";
+            }
+        },
+        true,
+    );
+</script>
