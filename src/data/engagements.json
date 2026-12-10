@@ -134,9 +134,6 @@
             "/images/engagements/CVGIP2026_3.jpg"
         ],
         "pillar": "session_chair",
-        "links": {
-            "39th Conference on Computer Vision, Graphics and Image Processing (CVGIP 2026)": "https://cvgip2026.stust.edu.tw/special-sessions"
-        },
         "emphasis": [
             "Dr. Sin-Ye Jhong"
         ],
@@ -147,10 +144,7 @@
         ],
         "emphasis_zh": [
             "Dr. Sin-Ye Jhong"
-        ],
-        "links_zh": {
-            "電腦視覺、圖學暨影像處理研討會（CVGIP 2026）": "https://cvgip2026.stust.edu.tw/special-sessions"
-        }
+        ]
     },
     {
         "text": "Dr. Sin-Ye Jhong served as Special Session Chair for the Special Session \"SS01: Smart System and Its Applications\" at the 14th International Conference on Advanced Robotics and Intelligent Systems (ARIS 2026)",
