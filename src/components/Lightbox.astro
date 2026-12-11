@@ -11,7 +11,7 @@
 // They are not a <script> of this component on purpose: with many cards on a
 // page, where Astro prints a component script varies from build to build.
 import Icon from "./Icon.astro";
-import { getImageSize } from "../utils/imageSize";
+import { getImageSize, thumbOf } from "../utils/imageSize";
 import { aria } from "../i18n/config";
 
 interface Props {
@@ -22,6 +22,8 @@ interface Props {
 
 const { id, images, alt } = Astro.props;
 const sizes = await Promise.all(images.map(getImageSize));
+const thumb = thumbOf(images[0]);
+const n = images.length;
 ---
 
 <dialog
@@ -44,9 +46,9 @@ const sizes = await Promise.all(images.map(getImageSize));
         <div class="space-y-4">
             {
                 images.map((src, i) => {
-                    const [en, zh] = alt(i + 1, images.length);
+                    const [en, zh] = alt(i + 1, n);
                     return (
-                        <div class="rounded-xl overflow-hidden bg-gray-50 border border-gray-100 shadow-sm">
+                        <div class="relative rounded-xl overflow-hidden bg-gray-50 border border-gray-100 shadow-sm">
                             <img
                                 src={src}
                                 width={sizes[i]?.width}
@@ -54,9 +56,16 @@ const sizes = await Promise.all(images.map(getImageSize));
                                 alt={en}
                                 data-i18n-alt-en={en}
                                 data-i18n-alt-zh={zh}
+                                data-thumb={i || thumb === src ? undefined : thumb}
+                                onload="this.style.background=''"
                                 class="w-full h-auto max-h-[70vh] object-contain mx-auto"
                                 loading="lazy"
                             />
+                            {n > 1 && (
+                                <span aria-hidden="true" class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-xs font-semibold bg-black/55 text-white">
+                                    {i + 1} / {n}
+                                </span>
+                            )}
                         </div>
                     );
                 })

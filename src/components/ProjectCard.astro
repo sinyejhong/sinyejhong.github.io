@@ -54,11 +54,12 @@ const funderTitle = {
 <div
     class="relative p-6 bg-white rounded-2xl border border-gray-border shadow-sm hover:shadow-lg transition-all duration-300 card-hover overflow-hidden group"
 >
+    {/* 6%: the text over it keeps 4.5:1 with any pillar colour (NewsCarousel too) */}
     {
         p && (
             <div
                 class:list={[
-                    "absolute bottom-0 right-0 flex flex-col items-end opacity-50 group-hover:opacity-100 transition-all duration-500 pointer-events-none z-0",
+                    "absolute bottom-0 right-0 flex flex-col items-end opacity-6 group-hover:opacity-100 transition-all duration-500 pointer-events-none z-0",
                     p.text,
                 ]}
             >
@@ -140,7 +141,7 @@ const funderTitle = {
 
         {
             description && (
-                <p class="mt-4 text-sm text-gray-text border-t border-gray-border pt-4">
+                <p class="mt-4 text-sm text-gray-700 border-t border-gray-border pt-4">
                     <LangText en={description} zh={description_zh} />
                 </p>
             )

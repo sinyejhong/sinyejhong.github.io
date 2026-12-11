@@ -114,7 +114,7 @@ const [cardColors, iconBox, badgeColors] = palette[category] ?? purple;
 
             {
                 description && (
-                    <p class="text-sm text-gray-500 italic border-t border-gray-100 pt-2 mt-2">
+                    <p class="text-sm text-gray-500 italic *:data-lang-zh:not-italic border-t border-gray-100 pt-2 mt-2">
                         <LangText en={description} zh={descriptionZh} />
                     </p>
                 )

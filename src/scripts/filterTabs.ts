@@ -6,6 +6,13 @@ import { countUnit } from "./i18n";
 const ON = ["active", "bg-accent", "text-white", "shadow-lg", "shadow-accent/30"];
 const OFF = ["bg-gray-100", "text-gray-700", "hover:bg-gray-200"];
 
+// A visitor's change in a filter bar: if the list's start went up under the
+// (stuck) bar, it comes back to 20 px below it (README)
+export function land(bar: Element | null) {
+  const d = bar ? bar.nextElementSibling!.firstElementChild!.getBoundingClientRect().top - bar.getBoundingClientRect().bottom : 0;
+  if (d < 0) scrollBy(0, d - 20);
+}
+
 // Buttons matching `selector` form one group: a click turns that button into
 // the active pill, the others into inactive ones, and calls onSelect with its
 // data-filter. Returns a getter for the current filter.
@@ -14,10 +21,9 @@ export function initFilterTabs(
   onSelect: (filter: string) => void,
 ): () => string {
   const buttons = document.querySelectorAll<HTMLElement>(selector);
-  const initial = [...buttons].find((b) => b.classList.contains("active"));
-  let current = initial?.dataset.filter ?? "all";
+  let current = [...buttons].find((b) => b.matches(".active"))?.dataset.filter ?? "all";
   for (const button of buttons) {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", (e) => {
       for (const b of buttons) {
         const on = b === button;
         for (const c of ON) b.classList.toggle(c, on);
@@ -26,6 +32,7 @@ export function initFilterTabs(
       }
       current = button.dataset.filter ?? "all";
       onSelect(current);
+      if (e.isTrusted) land(button.closest(".filter-bar"));
     });
   }
   return () => current;
@@ -38,11 +45,12 @@ export function initFacets(
   keep: (item: HTMLElement) => boolean,
   onUpdate: (shown: number) => void,
 ): () => void {
+  let restoring = false;
   const current = groups.map(([selector]) =>
     initFilterTabs(selector, () => {
       update();
       const hash = current.map((get) => get()).filter((f) => f !== "all").join("&");
-      history.replaceState(null, "", Object.assign(new URL(location.href), { hash }));
+      if (!restoring) history.replaceState(null, "", Object.assign(new URL(location.href), { hash }));
     }),
   );
   const matching = (filters: string[]) =>
@@ -50,8 +58,12 @@ export function initFacets(
   function update() {
     const filters = current.map((get) => get());
     groups.forEach(([selector], i) => {
-      for (const count of document.querySelectorAll(`${selector} .filter-count`))
-        count.textContent = String(matching(filters.map((f, j) => (j === i ? count.closest<HTMLElement>(selector)!.dataset.filter ?? "" : f))).length);
+      for (const count of document.querySelectorAll(`${selector} .filter-count`)) {
+        const b = count.closest<HTMLElement>(selector)!;
+        const n = matching(filters.map((f, j) => (j === i ? b.dataset.filter ?? "" : f))).length;
+        count.textContent = String(n);
+        b.toggleAttribute("data-empty", !n && !b.matches(".active")); // lighter
+      }
     });
     const shown = matching(filters);
     for (const item of items) item.classList.toggle("hidden", !shown.includes(item));
@@ -61,7 +73,9 @@ export function initFacets(
   function fromHash() {
     const tab = (selector: string, name: string) => document.querySelector<HTMLElement>(`${selector}[data-filter="${CSS.escape(name)}"]`);
     const hits = groups.map(([selector]) => location.hash.slice(1).split("&").map((name) => tab(selector, name)).find(Boolean));
+    restoring = true;
     if (!location.hash || hits.some(Boolean)) groups.forEach(([selector], i) => (hits[i] ?? tab(selector, "all"))?.click());
+    restoring = false;
   }
   fromHash();
   addEventListener("hashchange", fromHash);

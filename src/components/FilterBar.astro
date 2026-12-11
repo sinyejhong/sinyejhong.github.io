@@ -6,7 +6,7 @@ interface Props {
 }
 ---
 
-<section id={Astro.props.id} class="filter-bar md:sticky top-12 lg:top-14 z-40 bg-white border-b border-gray-border shadow-sm">
+<section id={Astro.props.id} class="filter-bar md:sticky top-(--hdr) z-40 bg-white border-b border-gray-border shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <slot name="before" />
         <div class="flex flex-wrap justify-center gap-2">

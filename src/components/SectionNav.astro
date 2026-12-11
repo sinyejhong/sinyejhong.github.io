@@ -54,12 +54,14 @@ const link = "px-4 py-2 rounded-full text-sm font-medium transition-all duration
     // On scroll: an IntersectionObserver can miss the moment the bar sticks.
     // Which link is current: README, SectionNav.
     const nav = document.querySelector<HTMLElement>("[data-section-nav]")!;
+    const bar = nav.querySelector("a")!.parentElement!;
     const target = (url: { hash: string }) => document.getElementById(url.hash.slice(1));
     const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].filter(target);
     const targets = links.map((a) => target(a)!);
     let current: Element | undefined;
-    let moved = false;
-    for (const type of ["wheel", "touchmove", "keydown"]) addEventListener(type, () => (moved = true), { passive: true });
+    // Back, Forward, reload: the browser restores the scroll position
+    let moved = /reload|back/.test((performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming)?.type);
+    for (const type of ["wheel", "touchmove", "keydown", "pointerdown"]) addEventListener(type, () => (moved = true), { passive: true });
 
     function update() {
         const top = parseFloat(getComputedStyle(nav).top);
@@ -72,21 +74,27 @@ const link = "px-4 py-2 rounded-full text-sm font-medium transition-all duration
         const a = links[i];
         if (a !== current) {
             current = a;
-            const bar = a?.parentElement;
-            const left = bar ? a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2 : 0;
+            const left = a ? a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2 : 0;
             for (const l of links) {
                 if (l === a) l.setAttribute("aria-current", "true");
                 else l.removeAttribute("aria-current");
             }
-            if (bar) bar.scrollLeft = left;
+            // keeps a link focused with Tab in view
+            if (!bar.querySelector(":focus-visible")) bar.scrollLeft = left;
         }
         nav.toggleAttribute("data-stuck", box.top <= top + 1);
     }
     update();
     addEventListener("scroll", update, { passive: true });
+    // Tab (a click would miss the moved link): wholly in view past the 1rem fades,
+    // without scrollIntoView, which scrolls the page
+    bar.addEventListener("focusin", (e) => {
+        const a = e.target as HTMLElement, l = a.offsetLeft - 16;
+        if (a.matches("a:focus-visible")) bar.scrollLeft = Math.min(Math.max(bar.scrollLeft, l + a.offsetWidth + 32 - bar.clientWidth), l);
+    });
     // once loaded, the hash target again (late fonts move it) unless scrolled
     addEventListener("load", () => {
-        if (!moved) target(location)?.scrollIntoView();
+        if (!moved && location.hash) target(location)?.scrollIntoView();
         update();
     });
 </script>

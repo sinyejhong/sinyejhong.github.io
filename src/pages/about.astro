@@ -328,10 +328,9 @@ const jsonLd = {
             ["education", "Education", "學歷"],
             ["experience", "Experience", "經歷"],
             ["professional-activities", "Service", "學術服務"],
-            ["memberships", "Memberships", "專業會員"],
             ["honors", "Honors", "榮譽與獎項"],
         ]}
-        pages={["publications", "teaching"]}
+        pages={["research", "publications"]}
         class="-my-8"
     />
 
@@ -340,7 +339,7 @@ const jsonLd = {
             <SectionHeader title="Biography" titleZh="個人簡介" />
 
             <div
-                class="bg-white rounded-2xl p-8 shadow-sm text-base leading-relaxed text-gray-700 space-y-2 sm:text-justify"
+                class="bg-white rounded-2xl p-8 shadow-sm text-base leading-relaxed text-gray-700 space-y-2 sm:in-data-[lang=zh]:text-justify"
             >
                 <p data-lang-en>
                     <span class="font-bold text-navy">Sin-Ye Jhong</span>
@@ -581,7 +580,7 @@ const jsonLd = {
                                         class:list={[
                                             "pa-item",
                                             i > 0 && "hidden",
-                                            "flex items-center gap-4 p-4 bg-gray-50 rounded-lg border-l-4",
+                                            "flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 p-4 bg-gray-50 rounded-lg border-l-4",
                                             tab.border,
                                             "hover:bg-gray-100 transition-all duration-300",
                                             a.url && "group cursor-pointer",
@@ -589,7 +588,7 @@ const jsonLd = {
                                         data-category={tab.filter}
                                     >
                                         <span class={tab.date}>{a.date}</span>
-                                        <span class="text-gray-700 flex-1 sm:text-justify"
+                                        <span class="text-gray-700 flex-1"
                                             ><span class:list={[tab.lead, a.url && linkTitle]}
                                                 ><LangText
                                                     en={talk ? `"${a.title}"` : a.role!}

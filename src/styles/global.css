@@ -83,20 +83,69 @@ h6 {
 /* Anchors and focus stop below the sticky bars (README) */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4rem;
+  scroll-padding-top: var(--bars);
+  --bars: 4rem;
+  --hdr: 3rem;
+  --pub-fb: 14.5rem;
+}
+
+@media (width >= 64rem) {
+  html {
+    --hdr: 3.5rem;
+    --pub-fb: 11.5rem;
+  }
 }
 
 html:has([data-section-nav]) {
-  scroll-padding-top: 8rem;
+  --bars: 8rem;
 }
 
 html:has(.filter-bar) {
-  scroll-padding-top: 8.5rem;
+  --bars: 8.5rem;
+}
+
+/* Publications' search and tabs stick on a tall screen only */
+#pub-filter-bar {
+  position: static;
+}
+
+@media (width >= 48rem) and (height >= 50rem) {
+  html {
+    --pub-bar: var(--pub-bar-h, var(--pub-fb));
+  }
+
+  #pub-filter-bar {
+    position: sticky;
+    --m: 0px;
+  }
+
+  html:has(#pub-filter-bar) {
+    --bars: calc(var(--hdr) + var(--pub-bar) + 3.5rem);
+  }
+}
+
+/* With keyboard focus in a bar the offset is on the targets, so that focusing
+   a stuck bar's control does not scroll the page (a click never did; a text
+   box matches :focus-visible with the mouse too) */
+html:has(:is(header, [data-section-nav], .filter-bar) :focus-visible) {
+  scroll-padding-top: 0;
+  --m: var(--bars);
+}
+
+header,
+[data-section-nav] {
+  --m: 0px;
 }
 
 @media (width >= 48rem) {
-  html:has(#pub-filter-bar) {
-    scroll-padding-top: calc(var(--pub-year-top, 17.5rem) + 3.5rem);
+  .filter-bar:not(#pub-filter-bar) {
+    --m: 0px;
+  }
+}
+
+@layer base {
+  * {
+    scroll-margin-top: var(--m);
   }
 }
 
@@ -135,7 +184,7 @@ button:focus-visible,
 
 /* an anchor's heading: 1.5rem+ below the bars (with :has(), like their padding) */
 html:has(*) .section-padding {
-  scroll-margin-top: -3.5rem;
+  scroll-margin-top: calc(var(--m, 0px) - 3.5rem);
 }
 
 /* Badge Styles */
@@ -163,9 +212,12 @@ html:has(*) .section-padding {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+/* hover rules here: only where the pointer can hover, or a tap leaves the card lifted */
+@media (hover: hover) {
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
 }
 
 /* Component and page styles that used to be scoped <style> blocks. They stay
@@ -216,16 +268,18 @@ html:has(*) .section-padding {
   transform-style: preserve-3d;
 }
 
-.gallery-card:hover {
-  transform: translateY(-4px);
-}
-
 .date-tile {
   transition: transform 0.3s ease;
 }
 
-.gallery-card:hover .date-tile {
-  transform: scale(1.08) rotate(-3deg);
+@media (hover: hover) {
+  .gallery-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .gallery-card:hover .date-tile {
+    transform: scale(1.08) rotate(-3deg);
+  }
 }
 
 /* Home hero content fade-in (class added by the hero script) */
@@ -268,5 +322,14 @@ html:has(*) .section-padding {
 
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Forced colors drop the backgrounds marking what is current: an inner frame
+   (SectionNav clips outside); focus rings win */
+@media (forced-colors: active) {
+  :where([data-section-nav] [aria-current=true], [aria-pressed=true], header [aria-current=page]) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
   }
 }

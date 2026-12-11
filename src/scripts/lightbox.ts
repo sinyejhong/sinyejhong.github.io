@@ -6,6 +6,9 @@
 function open(opener: Element) {
     const dialog = document.getElementById(opener.getAttribute("data-lightbox") ?? "");
     if (!(dialog instanceof HTMLDialogElement) || dialog.open) return;
+    // Until its onload: grey, or for the first photo the card's cover (data-thumb)
+    for (const img of dialog.querySelectorAll("img"))
+        if (!img.complete) img.style.background = img.dataset.thumb ? `url("${img.dataset.thumb}") center/contain no-repeat` : "#e5e7eb";
     dialog.showModal();
     document.body.style.overflow = "hidden";
 }

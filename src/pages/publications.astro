@@ -117,7 +117,7 @@ const jsonLd = {
                     {...aria("Search publications", "搜尋學術著作")}
                     data-i18n-ph-en="Search by title, author, or keyword…"
                     data-i18n-ph-zh="以標題、作者或關鍵字搜尋…"
-                    class="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all text-sm"
+                    class="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all text-base md:text-sm placeholder:text-sm"
                 />
                 <button type="button"
                     id="search-clear"
@@ -128,15 +128,15 @@ const jsonLd = {
                 </button>
             </div>
         </div>
-        {/* Phones: label first in its row */}
+        {/* Phones: label first in its row, a rule between rows. data-empty: filterTabs.ts */}
         <div class="grid gap-2 sm:grid-cols-[auto_1fr] sm:gap-x-4">
             {
                 rows.map((row) => (
-                    <div role="group" aria-labelledby={`${row.hook}-label`} class="flex flex-wrap items-center gap-2 sm:col-span-2 sm:grid sm:grid-cols-subgrid sm:gap-x-4">
+                    <div role="group" aria-labelledby={`${row.hook}-label`} class="flex flex-wrap items-center gap-2 max-sm:not-first:pt-3 max-sm:not-first:border-t border-gray-border sm:col-span-2 sm:grid sm:grid-cols-subgrid sm:gap-x-4">
                         <span id={`${row.hook}-label`} class="text-xs font-bold uppercase tracking-wider text-gray-500 sm:self-start sm:pt-3 sm:text-right">
                             <LangText en={row.en} zh={row.zh} />
                         </span>
-                        <div class="contents sm:flex sm:flex-wrap sm:gap-2">
+                        <div class="contents sm:flex sm:flex-wrap sm:gap-2 *:data-empty:bg-white *:data-empty:text-gray-500 *:data-empty:ring *:ring-gray-200">
                             {row.tabs.map(({ count, ...tab }) => (
                                 <FilterButton hook={row.hook} {...tab}><span> (<span class="filter-count">{count}</span>)</span></FilterButton>
                             ))}
@@ -157,7 +157,7 @@ const jsonLd = {
         </div>
     </FilterBar>
 
-    <section class="section-padding bg-gray-bg">
+    <section class="pt-8 pb-20 bg-gray-bg">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div>
                 {
@@ -167,7 +167,7 @@ const jsonLd = {
                                 year={year}
                                 count={pubs.length}
                                 unit={["publication", "publications", "項"]}
-                                class="sticky top-12 md:top-[var(--pub-year-top,17.5rem)] lg:top-[var(--pub-year-top,15rem)] z-30 bg-gray-bg"
+                                class="sticky top-[calc(var(--hdr)+var(--pub-bar,0px))] z-30 bg-gray-bg"
                             />
                             <div class="space-y-4">
                                 {pubs.map((pub) => (
@@ -207,87 +207,90 @@ const jsonLd = {
 
 <script>
     import { onLangChange } from "../scripts/i18n";
-    import { initFacets, updateYearGroups } from "../scripts/filterTabs";
+    import { initFacets, land, updateYearGroups } from "../scripts/filterTabs";
 
-    const items = document.querySelectorAll<HTMLElement>(".publication-item");
-    const searchInput = document.getElementById("pub-search") as HTMLInputElement;
-    const searchClear = document.getElementById("search-clear");
-    const searchInfo = document.getElementById("search-info");
-    const searchCount = document.getElementById("search-count");
-    const searchTerm = document.getElementById("search-term");
-    const searchLabelEn = document.getElementById("search-label-en");
-    const noResults = document.getElementById("no-results");
-    const clearSearchBtn = document.getElementById("clear-search");
+    const $ = (id: string) => document.getElementById(id)!;
+    const filterBar = $("pub-filter-bar");
+    const searchInput = $("pub-search") as HTMLInputElement;
 
-    let currentSearch = "";
+    // The browser may have put the text back in the box (Back, reload)
+    let currentSearch = searchInput.value.trim();
 
     function showResults(visibleCount: number) {
         updateYearGroups(".year-group", ".publication-item", ".year-count", ["publication", "publications", "項"]);
 
-        searchInfo?.classList.toggle("hidden", !currentSearch);
-        searchClear?.classList.toggle("hidden", !currentSearch);
-        if (currentSearch) {
-            if (searchCount) searchCount.textContent = String(visibleCount);
-            if (searchTerm) searchTerm.textContent = currentSearch;
-            // English singular/plural; Chinese has no plural form
-            if (searchLabelEn)
-                searchLabelEn.textContent =
-                    visibleCount === 1 ? "result found for" : "results found for";
-        }
-        noResults?.classList.toggle("hidden", visibleCount > 0);
+        $("search-info").classList.toggle("hidden", !currentSearch);
+        $("search-clear").classList.toggle("hidden", !currentSearch);
+        $("search-count").textContent = String(visibleCount);
+        $("search-term").textContent = currentSearch;
+        // English singular/plural; Chinese has no plural form
+        $("search-label-en").textContent = visibleCount === 1 ? "result found for" : "results found for";
+        $("no-results").classList.toggle("hidden", visibleCount > 0);
     }
 
     const updateView = initFacets(
-        [...items],
+        [...document.querySelectorAll<HTMLElement>(".publication-item")],
         [[".filter-btn", "type"], [".pillar-btn", "area"]],
         (item) => (item.dataset.search ?? "").includes(currentSearch.toLowerCase()),
         showResults,
     );
+    const search = () => {
+        currentSearch = searchInput.value.trim();
+        updateView();
+    };
+
+    // Back, Forward, reload: Chrome puts the page back before the tabs above filter
+    // it, and the text into the box only after "load". So on pageshow the search
+    // is applied and the place left set again. A new visit with tabs in the
+    // address starts with the bar (phones: its tabs) under the header, measured
+    // from the hero (README)
+    addEventListener("pagehide", () => history.replaceState({ y: scrollY }, ""));
+    const kept = history.state?.y;
+    if (/reload|back/.test((performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming)?.type)) {
+        // unless the visitor has scrolled or clicked meanwhile
+        let moved = false;
+        for (const type of ["wheel", "touchmove", "keydown", "pointerdown"]) addEventListener(type, () => (moved = true), { passive: true });
+        addEventListener("pageshow", (e) => {
+            if (e.persisted) return;
+            if (searchInput.value.trim() != currentSearch) search();
+            if (!moved && Math.abs(kept - scrollY) > 1) scrollTo({ top: kept, behavior: "instant" });
+        });
+    } else if (!scrollY && filterBar.querySelector(".active:not([data-filter=all])")) {
+        // phones: 10 px of air above the tabs
+        const top = innerWidth < 768 ? filterBar.querySelector("[role=group]")!.getBoundingClientRect().top - 10 : filterBar.previousElementSibling!.getBoundingClientRect().bottom;
+        scrollTo({ top: top + scrollY - parseFloat(getComputedStyle(filterBar).top), behavior: "instant" });
+    }
 
     // Search input
     let searchTimeout: number;
-    searchInput?.addEventListener("input", () => {
+    searchInput.addEventListener("input", () => {
         clearTimeout(searchTimeout);
         searchTimeout = window.setTimeout(() => {
-            currentSearch = searchInput.value.trim();
-            updateView();
+            search();
+            land(filterBar);
         }, 200);
     });
 
     // Clear search
     function clearSearch() {
         clearTimeout(searchTimeout);
-        if (searchInput) searchInput.value = "";
+        searchInput.value = "";
         currentSearch = "";
         updateView();
-        searchInput?.focus();
+        searchInput.focus();
+        land(filterBar);
     }
 
-    searchClear?.addEventListener("click", clearSearch);
+    $("search-clear").addEventListener("click", clearSearch);
     // The empty state's button also resets the tabs
-    clearSearchBtn?.addEventListener("click", () => {
-        document.querySelectorAll<HTMLElement>('#pub-filter-bar [data-filter="all"]').forEach((b) => b.click());
+    $("clear-search").addEventListener("click", () => {
+        filterBar.querySelectorAll<HTMLElement>('[data-filter="all"]').forEach((b) => b.click());
         clearSearch();
     });
 
-    const filterBar = document.getElementById("pub-filter-bar");
-
-    function updateYearHeaderTop() {
-        if (!filterBar) return;
-        const stickyTop = parseFloat(window.getComputedStyle(filterBar).top) || 0;
-        const offset = stickyTop + filterBar.getBoundingClientRect().height;
-        document.documentElement.style.setProperty("--pub-year-top", `${offset}px`);
-    }
-
-    if (filterBar) {
-        const filterBarObserver = new ResizeObserver(updateYearHeaderTop);
-        filterBarObserver.observe(filterBar);
-        window.addEventListener("resize", updateYearHeaderTop);
-    }
+    // The bar's height, for the year headers and anchors below it (global.css)
+    new ResizeObserver(([e]) => document.documentElement.style.setProperty("--pub-bar-h", `${e.borderBoxSize[0].blockSize}px`)).observe(filterBar);
 
     // Re-render year counts in the active language (runs on load + langchange).
-    onLangChange(() => {
-        updateView();
-        updateYearHeaderTop();
-    });
+    onLangChange(updateView);
 </script>

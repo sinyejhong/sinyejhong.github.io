@@ -14,11 +14,10 @@ import { checkResearch } from "../utils/checkData";
 const research = checkResearch(researchData);
 const researchImageSizes = await Promise.all(research.map((area) => getImageSize(area.image)));
 
-// Colours and the short Chinese nav names used only on this page, one per
-// research pillar (research.json id). Complete class names for Tailwind.
+// Colours used only on this page, one per research pillar (research.json id).
+// Complete class names for Tailwind.
 const themes = {
   perception: {
-    navZh: "韌性感知",
     nav: "hover:text-blue-600 hover:bg-blue-50",
     bg: "bg-blue-50",
     text: "text-blue-900",
@@ -30,7 +29,6 @@ const themes = {
     tag: "text-blue-700 bg-blue-100/50 hover:bg-blue-600 hover:text-white",
   },
   inspection: {
-    navZh: "智慧視覺檢測",
     nav: "hover:text-emerald-600 hover:bg-emerald-50",
     bg: "bg-emerald-50",
     text: "text-emerald-900",
@@ -42,7 +40,6 @@ const themes = {
     tag: "text-emerald-700 bg-emerald-100/50 hover:bg-emerald-600 hover:text-white",
   },
   robotics: {
-    navZh: "具身智慧",
     nav: "hover:text-purple-600 hover:bg-purple-50",
     bg: "bg-purple-50",
     text: "text-purple-900",
@@ -82,7 +79,7 @@ const related = (id: ResearchPillarKey) => [
 
   <SectionNav
     label={["Research pillars", "研究主軸"]}
-    items={research.map((area) => [area.id, area.title.split("&")[0], themeOf(area.id).navZh, themeOf(area.id).nav])}
+    items={research.map((area) => [area.id, pillars[area.id].label, pillars[area.id].labelZh, themeOf(area.id).nav])}
   />
 
   <div class="bg-white">
@@ -140,7 +137,7 @@ const related = (id: ResearchPillarKey) => [
                     <LangText en={area.title} zh={area.title_zh} />
                   </h2>
 
-                  <p class="text-lg text-gray-600 leading-relaxed mb-10 sm:text-justify">
+                  <p class="text-lg text-gray-600 leading-relaxed mb-10 sm:in-data-[lang=zh]:text-justify">
                     <LangText en={area.overview} zh={area.overview_zh} />
                   </p>
 
@@ -154,7 +151,7 @@ const related = (id: ResearchPillarKey) => [
                         >
                           <LangText en={topic.title} zh={topic.title_zh} />
                         </h3>
-                        <p class="text-sm text-gray-500 leading-relaxed sm:text-justify">
+                        <p class="text-sm text-gray-500 leading-relaxed">
                           <LangText en={topic.description} zh={topic.description_zh} />
                         </p>
                       </div>

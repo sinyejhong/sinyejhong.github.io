@@ -37,43 +37,49 @@ const typeLabelsZh: Record<string, string> = {
 
 // A publication is only linkable when it has a real URL (not the "#" placeholder)
 const hasLink = !!link && link !== "#";
+
+// Text over the watermark link takes the pointer, in boxes tall enough (py-3) to hold a tap
+// that the browser widens to 20+ px (or the tap goes to the link). A link inside is
+// `relative`: above the padding of the line below it
+const hit = "pointer-events-auto py-3";
 ---
 
 <article
     class:list={[
-        "group relative p-6 rounded-2xl border-2 transition-all duration-300 hover:-translate-y-0.5 overflow-hidden",
+        "group relative p-6 rounded-2xl border-2 transition-all duration-300 hover:-translate-y-0.5 overflow-clip",
         highlight
             ? "border-yellow-400 bg-yellow-50 hover:border-yellow-500 hover:shadow-lg"
             : "border-gray-200 bg-white hover:border-accent/50 hover:shadow-lg",
     ]}
 >
-    {/* Watermark linking to the research area */}
+    {/* Watermark linking to the research area: the link is the icon's box, inside the card;
+        only the icon takes the pointer */}
     {
         p && (
             <a
                 href={p.href}
                 class:list={[
-                    "absolute -bottom-6 -right-2 flex flex-col items-end gap-1 p-4 opacity-20 group-hover:opacity-100 transition-all duration-500 pointer-events-auto z-0",
+                    "absolute right-2 w-32 h-32 flex flex-col items-end gap-1 pointer-events-none focus-visible:*:opacity-100 focus-visible:*:translate-y-0",
                     p.text,
-                    p === pillars.inspection ? "-space-y-2" : "gap-1",
+                    p === pillars.inspection ? "bottom-3 -space-y-2" : "bottom-5",
                 ]}
                 title={`Go to ${p.label}`}
                 data-i18n-title-en={`Go to ${p.label}`}
                 data-i18n-title-zh={`前往${p.labelZh}`}
             >
-                <div class="w-32 h-32 transform rotate-12 transition-transform duration-500 group-hover:rotate-0 group-hover:scale-110">
+                <div class="w-32 h-32 transform rotate-12 opacity-20 group-hover:opacity-100 pointer-events-auto transition-all duration-500 group-hover:rotate-0 group-hover:scale-110">
                     <Icon name={p.icon} class="w-full h-full" sw={1.5} />
                 </div>
-                <span class="text-xs font-bold tracking-widest uppercase text-right pr-2 pb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0">
+                <span class="text-xs font-bold tracking-widest uppercase text-right whitespace-nowrap pr-2 pb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0">
                     {p.label}
                 </span>
             </a>
         )
     }
 
-    {/* Content sits above the watermark; only its links take the pointer */}
+    {/* Content sits above the watermark; only its text takes the pointer */}
     <div class="relative z-10 pointer-events-none">
-        <div class="flex flex-wrap items-center gap-2 mb-3 pointer-events-auto">
+        <div class="flex flex-wrap items-center gap-2 mb-3 *:pointer-events-auto">
             <span class="badge bg-gray-100 text-gray-600 font-medium">
                 {year}
             </span>
@@ -139,49 +145,51 @@ const hasLink = !!link && link !== "#";
         </div>
 
         <h3
-            class="text-lg font-semibold text-navy mb-2 leading-snug transition-colors pointer-events-auto"
+            class="text-lg font-semibold text-navy mb-2 leading-snug transition-colors"
         >
-            {
+            <span class={hit}>{
                 hasLink ? (
                     <a
                         href={link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="hover:text-accent transition-colors"
+                        class="relative hover:text-accent transition-colors"
                     >
                         {title}
                     </a>
                 ) : (
-                    <span>{title}</span>
+                    title
                 )
-            }
+            }</span>
         </h3>
 
         {/* One line per author, or a space shows before the comma */}
         <p class="text-sm text-gray-text mb-2">
-            {
+            <span class={hit}>{
                 authors.map((author, index) => (
                     <><span class={highlightAuthor(author) ? "font-semibold text-accent" : undefined}>{author}</span>{index < authors.length - 1 && ", "}</>
                 ))
-            }
+            }</span>
         </p>
 
         <p class="text-sm font-medium text-navy/80 italic">
-            {venue}{venueDetail && `, ${venueDetail}`}
+            <span class={hit}>{venue}{venueDetail && `, ${venueDetail}`}</span>
         </p>
 
         {
             doi && (
-                <p class="text-xs text-gray-text mt-1 pointer-events-auto">
-                    DOI:{" "}
-                    <a
-                        href={`https://doi.org/${doi}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-blue-600 hover:underline"
-                    >
-                        {doi}
-                    </a>
+                <p class="text-xs text-gray-text mt-1">
+                    <span class={hit}>
+                        DOI:{" "}
+                        <a
+                            href={`https://doi.org/${doi}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="relative text-blue-600 hover:underline"
+                        >
+                            {doi}
+                        </a>
+                    </span>
                 </p>
             )
         }

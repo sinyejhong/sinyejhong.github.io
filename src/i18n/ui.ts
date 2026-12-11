@@ -7,7 +7,7 @@ export const ui = {
   "nav.about": { en: "About PI", zh: "主持人簡介" },
   "nav.research": { en: "Research", zh: "研究領域" },
   "nav.publications": { en: "Publications", zh: "學術著作" },
-  "nav.awards": { en: "Lab & Student Awards", zh: "實驗室與學生獲獎" },
+  "nav.awards": { en: "Lab Awards", zh: "實驗室獲獎" },
   "nav.projects": { en: "Projects", zh: "研究計畫" },
   "nav.members": { en: "Members", zh: "實驗室成員" },
   "nav.teaching": { en: "Teaching", zh: "教學課程" },

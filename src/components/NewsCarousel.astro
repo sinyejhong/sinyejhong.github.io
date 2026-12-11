@@ -243,22 +243,25 @@ const navButtonClass =
                                         </div>
 
                                         <div class="p-6 flex flex-col flex-grow relative z-10">
-                                            {/* Watermark Pillar Graphic */}
+                                            {/* Under the text at 6% (as on ProjectCard). Only the link's box takes the pointer:
+                                                the corner 20+ px below the summary, out of reach of a tap on the text (browsers
+                                                widen a tap by up to 32 px) */}
                                             {p && (
                                                 <a
                                                     href={p.href}
-                                                    class={`absolute bottom-0 right-0 flex flex-col items-end opacity-50 group-hover:opacity-100 transition-all duration-500 pointer-events-auto z-30 ${p.text} space-y-1`}
+                                                    class={`absolute bottom-0 right-0 w-20 h-14 flex flex-col items-end justify-end -z-10 *:pointer-events-none focus-visible:*:opacity-100 focus-visible:*:translate-y-0 ${p.text} space-y-1`}
+                                                    style="outline-offset:-8px"
                                                     onclick="event.stopPropagation()"
                                                     title={`Go to ${p.label}`}
                                                     data-i18n-title-en={`Go to ${p.label}`}
                                                     data-i18n-title-zh={`前往${p.labelZh}`}
                                                 >
-                                                    <div class="w-20 h-20 transform rotate-12 transition-transform duration-500 group-hover:rotate-0 group-hover:scale-110">
+                                                    <div class="w-20 h-20 shrink-0 transform rotate-12 opacity-6 group-hover:opacity-100 transition-all duration-500 group-hover:rotate-0 group-hover:scale-110">
                                                         <Icon name={p.icon} class="w-full h-full" />
                                                     </div>
                                                     <span
                                                         class:list={[
-                                                            "text-[0.6rem] font-bold tracking-widest uppercase text-right opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0",
+                                                            "text-[0.6rem] font-bold tracking-widest uppercase text-right whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0",
                                                             p === pillars.inspection ? "pr-1 pb-0 -mt-3" : "pr-1 pb-1 -mt-2",
                                                         ]}
                                                     >
@@ -277,7 +280,7 @@ const navButtonClass =
                                             </div>
 
                                             <div
-                                                class="text-gray-700 leading-relaxed text-sm mb-4 line-clamp-4 min-h-[5rem] sm:text-justify"
+                                                class="text-gray-700 leading-relaxed text-sm mb-4 line-clamp-4 min-h-[5rem]"
                                             >
                                                 <span
                                                     data-lang-en
@@ -336,7 +339,7 @@ const navButtonClass =
         {...aria("Item details", "詳細內容")}
     >
         <div
-            class="detail-content bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative transform scale-95 transition-transform duration-300 flex flex-col"
+            class="detail-content bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl relative transform scale-95 transition-transform duration-300 flex flex-col"
         >
             <button
                 type="button"
@@ -346,8 +349,8 @@ const navButtonClass =
                 <Icon name="close" class="w-5 h-5" />
             </button>
 
-            {/* Filled by the script from the card that was opened */}
-            <div class="p-8">
+            {/* Filled by the script from the card that was opened; scrolls under the close button */}
+            <div class="p-8 overflow-y-auto rounded-2xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent" tabindex="0">
                 <div class="flex items-center gap-3 mb-6">
                      <span class="modal-date px-3 py-1 bg-gray-100 text-gray-600 rounded-lg text-sm font-semibold"></span>
                      <span class="modal-pillar hidden px-3 py-1 rounded-lg text-sm font-bold uppercase tracking-wide"></span>
@@ -429,6 +432,8 @@ const navButtonClass =
             cancelAnimationFrame(detailOpeningFrame!);
             lastFocused = article.querySelector<HTMLButtonElement>(".news-open-detail") || article;
             detailModal.classList.remove("hidden");
+            // the scroller keeps its place from the item before
+            detailContent.lastElementChild!.scrollTop = 0;
             document.body.style.overflow = "hidden";
             detailOpeningFrame = requestAnimationFrame(() => {
                 detailOpeningFrame = null;
@@ -469,28 +474,16 @@ const navButtonClass =
             }
         });
 
-        // Focus trap: keep Tab within the open modal
-        detailModal.addEventListener("keydown", (e) => {
-            if (e.key !== "Tab") return;
-            const focusables = [
-                ...detailModal.querySelectorAll<HTMLElement>(
-                    'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-                ),
-            ].filter((el) => el.offsetParent !== null);
-            if (!focusables.length) return;
-            const first = focusables[0];
-            const last = focusables[focusables.length - 1];
-            if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first.focus();
-            }
-        });
-
+        // Open modal: Esc closes it; every Tab / Shift+Tab cycles through what is focusable
+        // in it, the scroller only when it scrolls (Safari's own Tab skips links and would leave)
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && isDetailOpen()) closeDetailModal();
+            if (!isDetailOpen()) return;
+            if (e.key === "Escape") closeDetailModal();
+            if (e.key !== "Tab") return;
+            e.preventDefault();
+            const f = [...detailModal.querySelectorAll<HTMLElement>("a[href], button, [tabindex]")].filter((el) => el.offsetParent && (!el.hasAttribute("tabindex") || el.scrollHeight > el.clientHeight));
+            const i = f.indexOf(document.activeElement as HTMLElement);
+            f.at(i < 0 ? (e.shiftKey ? -1 : 0) : (i + (e.shiftKey ? -1 : 1)) % f.length)?.focus();
         });
 
         // Carousel navigation (scoped to this carousel)
