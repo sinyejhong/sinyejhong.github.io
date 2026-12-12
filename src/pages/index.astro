@@ -472,11 +472,10 @@ const jsonLd = {
 				if (!reduceMotion) heroContent.classList.add("animate-fade-in-up");
 			};
 
-			// The statistics keep their values from the HTML
-			if (reduceMotion) return showContent();
-
-			// Statistics count up from 0, set now: they are below the first screen
-			for (const stat of document.querySelectorAll(".stat-number")) {
+			// Statistics count up from 0, set now: they are below the first screen. With
+			// reduced motion they keep their values from the HTML. The video plays either
+			// way, on purpose: a browser can report reduced motion nobody chose
+			for (const stat of reduceMotion ? [] : document.querySelectorAll(".stat-number")) {
 				const end = +stat.textContent!;
 				stat.textContent = "0";
 				new IntersectionObserver(([entry], io) => {
