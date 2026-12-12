@@ -60,50 +60,53 @@ const years = [...new Set(sortedAwards.map((a) => a.year))];
         </LangBlock>
     </PageHero>
 
-    <FilterBar>
-        <FilterButton
-            hook="filter-btn"
-            filter="all"
-            active
-            en="All"
-            zh="全部"
-            count={sortedAwards.length}
-        />
-        {
-            tabs.map((t) => (
-                <FilterButton hook="filter-btn" {...t} />
-            ))
-        }
-    </FilterBar>
-
-    <section class="section-padding bg-gray-bg">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    {/* ends the sticky bar with the list */}
+    <div>
+        <FilterBar>
+            <FilterButton
+                hook="filter-btn"
+                filter="all"
+                active
+                en="All"
+                zh="全部"
+                count={sortedAwards.length}
+            />
             {
-                years.map((year) => {
-                    const yearAwards = sortedAwards.filter((a) => a.year === year);
-                    return (
-                        <div class="year-group mb-10 last:mb-0">
-                            <YearHeader
-                                year={year}
-                                count={yearAwards.length}
-                                unit={["award", "awards", "項"]}
-                            />
-                            <div class="grid md:grid-cols-2 gap-6">
-                                {yearAwards.map((award) => (
-                                    <div
-                                        class="award-item"
-                                        data-category={award.category}
-                                    >
-                                        <AwardCard award={award} />
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    );
-                })
+                tabs.map((t) => (
+                    <FilterButton hook="filter-btn" {...t} />
+                ))
             }
-        </div>
-    </section>
+        </FilterBar>
+
+        <section class="section-padding bg-gray-bg">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                {
+                    years.map((year) => {
+                        const yearAwards = sortedAwards.filter((a) => a.year === year);
+                        return (
+                            <div class="year-group mb-10 last:mb-0">
+                                <YearHeader
+                                    year={year}
+                                    count={yearAwards.length}
+                                    unit={["award", "awards", "項"]}
+                                />
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    {yearAwards.map((award) => (
+                                        <div
+                                            class="award-item"
+                                            data-category={award.category}
+                                        >
+                                            <AwardCard award={award} />
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        );
+                    })
+                }
+            </div>
+        </section>
+    </div>
 </BaseLayout>
 
 <script>

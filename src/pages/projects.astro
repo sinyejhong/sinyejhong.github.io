@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SectionHeader from "../components/SectionHeader.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import PageHero from "../components/PageHero.astro";
 import FilterBar from "../components/FilterBar.astro";
@@ -29,7 +28,7 @@ const stats = [
     ...tabs,
 ];
 
-// One column of "Our Partners"; the checked copies have no blank fields.
+// One group of "Our Partners"; the checked copies have no blank fields.
 interface PartnerGroup {
     title: string;
     title_zh?: string;
@@ -56,35 +55,37 @@ const logoSizes = await Promise.all(
         subtitleZh="產業合作、政府補助與校內補助研究計畫"
         subtitleClass="mb-8"
     >
-        <div class="flex flex-wrap justify-center gap-6">
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-6">
             {
                 stats.map((stat) => (
-                    <div class="px-6 py-4 bg-white/10 rounded-2xl backdrop-blur-sm">
+                    <div class="px-2.75 sm:px-6 py-4 bg-white/10 rounded-2xl backdrop-blur-sm">
                         <span class:list={["text-4xl font-bold", stat.color]}>{stat.count}</span>
-                        <div class="text-gray-300 mt-1"><LangText en={stat.en} zh={stat.zh} /></div>
+                        <div class="max-sm:text-sm text-gray-300 mt-1"><LangText en={stat.en} zh={stat.zh} /></div>
                     </div>
                 ))
             }
         </div>
     </PageHero>
 
-    <section class="section-padding bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <SectionHeader
-                title="Our Partners"
-                titleZh="合作夥伴"
-                subtitle="Collaborating with leading industry partners, government agencies, and research centers"
-                subtitleZh="與頂尖產業夥伴、政府機構及研究中心攜手合作"
-            />
+    <section class="border-b border-gray-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 xl:flex items-center gap-8">
+            <div class="xl:w-80 mb-2 xl:mb-0 text-xs text-gray-600 text-center xl:text-left text-balance">
+                <h2 class="inline text-navy"><LangText en="Our Partners" zh="合作夥伴" /></h2>
+                <LangText
+                    en="Collaborating with leading industry partners, government agencies, and research centers"
+                    zh="與頂尖產業夥伴、政府機構及研究中心攜手合作"
+                />
+            </div>
 
-            <div class="grid md:grid-cols-2 gap-12">
+            {/* phones: 4 a row, no group titles */}
+            <div class="grid grid-cols-4 md:flex flex-wrap justify-center gap-2 md:gap-x-6">
                 {
                     partnerGroups.map((group, i) => (
-                        <div>
-                            <h3 class="text-lg font-semibold text-navy mb-6 flex items-center gap-2">
-                                {group.emoji && <span class="text-2xl">{group.emoji}</span>} <LangText en={group.title} zh={group.title_zh} />
+                        <div class="contents md:block">
+                            <h3 class="max-md:hidden mb-1 text-xs text-gray-500">
+                                {group.emoji} <LangText en={group.title} zh={group.title_zh} />
                             </h3>
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div class="contents md:flex gap-2">
                                 {group.partners.map((partner, j) => {
                                     // Without a url the logo sits in the same box, not a link.
                                     const Tag = partner.url ? "a" : "div";
@@ -92,7 +93,7 @@ const logoSizes = await Promise.all(
                                     return (
                                         <Tag
                                             {...link}
-                                            class="group flex items-center justify-center p-4 bg-white border border-gray-100 rounded-xl hover:border-navy/30 hover:shadow-lg hover:shadow-navy/5 transition-all duration-300 aspect-square relative overflow-hidden"
+                                            class="group flex items-center justify-center h-12 md:h-13 md:w-19 lg:w-24 p-1 bg-white border border-gray-100 forced-colors:border-current forced-color-adjust-none rounded-xl hover:border-navy/30 hover:shadow-lg hover:shadow-navy/5 transition-all duration-300 relative overflow-hidden"
                                             title={partner.name}
                                         >
                                             <div class="absolute inset-0 bg-gradient-to-br from-transparent to-gray-50 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -114,29 +115,32 @@ const logoSizes = await Promise.all(
         </div>
     </section>
 
-    <FilterBar>
-        <FilterButton hook="filter-btn" filter="all" active en="All" zh="全部" count={sortedProjects.length} />
-        {
-            tabs.map(({ color, ...tab }) => (
-                <FilterButton hook="filter-btn" {...tab} />
-            ))
-        }
-    </FilterBar>
+    {/* ends the sticky bar with the list */}
+    <div>
+        <FilterBar>
+            <FilterButton hook="filter-btn" filter="all" active en="All" zh="全部" count={sortedProjects.length} />
+            {
+                tabs.map(({ color, ...tab }) => (
+                    <FilterButton hook="filter-btn" {...tab} />
+                ))
+            }
+        </FilterBar>
 
-    <section class="section-padding bg-gray-bg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="sr-only"><LangText en="Project list" zh="計畫列表" /></h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {
-                    sortedProjects.map((project) => (
-                        <div class="project-item" data-type={project.type}>
-                            <ProjectCard project={project} />
-                        </div>
-                    ))
-                }
+        <section class="section-padding bg-gray-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="sr-only"><LangText en="Project list" zh="計畫列表" /></h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {
+                        sortedProjects.map((project) => (
+                            <div class="project-item" data-type={project.type}>
+                                <ProjectCard project={project} />
+                            </div>
+                        ))
+                    }
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </div>
 </BaseLayout>
 
 <script>

@@ -52,15 +52,37 @@
   unicode-range: U+0000-02CC, U+02CE-02D7, U+02DA, U+02DC-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2000-206F, U+20A0-20C4, U+2113, U+2122, U+2191, U+2193, U+2212, U+2215, U+2C60-2C7F, U+A720-A7FF, U+FEFF, U+FFFD;
 }
 
+/* Chinese mode: Noto Serif TC (OFL) cut to the site's characters, one file
+   instead of 13–30 from Google Fonts per page; a character it lacks comes from
+   Google's, next in the list (README). */
+@font-face {
+  font-family: 'Noto Serif TC Site';
+  src: url('/fonts/noto-serif-tc-site.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
 /* English mode shows only a few Chinese words: the device's Traditional Chinese
    font spares 1.2–2.4 MB of Noto Serif TC per page. Named, as under lang="en"
    system-ui may pick Japanese or Simplified glyphs. */
 :root {
-  --font-cjk: 'Noto Serif TC';
+  --font-cjk: 'Noto Serif TC Site', 'Noto Serif TC';
 }
 
 html[data-lang="en"] {
   --font-cjk: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Noto Sans CJK TC';
+}
+
+/* Blocks a switch skips (i18n.ts): last drawn size, room for shadows */
+main section,
+.year-group,
+.carousel-page {
+  contain-intrinsic-size: auto 1500px;
+}
+
+[data-cv] {
+  content-visibility: auto;
+  overflow-clip-margin: 3rem;
 }
 
 /* Base Styles */

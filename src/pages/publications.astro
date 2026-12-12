@@ -265,20 +265,15 @@ const jsonLd = {
     let searchTimeout: number;
     searchInput.addEventListener("input", () => {
         clearTimeout(searchTimeout);
-        searchTimeout = window.setTimeout(() => {
-            search();
-            land(filterBar);
-        }, 200);
+        searchTimeout = window.setTimeout(() => land(filterBar, search), 200);
     });
 
     // Clear search
     function clearSearch() {
         clearTimeout(searchTimeout);
         searchInput.value = "";
-        currentSearch = "";
-        updateView();
+        land(filterBar, search);
         searchInput.focus();
-        land(filterBar);
     }
 
     $("search-clear").addEventListener("click", clearSearch);

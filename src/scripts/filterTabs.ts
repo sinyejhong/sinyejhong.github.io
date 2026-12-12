@@ -6,11 +6,22 @@ import { countUnit } from "./i18n";
 const ON = ["active", "bg-accent", "text-white", "shadow-lg", "shadow-accent/30"];
 const OFF = ["bg-gray-100", "text-gray-700", "hover:bg-gray-200"];
 
-// A visitor's change in a filter bar: if the list's start went up under the
-// (stuck) bar, it comes back to 20 px below it (README)
-export function land(bar: Element | null) {
-  const d = bar ? bar.nextElementSibling!.firstElementChild!.getBoundingClientRect().top - bar.getBoundingClientRect().bottom : 0;
-  if (d < 0) scrollBy(0, d - 20);
+// A visitor's change in a filter bar leaves the page where it is, but for a list
+// whose start was up under the (stuck) bar: that comes back to 20 px below it
+// (README). Both places are measured before: the change moves the bar's bottom and
+// the list alike, and its layout lets the browser's scroll anchoring move the page
+// with a card that stays (in WebKit, to between whole pixels). The way to the
+// list's start sets out from there, unless that is above the start.
+export function land(bar: Element | null, change: () => void) {
+  if (!bar) return change();
+  const top = () => bar.nextElementSibling!.firstElementChild!.getBoundingClientRect().top;
+  const y0 = scrollY;
+  const was = top() < bar.getBoundingClientRect().bottom;
+  const y = top() + y0 - parseFloat(getComputedStyle(bar).top) - bar.getBoundingClientRect().height - 20;
+  change();
+  top(); // the layout, and with it the anchoring
+  if (was ? scrollY < y : scrollY != y0) scrollTo({ top: y0, behavior: "instant" });
+  if (was) scrollTo(0, y);
 }
 
 // Buttons matching `selector` form one group: a click turns that button into
@@ -23,7 +34,7 @@ export function initFilterTabs(
   const buttons = document.querySelectorAll<HTMLElement>(selector);
   let current = [...buttons].find((b) => b.matches(".active"))?.dataset.filter ?? "all";
   for (const button of buttons) {
-    button.addEventListener("click", (e) => {
+    button.addEventListener("click", (e) => land(e.isTrusted ? button.closest(".filter-bar") : null, () => {
       for (const b of buttons) {
         const on = b === button;
         for (const c of ON) b.classList.toggle(c, on);
@@ -32,8 +43,7 @@ export function initFilterTabs(
       }
       current = button.dataset.filter ?? "all";
       onSelect(current);
-      if (e.isTrusted) land(button.closest(".filter-bar"));
-    });
+    }));
   }
   return () => current;
 }

@@ -83,6 +83,8 @@ const jsonLd = {
 ---
 
 <BaseLayout title="Home" jsonLd={jsonLd} preloadImage="/images/hero_poster.webp">
+	{/* Without JavaScript nothing would show the hero content (below) */}
+	<noscript slot="head"><style is:inline>#hero-content{opacity:1;translate:none}#hero-content div{visibility:visible}</style></noscript>
 	<section
 		class="relative h-[80vh] min-h-[600px] flex items-center justify-center overflow-hidden"
 	>
@@ -105,7 +107,8 @@ const jsonLd = {
 			</div>
 		</div>
 
-		{/* Hero content: hidden initially, shown after the video ends (script below) */}
+		{/* Hero content: hidden until the video ends (script below), its links out of
+		    reach meanwhile; shown at once without JavaScript (the noscript above) */}
 		<div
 			id="hero-content"
 			class="relative z-10 text-center px-4 max-w-4xl opacity-0 translate-y-8 transition-all duration-700 ease-out"
@@ -127,7 +130,7 @@ const jsonLd = {
 				>
 					<LangText k="home.heroTagline" />
 				</p>
-				<div class="flex flex-wrap justify-center gap-4">
+				<div class="flex flex-wrap justify-center gap-4 in-[.opacity-0]:invisible">
 					<a
 						href="/research/"
 						class="px-8 py-3 bg-accent hover:bg-accent-light text-white font-medium rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"

@@ -34,7 +34,7 @@ const { title = "", titleZh, subtitle = "", subtitleZh, counter } = Astro.props;
             (subtitle || Astro.slots.has("subtitle")) && (
                 <p
                     class:list={[
-                        "text-xl text-gray-300 max-w-3xl mx-auto",
+                        "text-xl text-gray-300 max-w-3xl mx-auto text-balance",
                         Astro.props.subtitleClass,
                     ]}
                 >

@@ -23,10 +23,28 @@ const I18N_ATTRS = [
   ["href", "href"],
 ] as const;
 
+// After a switch, blocks below the screen skip layout (data-cv) until the Chinese
+// font is in, then come back one per idle moment (or frame), or all for a click,
+// key or Back. A page left still may get no idle moment: a 0.5 s timeout.
+const ric = window.requestIdleCallback;
+const idle = (fn: () => void) => (ric ? ric(fn, { timeout: 500 }) : requestAnimationFrame(() => setTimeout(fn)));
+
+function restore(all?: boolean): void {
+  for (const el of document.querySelectorAll("[data-cv]")) {
+    el.removeAttribute("data-cv");
+    if (!all) return void idle(() => restore());
+  }
+}
+
 // Apply a language across the document: data-lang (drives CSS), html lang,
 // data-driven aria-labels/placeholders/titles/alts/hrefs, and notify the
 // scripts that re-render their JS-generated text ("langchange", onLangChange).
 function applyLanguage(lang: Lang): void {
+  // The Chinese font's file asked for before the page needs it: Firefox would
+  // otherwise fetch Google's files for the text meanwhile (README)
+  const back = () => idle(() => restore());
+  if (lang === "zh") document.fonts.load('1em "Noto Serif TC Site"').then(back, back);
+  else back();
   const html = document.documentElement;
   html.dataset.lang = lang;
   html.lang = HTML_LANG[lang];
@@ -46,6 +64,10 @@ function toggleLanguage(): void {
   try {
     localStorage.setItem(STORAGE_KEY, next);
   } catch {}
+  // read all, then write: one layout
+  const els = document.querySelectorAll("main section:not(.filter-bar, [data-carousel-id]), .year-group, .carousel-page");
+  const below = [...els].map((el) => el.getBoundingClientRect().top >= innerHeight);
+  els.forEach((el, i) => el.toggleAttribute("data-cv", below[i]));
   applyLanguage(next);
 }
 
@@ -75,6 +97,9 @@ export function initLanguage(): void {
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) applyLanguage(readLang());
   });
+  // not on the toggle: what is still skipped stays so
+  for (const type of ["click", "keydown", "input", "popstate", "hashchange"])
+    addEventListener(type, (e) => (e.target as Element).closest?.("[data-lang-toggle]") || restore(true), true);
   applyLanguage(readLang());
 }
 
