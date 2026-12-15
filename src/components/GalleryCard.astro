@@ -28,6 +28,7 @@ const coverSize = await getImageSize(images[0]);
 const day = date ? dateInfo(date) : null;
 const dialogId = `gallery-${id}`;
 const openLabel = `Open “${title}” — view ${photoCount > 1 ? photoCount + " photos" : "photo"}`;
+const openLabelZh = `開啟「${zhTitle}」— 檢視${photoCount > 1 ? ` ${photoCount} 張照片` : "照片"}`;
 
 // Alt text of the lightbox photos
 const photoAlt = (i: number, n: number): [string, string] =>
@@ -60,7 +61,7 @@ const categoryZh = known?.zh ?? category;
     class="gallery-card group relative overflow-hidden rounded-2xl bg-white shadow-md hover:shadow-2xl transition-all duration-500 cursor-pointer border border-gray-100 hover:border-gray-200"
     role="button"
     tabindex="0"
-    {...aria(openLabel, `開啟「${zhTitle}」— 檢視 ${photoCount} 張照片`)}
+    {...aria(openLabel, openLabelZh)}
     data-lightbox={dialogId}
 >
     <div class="relative aspect-[4/3] overflow-hidden">

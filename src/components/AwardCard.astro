@@ -47,6 +47,11 @@ const imageAlt = (i: number, n: number): [string, string] =>
         : [`${title} — certificate`, `${zhTitle} — 獎狀`];
 const [coverAlt, coverAltZh] = imageAlt(1, photoCount);
 
+// The image button is described by the year and the event on its card: they tell apart
+// the buttons of awards with the same title and number of images, which share a name.
+const yearId = photoCount ? `${dialogId}-year` : undefined;
+const eventId = photoCount ? `${dialogId}-event` : undefined;
+
 // Badge [icon, en, zh] per category; any other category shows its name.
 const badges: Record<string, string[]> = {
     merit: ["🏅", "Merit Award", "榮譽獎"],
@@ -99,7 +104,7 @@ const [cardColors, iconBox, badgeColors] = palette[category] ?? purple;
 
         <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2 mb-2 flex-wrap">
-                <span class="text-sm font-bold text-accent">{year}</span>
+                <span id={yearId} class="text-sm font-bold text-accent">{year}</span>
                 <span
                     class:list={[
                         "text-xs font-semibold px-2.5 py-0.5 rounded-full",
@@ -116,7 +121,7 @@ const [cardColors, iconBox, badgeColors] = palette[category] ?? purple;
                 <LangText en={title} zh={titleZh} />
             </h3>
 
-            <p class="text-sm text-gray-600 mb-2">
+            <p id={eventId} class="text-sm text-gray-600 mb-2">
                 <LangText en={event} zh={eventZh} />
             </p>
 
@@ -134,6 +139,7 @@ const [cardColors, iconBox, badgeColors] = palette[category] ?? purple;
                         type="button"
                         class="award-thumb group/thumb relative block w-full mt-3 rounded-lg overflow-hidden border border-gray-200 bg-gray-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                         {...aria(viewLabel, viewLabelZh)}
+                        aria-describedby={`${yearId} ${eventId}`}
                         data-lightbox={dialogId}
                     >
                         <img

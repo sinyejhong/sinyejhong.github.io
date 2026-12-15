@@ -20,6 +20,8 @@ import { checkProjects, checkResearch } from "../utils/checkData";
 const research = checkResearch(researchData);
 checkProjects(projects);
 
+// The director's photo. Its alt is empty: the heading of the card (one link) gives the
+// name, which a screen reader would otherwise read twice.
 const introPhoto = "/images/members/sinyejhong3.jpg";
 const introPhotoSize = await getImageSize(introPhoto);
 
@@ -280,7 +282,7 @@ const jsonLd = {
 									height={introPhotoSize?.height}
 									loading="lazy"
 									decoding="async"
-									alt="Dr. Sin-Ye Jhong 鍾昕燁"
+									alt=""
 									class="w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-700 ease-out"
 									style="object-position: center 20%;"
 								/>
