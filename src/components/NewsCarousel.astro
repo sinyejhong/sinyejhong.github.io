@@ -123,6 +123,25 @@ function highlightItem(item: NewsItem, lang: "en" | "zh"): string {
     return highlightText(item.text, item.highlights, item.links, item.emphasis);
 }
 
+// Start of a text for a label: all of it up to max characters, else cut after the
+// last whole word within max, plus "…" (Intl.Segmenter finds Chinese words too).
+// Not after a bare number (20, 2026, 二十: cut off, it may read as another value)
+// or a word glued to a symbol (NT$, SS-05, O(1), ASI²: a name would break apart);
+// , . : ; ! ? are not such symbols. With no other word within max, it cuts at max,
+// but not between the two halves of a surrogate pair (an emoji, say).
+function truncateAtWord(text: string, max: number, lang: "en" | "zh"): string {
+    if (text.length <= max) return text;
+    const bareNumber = /^[\d.,０-９，．零〇一二三四五六七八九十百千萬億兩兆壹貳參肆伍陸柒捌玖拾佰仟]+$/;
+    const symbol = /["#$%&'()*+\-\/<=>@[\\\]^_`{|}~\u00a1-\u00bf\u00d7\u00f7]/;
+    let end = 0;
+    for (const s of new Intl.Segmenter(lang, { granularity: "word" }).segment(text)) {
+        const stop = s.index + s.segment.length;
+        if (stop > max) break;
+        if (s.isWordLike && !bareNumber.test(s.segment) && !symbol.test(text[stop])) end = stop;
+    }
+    return `${text.slice(0, end || max).replace(/[\uD800-\uDBFF]$/, "")}…`;
+}
+
 const navButtonClass =
     "w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/95 backdrop-blur-sm shadow-md border-2 border-gray-200/80 flex items-center justify-center text-navy hover:bg-accent hover:text-white hover:border-accent hover:shadow-xl hover:scale-110 active:scale-95 transition-all duration-300 disabled:opacity-30 disabled:hover:bg-white disabled:hover:text-navy disabled:hover:scale-100 cursor-pointer";
 ---
@@ -195,7 +214,12 @@ const navButtonClass =
                                 const sizes = imageSizes[pageIndex * itemsPerPage + i];
                                 const coverImage = item.images?.[0];
                                 const containCover = item.coverFit === "contain";
-                                const readMore = `Read more: ${item.text.slice(0, 70)}`;
+                                // Cards of one kind start alike: the date tells their Read More apart.
+                                // Without a Chinese text, the Chinese name quotes the English one.
+                                const textZh = item.text_zh?.trim();
+                                const startEn = truncateAtWord(item.text, 70, "en");
+                                const readMore = `Read more: ${date.shortEn} — ${startEn}`;
+                                const readMoreZh = `閱讀更多：${date.zh} — ${textZh ? truncateAtWord(textZh, 50, "zh") : startEn}`;
                                 // For the detail modal: [src, width, height] of every image
                                 const images = (item.images ?? [])
                                     .map((src, k) => [src, sizes[k]?.width, sizes[k]?.height])
@@ -300,7 +324,7 @@ const navButtonClass =
                                             <button
                                                 type="button"
                                                 class="news-open-detail self-start inline-flex items-center gap-1 text-sm font-bold text-accent hover:gap-2 transition-all mb-4"
-                                                {...aria(readMore, `閱讀更多：${(item.text_zh?.trim() || item.text).slice(0, 40)}`)}
+                                                {...aria(readMore, readMoreZh)}
                                             >
                                                 <LangText en="Read More" zh="閱讀更多" />
                                                 <Icon name="chevron-right" class="w-4 h-4" />

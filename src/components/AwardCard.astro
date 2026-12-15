@@ -27,17 +27,25 @@ const photoCount = images.length;
 const coverSize = photoCount ? await getImageSize(images[0]) : undefined;
 const dialogId = `award-${id}`;
 const zhTitle = titleZh?.trim() || title;
-const viewLabel = `View certificate${photoCount > 1 ? "s" : ""} — ${title}`;
+// One image is the certificate. awards.json does not say which of several images are
+// certificates and which are photos, so those are just images (counted, as on GalleryCard).
+const [viewLabel, viewLabelZh] =
+    photoCount > 1
+        ? [
+              `View ${photoCount} images — ${title}`,
+              `檢視 ${photoCount} 張圖片 — ${zhTitle}`,
+          ]
+        : [`View certificate — ${title}`, `檢視獎狀 — ${zhTitle}`];
 
-// Alt text [en, zh] of certificate i of n; the cover reads like a single one
-const certAlt = (i: number, n: number): [string, string] =>
+// Alt text [en, zh] of image i of n, named as above; the cover is image 1
+const imageAlt = (i: number, n: number): [string, string] =>
     n > 1
         ? [
-              `${title} — certificate ${i} of ${n}`,
-              `${zhTitle} — 獎狀 ${i}／共 ${n} 張`,
+              `${title} — image ${i} of ${n}`,
+              `${zhTitle} — 圖片 ${i}／共 ${n} 張`,
           ]
         : [`${title} — certificate`, `${zhTitle} — 獎狀`];
-const [coverAlt, coverAltZh] = certAlt(1, 1);
+const [coverAlt, coverAltZh] = imageAlt(1, photoCount);
 
 // Badge [icon, en, zh] per category; any other category shows its name.
 const badges: Record<string, string[]> = {
@@ -125,7 +133,7 @@ const [cardColors, iconBox, badgeColors] = palette[category] ?? purple;
                     <button
                         type="button"
                         class="award-thumb group/thumb relative block w-full mt-3 rounded-lg overflow-hidden border border-gray-200 bg-gray-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                        {...aria(viewLabel, `檢視獎狀 — ${zhTitle}`)}
+                        {...aria(viewLabel, viewLabelZh)}
                         data-lightbox={dialogId}
                     >
                         <img
@@ -156,7 +164,7 @@ const [cardColors, iconBox, badgeColors] = palette[category] ?? purple;
 
 {
     photoCount > 0 && (
-        <Lightbox id={dialogId} images={images} alt={certAlt}>
+        <Lightbox id={dialogId} images={images} alt={imageAlt}>
             <div class="flex items-center gap-2 mb-4 flex-wrap">
                 <span class="text-sm font-bold text-accent">{year}</span>
                 <span
