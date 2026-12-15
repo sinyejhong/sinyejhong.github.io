@@ -1,5 +1,50 @@
 [
     {
+        "text": "Dr. Sin-Ye Jhong served as a Master's Thesis Committee Member at the Dept. of Electronic and Computer Engineering and the Dept. of Computer Science and Information Engineering, National Taiwan University of Science and Technology (NTUST)",
+        "date": "2026-12-10",
+        "highlights": [
+            "Master's Thesis Committee Member"
+        ],
+        "images": [
+            "/images/engagements/NTUST_master_defense1.jpg",
+            "/images/engagements/NTUST_master_defense2.jpg",
+            "/images/engagements/NTUST_master_defense3.jpg"
+        ],
+        "pillar": "thesis_committee",
+        "emphasis": [
+            "Dr. Sin-Ye Jhong"
+        ],
+        "text_zh": "Dr. Sin-Ye Jhong 擔任國立臺灣科技大學電子工程系及資訊工程系碩士論文口試委員",
+        "highlights_zh": [
+            "碩士論文口試委員"
+        ],
+        "emphasis_zh": [
+            "Dr. Sin-Ye Jhong"
+        ]
+    },
+    {
+        "text": "Dr. Sin-Ye Jhong served as a Master's Thesis Committee Member at the Dept. of Computer Science and Information Engineering, National Ilan University (NIU)",
+        "date": "2026-12-03",
+        "highlights": [
+            "Master's Thesis Committee Member"
+        ],
+        "images": [
+            "/images/engagements/NIU_master_defense1.jpg",
+            "/images/engagements/NIU_master_defense2.jpg"
+        ],
+        "pillar": "thesis_committee",
+        "emphasis": [
+            "Dr. Sin-Ye Jhong"
+        ],
+        "text_zh": "Dr. Sin-Ye Jhong 擔任國立宜蘭大學資訊工程學系碩士論文口試委員",
+        "highlights_zh": [
+            "碩士論文口試委員"
+        ],
+        "emphasis_zh": [
+            "Dr. Sin-Ye Jhong"
+        ]
+    },
+    {
         "text": "Dr. Sin-Ye Jhong served as Special Session Chair for the Special Session \"SS-05: Smart System and Its Applications\" and Session Chair for \"RS-01: Advanced Automation Technologies and Applications\" at the 23rd International Conference on Automation Technology (Automation 2026), and led ASI² Lab students in presenting their research at the conference",
         "date": "2026-11-22",
         "highlights": [

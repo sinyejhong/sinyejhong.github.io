@@ -154,6 +154,30 @@
     "activities": [
         {
             "category": "thesis",
+            "date": "2026.12.10",
+            "role": "Master's Thesis Committee Member",
+            "role_zh": "碩士論文口試委員",
+            "org": "Dept. of Electronic and Computer Engineering, National Taiwan University of Science and Technology (NTUST)",
+            "org_zh": "國立臺灣科技大學 (NTUST) 電子工程系"
+        },
+        {
+            "category": "thesis",
+            "date": "2026.12.10",
+            "role": "Master's Thesis Committee Member",
+            "role_zh": "碩士論文口試委員",
+            "org": "Dept. of Computer Science and Information Engineering, National Taiwan University of Science and Technology (NTUST)",
+            "org_zh": "國立臺灣科技大學 (NTUST) 資訊工程系"
+        },
+        {
+            "category": "thesis",
+            "date": "2026.12.03",
+            "role": "Master's Thesis Committee Member",
+            "role_zh": "碩士論文口試委員",
+            "org": "Dept. of Computer Science and Information Engineering, National Ilan University (NIU)",
+            "org_zh": "國立宜蘭大學 (NIU) 資訊工程學系"
+        },
+        {
+            "category": "thesis",
             "date": "2026.10.15",
             "role": "Ph.D. Thesis Committee Member",
             "role_zh": "博士論文口試委員",
