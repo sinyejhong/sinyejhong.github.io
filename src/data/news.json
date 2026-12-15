@@ -43,9 +43,10 @@
         ],
         "images": [
             "/images/news/NCIAIC2026_1.jpg",
-            "/images/news/NCIAIC2026_2.jpg"
+            "/images/news/NCIAIC2026_2.jpg",
+            "/images/news/NCIAIC2026_3.jpg"
         ],
-        "pillar": "perception",
+        "pillar": "inspection",
         "emphasis": [
             "ASI² Lab team"
         ],
