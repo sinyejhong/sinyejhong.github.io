@@ -153,5 +153,57 @@
         "email": "tinajay94@gmail.com",
         "research_group": "Industrial AIoT",
         "research_group_zh": "工業 AIoT"
+    },
+    {
+        "id": 11,
+        "name": "Yu-Fang Liang",
+        "photo": "/images/members/Yufangliang.jpg",
+        "role": "Master's Student",
+        "role_zh": "碩士生",
+        "topic": "Embodied AI",
+        "topic_zh": "具身智慧 AI",
+        "status": "current",
+        "email": "evon931103@gmail.com",
+        "research_group": "Embodied AI",
+        "research_group_zh": "具身智慧 AI"
+    },
+    {
+        "id": 12,
+        "name": "Jing-Da Chen",
+        "photo": "/images/members/Jingdachen.jpg",
+        "role": "Master's Student",
+        "role_zh": "碩士生",
+        "topic": "Industrial AIoT",
+        "topic_zh": "工業 AIoT",
+        "status": "current",
+        "email": "op.dada.op@gmail.com",
+        "research_group": "Industrial AIoT",
+        "research_group_zh": "工業 AIoT"
+    },
+    {
+        "id": 13,
+        "name": "Zhi-Chia Hsu",
+        "photo": "/images/members/Zhichiahsu.jpg",
+        "role": "Master's Student",
+        "role_zh": "碩士生",
+        "topic": "Resilient Perception",
+        "topic_zh": "韌性感知",
+        "status": "current",
+        "email": "andy9310170@gmail.com",
+        "research_group": "Resilient Perception",
+        "research_group_zh": "韌性感知"
+    },
+    {
+        "id": 14,
+        "name": "Shu-Han Hsu",
+        "photo": "/images/members/Shuhanhsu.jpg",
+        "role": "Master's Student",
+        "role_zh": "碩士生",
+        "topic": "Industrial AIoT",
+        "topic_zh": "工業 AIoT",
+        "status": "current",
+        "email": "betty940725@gmail.com",
+        "research_group": "Industrial AIoT",
+        "research_group_zh": "工業 AIoT"
     }
 ]
