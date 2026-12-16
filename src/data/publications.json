@@ -566,6 +566,26 @@
     },
     {
         "year": 2026,
+        "link": "https://doi.org/10.1109/ISPACS70819.2026.11813234",
+        "id": 111,
+        "type": "conference",
+        "doi": "10.1109/ISPACS70819.2026.11813234",
+        "venueDetail": "Busan, Korea, Oct. 27-30, 2026",
+        "authors": [
+            "H.-C. Hsu",
+            "Y.-T. Huang",
+            "Y.-L. Su",
+            "H.-C. Lin",
+            "S.-Y. Jhong*"
+        ],
+        "highlight": false,
+        "title": "Edge-Deployable Alignment-Aware RGB-Infrared Fusion for UAV Object Detection",
+        "venue": "International Symposium on Intelligent Signal Processing and Communication Systems (ISPACS)",
+        "badges": [],
+        "researchArea": "perception"
+    },
+    {
+        "year": 2026,
         "link": "#",
         "id": 106,
         "type": "conference",
@@ -1247,6 +1267,66 @@
         "venue": "Cyberspace Conference",
         "badges": [
             "Best Paper Award"
+        ],
+        "researchArea": "aiot"
+    },
+    {
+        "year": 2026,
+        "link": "https://patents.google.com/patent/US12810425B2/en",
+        "id": 114,
+        "type": "patent",
+        "doi": null,
+        "venueDetail": "12810425B2, Valid: 2026/11/24 - 2045/07/15",
+        "authors": [
+            "S.-Y. Jhong",
+            "C.-H. Hsia",
+            "C.-W. Chen"
+        ],
+        "highlight": true,
+        "title": "Scalp Condition Classification System and Scalp Condition Classification Method",
+        "venue": "US Patent",
+        "badges": [
+            "Industry Collaboration"
+        ],
+        "researchArea": "aiot"
+    },
+    {
+        "year": 2026,
+        "link": "https://patents.google.com/patent/US12810417B2/en",
+        "id": 113,
+        "type": "patent",
+        "doi": null,
+        "venueDetail": "12810417B2, Valid: 2026/11/24 - 2044/10/17",
+        "authors": [
+            "S.-Y. Jhong",
+            "C.-H. Hsia",
+            "C.-W. Chen"
+        ],
+        "highlight": true,
+        "title": "Automatic Scalp Sebum Classification System and Method for Automatic Classification of Scalp Sebum",
+        "venue": "US Patent",
+        "badges": [
+            "Industry Collaboration"
+        ],
+        "researchArea": "aiot"
+    },
+    {
+        "year": 2026,
+        "link": "https://patents.google.com/patent/US12714359B2/en",
+        "id": 112,
+        "type": "patent",
+        "doi": null,
+        "venueDetail": "12714359B2, Valid: 2026/08/25 - 2044/06/12",
+        "authors": [
+            "S.-Y. Jhong",
+            "C.-H. Hsia",
+            "C.-W. Chen"
+        ],
+        "highlight": true,
+        "title": "Method and System for Analyzing Hair Characteristics",
+        "venue": "US Patent",
+        "badges": [
+            "Industry Collaboration"
         ],
         "researchArea": "aiot"
     },
