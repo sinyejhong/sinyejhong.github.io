@@ -4,7 +4,25 @@
             "category": "journal",
             "role": "Reviewer",
             "role_zh": "審稿人",
+            "venue": "IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)"
+        },
+        {
+            "category": "journal",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
             "venue": "IEEE Transactions on Consumer Electronics (TCE)"
+        },
+        {
+            "category": "journal",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "IEEE Transactions on Dependable and Secure Computing (TDSC)"
+        },
+        {
+            "category": "journal",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "ACM Transactions on Multimedia Computing, Communications, and Applications (TOMM)"
         },
         {
             "category": "journal",
@@ -16,7 +34,25 @@
             "category": "journal",
             "role": "Reviewer",
             "role_zh": "審稿人",
-            "venue": "ACM Transactions on Multimedia Computing, Communications, and Applications (TOMM)"
+            "venue": "Information Fusion"
+        },
+        {
+            "category": "journal",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "Engineering Applications of Artificial Intelligence (EAAI)"
+        },
+        {
+            "category": "journal",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "Neurocomputing"
+        },
+        {
+            "category": "journal",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
+            "venue": "Sensors"
         },
         {
             "category": "journal",
@@ -34,13 +70,13 @@
             "category": "journal",
             "role": "Reviewer",
             "role_zh": "審稿人",
-            "venue": "Applied Computational Intelligence and Soft Computing (ACISC)"
+            "venue": "Pattern Recognition Letters (PRL)"
         },
         {
             "category": "journal",
             "role": "Reviewer",
             "role_zh": "審稿人",
-            "venue": "Sensors"
+            "venue": "Applied Computational Intelligence and Soft Computing (ACISC)"
         },
         {
             "category": "journal",
@@ -120,6 +156,11 @@
             "role": "Member",
             "role_zh": "會員",
             "org": "IEEE – Institute of Electrical and Electronics Engineers"
+        },
+        {
+            "role": "Member",
+            "role_zh": "會員",
+            "org": "IEEE IMS – IEEE Instrumentation and Measurement Society"
         },
         {
             "role": "Member",
