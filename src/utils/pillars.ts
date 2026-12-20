@@ -24,7 +24,7 @@ export const pillars = {
   invited_talk: { label: "Invited Talk", labelZh: "受邀演講", href: "/about/#pa-talks", text: "text-rose-700", badge: "bg-rose-100 text-rose-700", icon: "speakerphone" },
   session_chair: { label: "Session Chair", labelZh: "議程主持", href: "/about/#pa-conference", text: "text-amber-700", badge: "bg-amber-100 text-amber-700", icon: "clipboard-check" },
   thesis_committee: { label: "Thesis Committee", labelZh: "口試委員", href: "/about/#pa-thesis", text: "text-sky-700", badge: "bg-sky-100 text-sky-700", icon: "document-text" },
-  lab_visit: { label: "Lab Visit", labelZh: "實驗室參訪", href: "/about/#professional-activities", text: "text-indigo-700", badge: "bg-indigo-100 text-indigo-700", icon: "office-building" },
+  lab_visit: { label: "Lab Visit", labelZh: "實驗室參訪", href: "/members/#gallery", text: "text-indigo-700", badge: "bg-indigo-100 text-indigo-700", icon: "office-building" },
   editorial_service: { label: "Editorial Service", labelZh: "編輯與審稿", href: "/about/#reviewer-conference", text: "text-teal-700", badge: "bg-teal-100 text-teal-700", icon: "pencil-alt" },
 } satisfies Record<string, Pillar>;
 

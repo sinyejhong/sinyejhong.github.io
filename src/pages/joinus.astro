@@ -43,12 +43,12 @@ const mailtoEn = mailto("Interested in Joining ASI² Lab");
 
 <BaseLayout
     title="Join Us"
-    description="Join ASI² Lab at NTUST — open positions for graduate students and research assistants in AI, computer vision, robotics, and industrial AIoT. Learn how to apply."
+    description="Join ASI² Lab at NTUST — open positions for Ph.D., master's, and undergraduate students in AI, computer vision, robotics, and industrial AIoT. Learn how to apply."
 >
     <PageHero
         titleClass="leading-tight"
         subtitle="We are looking for passionate researchers to pioneer breakthroughs in Robotics, AI, and Industrial AIoT."
-        subtitleZh="我們正尋找充滿熱情的研究者，共同在 Robotics、AI 與 Industrial AIoT 領域開創突破。"
+        subtitleZh="我們正尋找充滿熱情的研究者，共同在機器人、AI 與工業 AIoT 領域開創突破。"
     >
         <span
             slot="before"
@@ -126,12 +126,11 @@ const mailtoEn = mailto("Interested in Joining ASI² Lab");
                                         <LangBlock as="p" class="text-gray-600 leading-relaxed">
                                             <Fragment slot="en">{place.room}, 2F, General Education Building<br />
                                             <span class="font-medium text-navy">TaiwanTech Hwa Hsia Campus</span>{place.street && <><br />
-                                            No.111, Gongzhuan Rd., Zhonghe Dist.,<br />
+                                            No. 111, Gongzhuan Rd., Zhonghe Dist.,<br />
                                             New Taipei City, Taiwan</>}<br />
                                             Tel: <a href={contact.tel} class="hover:text-accent transition-colors">{contact.phone}</a> ext. {place.ext}</Fragment>
-                                            <Fragment slot="zh">新北市 <span class="font-medium text-navy">國立臺灣科技大學 華夏校區</span><br />
-                                            教學大樓 2 樓 {place.room}{place.street && <><br />
-                                            中和區公專路 111 號</>}<br />
+                                            <Fragment slot="zh">{place.street ? <>新北市中和區公專路 111 號<br /></> : "新北市 "}<span class="font-medium text-navy">國立臺灣科技大學 華夏校區</span><br />
+                                            教學大樓 2 樓 {place.room}<br />
                                             電話：<a href={contact.tel} class="hover:text-accent transition-colors">{contact.phone}</a> 分機 {place.ext}</Fragment>
                                         </LangBlock>
                                     </div>

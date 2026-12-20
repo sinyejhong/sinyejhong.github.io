@@ -1,8 +1,9 @@
 // Build-time checks of the JSON data files in src/data: an entry typed wrong
 // fails the build, naming the file, the entry and the problem, instead of
 // showing an empty, "undefined" or misplaced text on the page. A file read by
-// one page is checked in that page (service, teaching, partners), with its
-// type; research.json and projects.json, read by the home page too, here.
+// one page is checked in that page (service, teaching, partners, career,
+// joinus), with its type; research.json and projects.json, read by the home
+// page too, here.
 import { pillarOf, researchPillarKeys, type ResearchPillarKey } from "./pillars";
 
 // Not filled: null, "", only spaces or an empty list.

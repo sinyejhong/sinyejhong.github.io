@@ -35,8 +35,8 @@ const years = [...new Set(sortedAwards.map((a) => a.year))];
     <PageHero
         title="Lab & Student Awards"
         titleZh="實驗室與學生獲獎"
-        subtitle="Awards won by our students and team under Dr. Jhong's guidance"
-        subtitleZh="本實驗室學生與團隊在 Dr. Jhong 指導下獲得的獎項"
+        subtitle="Awards and honors received by ASI² Lab and its members"
+        subtitleZh="ASI² Lab 及其成員獲得的獎項與榮譽"
         subtitleClass="mb-4"
         counter={{
             value: sortedAwards.length,
@@ -50,14 +50,13 @@ const years = [...new Set(sortedAwards.map((a) => a.year))];
             so the page does not jump when the font arrives */}
         <LangBlock as="p" class="text-gray-400 max-w-[22rem] sm:max-w-2xl mx-auto mb-8">
             <Fragment slot="en">
-                Competition wins and recognitions achieved by ASI² Lab members.
                 For the PI's personal academic honors, visit
                 <a href="/about/#honors" class="text-accent hover:underline"
                     >Personal Honors & Awards</a
                 >.
             </Fragment>
             <Fragment slot="zh">
-                ASI² Lab 成員獲得的各項競賽與學術肯定。主持人的個人學術榮譽請見<a href="/about/#honors" class="text-accent hover:underline"
+                主持人的個人學術榮譽請見<a href="/about/#honors" class="text-accent hover:underline"
                     >個人榮譽與獎項</a
                 >。
             </Fragment>
