@@ -1,14 +1,14 @@
 noto-serif-tc-site.woff2, in this folder, is a Modified Version of Noto Serif TC
-(version 2.002): the characters this site uses, cut from the font with fontTools
+(version 2.003): the characters this site uses, cut from the font with fontTools
 and saved as WOFF2. README.md at the top of the repository has the command.
 The notices below are the font's own (name IDs 0 and 7).
 
-© 2017-2023 Adobe (http://www.adobe.com/).
+(c) 2017-2024 Adobe (http://www.adobe.com/).
 Noto is a trademark of Google Inc.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+https://openfontlicense.org
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
