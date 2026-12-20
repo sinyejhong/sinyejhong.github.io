@@ -1,5 +1,27 @@
 [
     {
+        "id": 121,
+        "title": "Young Scholar Research Grant",
+        "title_zh": "年輕學者研究獎助",
+        "event": "National Taiwan University of Science and Technology",
+        "event_zh": "國立臺灣科技大學",
+        "year": 2026,
+        "category": "merit",
+        "description": "University grant for young faculty with outstanding research performance and potential",
+        "description_zh": "獎助研究表現優異且具潛力的年輕教師"
+    },
+    {
+        "id": 122,
+        "title": "Claude Team Plan for Scientists (25 Seats, One Year)",
+        "title_zh": "Claude Team plan for scientists 席位補助（一年期 25 席）",
+        "event": "Anthropic",
+        "year": 2026,
+        "category": "merit",
+        "description": "One-year support of 25 Claude Team plan seats for the lab's AI-assisted research",
+        "description_zh": "取得一年期共 25 個 Claude Team 方案席位補助，支持實驗室的 AI 輔助研究",
+        "lab": true
+    },
+    {
         "id": 1,
         "title": "Best Ph.D. Thesis Award",
         "title_zh": "最佳博士論文獎",
@@ -440,6 +462,40 @@
         "images": [
             "/images/news/InnoServe2025_2.jpg",
             "/images/news/InnoServe2025_1.jpg"
+        ]
+    },
+    {
+        "id": 119,
+        "title": "First Prize",
+        "title_zh": "第一名",
+        "event": "Intelligent Innovation and Interdisciplinary Creation Contest (全國大專校院智慧創新暨跨域整合創作競賽)",
+        "event_zh": "全國大專校院智慧創新暨跨域整合創作競賽",
+        "year": 2026,
+        "category": "competition",
+        "description": "First place in the Digital Computing Technologies and Innovation Applications category of the intelligent innovation and interdisciplinary creation contest",
+        "description_zh": "智慧創新暨跨域整合創作競賽數位運算科技與創新應用組第一名",
+        "images": [
+            "/images/news/NIICC2026_first_3.jpg",
+            "/images/news/NIICC2026_first_1.jpg",
+            "/images/news/NIICC2026_first_2.jpg"
+        ]
+    },
+    {
+        "id": 120,
+        "title": "Second Prize & Robot Composite Perception System Special Award (Honorable Mention)",
+        "title_zh": "第二名暨機器人複合感知系統特別獎（佳作）",
+        "event": "Intelligent Innovation and Interdisciplinary Creation Contest (全國大專校院智慧創新暨跨域整合創作競賽)",
+        "event_zh": "全國大專校院智慧創新暨跨域整合創作競賽",
+        "year": 2026,
+        "category": "competition",
+        "description": "Second place in the Intelligent Robots category and honorable mention in the Robot Composite Perception System Special Award",
+        "description_zh": "智慧機器科技組第二名，並獲機器人複合感知系統特別獎佳作",
+        "images": [
+            "/images/news/NIICC2026_second_4.jpg",
+            "/images/news/NIICC2026_second_5.jpg",
+            "/images/news/NIICC2026_second_1.jpg",
+            "/images/news/NIICC2026_second_2.jpg",
+            "/images/news/NIICC2026_second_3.jpg"
         ]
     },
     {

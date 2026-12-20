@@ -1,5 +1,73 @@
 [
     {
+        "text": "ASI² Lab team wins First Prize in the Digital Computing Technologies and Innovation Applications category at the Intelligent Innovation and Interdisciplinary Creation Contest (全國大專校院智慧創新暨跨域整合創作競賽)",
+        "date": "2026-12-18",
+        "highlights": [
+            "First Prize",
+            "Digital Computing Technologies and Innovation Applications category"
+        ],
+        "images": [
+            "/images/news/NIICC2026_first_1.jpg",
+            "/images/news/NIICC2026_first_2.jpg",
+            "/images/news/NIICC2026_first_3.jpg"
+        ],
+        "pillar": "inspection",
+        "links": {
+            "Intelligent Innovation and Interdisciplinary Creation Contest (全國大專校院智慧創新暨跨域整合創作競賽)": "https://niicc.cilab.csie.ncu.edu.tw/"
+        },
+        "emphasis": [
+            "ASI² Lab team"
+        ],
+        "text_zh": "ASI² Lab 團隊在全國大專校院智慧創新暨跨域整合創作競賽中，於數位運算科技與創新應用組榮獲第一名",
+        "highlights_zh": [
+            "第一名",
+            "數位運算科技與創新應用組"
+        ],
+        "emphasis_zh": [
+            "ASI² Lab 團隊"
+        ],
+        "links_zh": {
+            "全國大專校院智慧創新暨跨域整合創作競賽": "https://niicc.cilab.csie.ncu.edu.tw/"
+        }
+    },
+    {
+        "text": "ASI² Lab team wins Second Prize in the Intelligent Robots category and Honorable Mention in the Robot Composite Perception System Special Award at the Intelligent Innovation and Interdisciplinary Creation Contest (全國大專校院智慧創新暨跨域整合創作競賽)",
+        "date": "2026-12-18",
+        "highlights": [
+            "Second Prize",
+            "Intelligent Robots category",
+            "Honorable Mention",
+            "Robot Composite Perception System Special Award"
+        ],
+        "images": [
+            "/images/news/NIICC2026_second_1.jpg",
+            "/images/news/NIICC2026_second_2.jpg",
+            "/images/news/NIICC2026_second_3.jpg",
+            "/images/news/NIICC2026_second_4.jpg",
+            "/images/news/NIICC2026_second_5.jpg"
+        ],
+        "pillar": "robotics",
+        "links": {
+            "Intelligent Innovation and Interdisciplinary Creation Contest (全國大專校院智慧創新暨跨域整合創作競賽)": "https://niicc.cilab.csie.ncu.edu.tw/"
+        },
+        "emphasis": [
+            "ASI² Lab team"
+        ],
+        "text_zh": "ASI² Lab 團隊在全國大專校院智慧創新暨跨域整合創作競賽中，於智慧機器科技組榮獲第二名，並獲機器人複合感知系統特別獎佳作",
+        "highlights_zh": [
+            "第二名",
+            "智慧機器科技組",
+            "機器人複合感知系統特別獎",
+            "佳作"
+        ],
+        "emphasis_zh": [
+            "ASI² Lab 團隊"
+        ],
+        "links_zh": {
+            "全國大專校院智慧創新暨跨域整合創作競賽": "https://niicc.cilab.csie.ncu.edu.tw/"
+        }
+    },
+    {
         "text": "ASI² Lab team wins Third Prize in the Best Paper Award and Second Prize in the Best Student Paper Award at the International Conference on Automation Technology (Automation) [自動化科技國際研討會]",
         "date": "2026-11-21",
         "highlights": [

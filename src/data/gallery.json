@@ -1,5 +1,47 @@
 [
     {
+        "id": 21,
+        "images": [
+            "/images/news/NIICC2026_first_1.jpg",
+            "/images/news/NIICC2026_first_2.jpg",
+            "/images/news/NIICC2026_first_3.jpg"
+        ],
+        "title": "First Prize at the Intelligent Innovation Contest",
+        "description": "ASI² Lab team wins First Prize in the Digital Computing Technologies and Innovation Applications category at the Intelligent Innovation and Interdisciplinary Creation Contest.",
+        "category": "Activity",
+        "date": "2026-12-18",
+        "title_zh": "榮獲全國大專校院智慧創新暨跨域整合創作競賽第一名",
+        "description_zh": "ASI² Lab 團隊在全國大專校院智慧創新暨跨域整合創作競賽中，於數位運算科技與創新應用組榮獲第一名。"
+    },
+    {
+        "id": 22,
+        "images": [
+            "/images/news/NIICC2026_second_1.jpg",
+            "/images/news/NIICC2026_second_2.jpg",
+            "/images/news/NIICC2026_second_3.jpg",
+            "/images/news/NIICC2026_second_4.jpg",
+            "/images/news/NIICC2026_second_5.jpg"
+        ],
+        "title": "Two Awards at the Intelligent Innovation Contest",
+        "description": "ASI² Lab team wins Second Prize in the Intelligent Robots category and Honorable Mention in the Robot Composite Perception System Special Award at the Intelligent Innovation and Interdisciplinary Creation Contest.",
+        "category": "Activity",
+        "date": "2026-12-18",
+        "title_zh": "榮獲全國大專校院智慧創新暨跨域整合創作競賽兩項獎項",
+        "description_zh": "ASI² Lab 團隊在全國大專校院智慧創新暨跨域整合創作競賽中，於智慧機器科技組榮獲第二名，並獲機器人複合感知系統特別獎佳作。"
+    },
+    {
+        "id": 23,
+        "images": [
+            "/images/Lab/Lab_CelebrationDinner2026.jpg"
+        ],
+        "title": "Competition Celebration Dinner 2026",
+        "description": "ASI² Lab members gather at Ichibanchi Sukiyaki (一番地壽喜燒) for a celebration dinner after the award ceremony of the Intelligent Innovation and Interdisciplinary Creation Contest.",
+        "category": "Activity",
+        "date": "2026-12-18",
+        "title_zh": "2026 競賽慶功聚餐",
+        "description_zh": "ASI² Lab 成員於全國大專校院智慧創新暨跨域整合創作競賽頒獎典禮後齊聚一番地壽喜燒，舉行慶功聚餐。"
+    },
+    {
         "id": 18,
         "images": [
             "/images/news/Automation2026_1.jpg",
@@ -28,18 +70,6 @@
         "description_zh": "ASI² Lab 團隊在全國大專院校產學創新實作競賽中，於人工智慧及其應用組榮獲第二名。"
     },
     {
-        "id": 20,
-        "images": [
-            "/images/news/CACS2026_best_presentation.jpg"
-        ],
-        "title": "Best Presentation Award at CACS 2026",
-        "description": "ASI² Lab team wins the Best Presentation Award at the 2026 International Automatic Control Conference (CACS 2026) with the paper \"Temporal State-Space Detector for RGB-Event Object Detection in Driving Scenarios\".",
-        "category": "Activity",
-        "date": "2026-10-24",
-        "title_zh": "榮獲 CACS 2026 最佳報告獎",
-        "description_zh": "ASI² Lab 團隊以論文 \"Temporal State-Space Detector for RGB-Event Object Detection in Driving Scenarios\" 於 2026 年國際自動控制研討會（CACS 2026）榮獲最佳報告獎。"
-    },
-    {
         "id": 15,
         "images": [
             "/images/news/ECCV2026.jpg"
@@ -63,18 +93,6 @@
         "date": "2026-08-26",
         "title_zh": "榮獲 ARIS 2026 最佳論文獎第二名",
         "description_zh": "ASI² Lab 團隊以論文 \"WDR-MoE: Frequency-Aware Mixture-of-Experts for Fracture Detection in AI-Assisted Medical Imaging\" 於第 14 屆 International Conference on Advanced Robotics and Intelligent Systems（ARIS 2026）榮獲最佳論文獎第二名。"
-    },
-    {
-        "id": 17,
-        "images": [
-            "/images/news/GoldenSilicon2026_honorable.jpg"
-        ],
-        "title": "Honorable Mention at the 26th Golden Silicon Awards",
-        "description": "ASI² Lab team wins Honorable Mention in the Application category at the 26th Macronix Golden Silicon Awards Semiconductor Design and Application Competition.",
-        "category": "Activity",
-        "date": "2026-07-25",
-        "title_zh": "榮獲第 26 屆旺宏金矽獎應用組優勝獎",
-        "description_zh": "ASI² Lab 團隊在第 26 屆旺宏金矽獎半導體設計與應用大賽中，於應用組榮獲優勝獎。"
     },
     {
         "id": 1,
@@ -131,19 +149,6 @@
         "description_zh": "ASI² Lab 團隊於全國電子設計創意競賽中榮獲電子類第三名、資訊通訊類佳作，並榮獲 IEEE 特別獎（大獎）。"
     },
     {
-        "id": 5,
-        "images": [
-            "/images/news/Automation2025_Student_1.jpg",
-            "/images/news/Automation2025_Best_1.jpg"
-        ],
-        "title": "Paper Awards at Automation 2025",
-        "description": "ASI² Lab team wins First Prize in the Best Student Paper Award and Second Prize in the Best Paper Award at the International Conference on Automation Technology (Automation).",
-        "category": "Activity",
-        "date": "2025-11-30",
-        "title_zh": "榮獲 Automation 2025 論文獎項",
-        "description_zh": "ASI² Lab 團隊於自動化科技國際研討會（Automation）榮獲最佳學生論文獎第一名及最佳論文獎第二名。"
-    },
-    {
         "id": 6,
         "images": [
             "/images/news/NCHU2025_1.jpg",
@@ -194,30 +199,6 @@
         "date": "2025-10-28",
         "title_zh": "聯詠科技業界參訪",
         "description_zh": "聯詠科技代表蒞臨 ASI² Lab 進行產業洞察與最佳實務分享，並舉辦招募茶敘，提供實驗室成員實習機會及員工推薦管道。"
-    },
-    {
-        "id": 10,
-        "images": [
-            "/images/news/ARIS2025_1.jpg"
-        ],
-        "title": "Best Paper Honorable Mention at ARIS 2025",
-        "description": "ASI² Lab team receives Honorable Mention in the Best Paper Award at the International Conference on Advanced Robotics and Intelligent Systems (ARIS).",
-        "category": "Activity",
-        "date": "2025-08-19",
-        "title_zh": "榮獲 ARIS 2025 最佳論文獎佳作",
-        "description_zh": "ASI² Lab 團隊於 International Conference on Advanced Robotics and Intelligent Systems（ARIS）榮獲最佳論文獎佳作。"
-    },
-    {
-        "id": 11,
-        "images": [
-            "/images/news/AVSS2025_1.jpg"
-        ],
-        "title": "Outstanding Presentation Award at IEEE AVSS 2025",
-        "description": "ASI² Lab team wins the Outstanding Presentation Award at the IEEE International Conference on Advanced Visual and Signal-Based Systems (AVSS).",
-        "category": "Activity",
-        "date": "2025-08-13",
-        "title_zh": "榮獲 IEEE AVSS 2025 傑出報告獎",
-        "description_zh": "ASI² Lab 團隊於 IEEE International Conference on Advanced Visual and Signal-Based Systems（AVSS）榮獲傑出報告獎。"
     },
     {
         "id": 12,

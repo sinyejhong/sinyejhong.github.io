@@ -9,14 +9,18 @@ import LangBlock from "../components/i18n/LangBlock.astro";
 import awards from "../data/awards.json";
 
 // Lab and student awards from 2025 on, newest year first (the PI's own honors
-// are on /about/#honors). A category without awards gets no tab.
+// are on /about/#honors). A merit award is the PI's own unless awards.json marks
+// it as the lab's ("lab": true): only those are shown here. A category without
+// awards gets no tab.
 const categories = [
+    { filter: "merit", emoji: "🏅", en: "Merit Awards", zh: "榮譽獎" },
     { filter: "student_merit", emoji: "🏅", en: "Student Merit Awards", zh: "學生榮譽獎" },
     { filter: "paper", emoji: "📄", en: "Paper Awards", zh: "論文獎" },
     { filter: "competition", emoji: "🏆", en: "Competition Awards", zh: "競賽獎" },
 ];
 const sortedAwards = awards
     .filter((a) => a.year >= 2025 && categories.some((c) => c.filter === a.category))
+    .filter((a) => a.category !== "merit" || a.lab === true)
     .sort((a, b) => b.year - a.year);
 const tabs = categories
     .map((c) => ({ ...c, count: sortedAwards.filter((a) => a.category === c.filter).length }))

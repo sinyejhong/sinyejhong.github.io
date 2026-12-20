@@ -112,6 +112,12 @@
             "category": "conference",
             "role": "Reviewer",
             "role_zh": "審稿人",
+            "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+        },
+        {
+            "category": "conference",
+            "role": "Reviewer",
+            "role_zh": "審稿人",
             "venue": "IEEE International Conference on Systems, Man, and Cybernetics (SMC)"
         },
         {
