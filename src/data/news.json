@@ -143,7 +143,7 @@
         "emphasis": [
             "ASI² Lab team"
         ],
-        "text_zh": "ASI² Lab 團隊以論文 \"Temporal State-Space Detector for RGB-Event Object Detection in Driving Scenarios\" 於 2026 年國際自動控制研討會（CACS 2026）榮獲最佳報告獎",
+        "text_zh": "ASI² Lab 團隊以論文「Temporal State-Space Detector for RGB-Event Object Detection in Driving Scenarios」於 2026 年國際自動控制研討會（CACS 2026）榮獲最佳報告獎",
         "highlights_zh": [
             "最佳報告獎"
         ],
@@ -172,7 +172,7 @@
         "emphasis": [
             "ASI² Lab team"
         ],
-        "text_zh": "ASI² Lab 團隊於瑞典馬爾默舉行的電腦視覺頂尖會議 European Conference on Computer Vision（ECCV 2026）發表 Spotlight 論文 \"OVGGT: O(1) Constant-Cost Streaming Visual Geometry Transformer\"",
+        "text_zh": "ASI² Lab 團隊於瑞典馬爾默舉行的電腦視覺頂尖會議 European Conference on Computer Vision（ECCV 2026）發表 Spotlight 論文「OVGGT: O(1) Constant-Cost Streaming Visual Geometry Transformer」",
         "highlights_zh": [
             "Spotlight",
             "電腦視覺頂尖會議"
@@ -202,7 +202,7 @@
         "emphasis": [
             "ASI² Lab team"
         ],
-        "text_zh": "ASI² Lab 團隊以論文 \"WDR-MoE: Frequency-Aware Mixture-of-Experts for Fracture Detection in AI-Assisted Medical Imaging\" 於第 14 屆 International Conference on Advanced Robotics and Intelligent Systems（ARIS 2026）榮獲最佳論文獎第二名",
+        "text_zh": "ASI² Lab 團隊以論文「WDR-MoE: Frequency-Aware Mixture-of-Experts for Fracture Detection in AI-Assisted Medical Imaging」於第 14 屆 International Conference on Advanced Robotics and Intelligent Systems（ARIS 2026）榮獲最佳論文獎第二名",
         "highlights_zh": [
             "最佳論文獎第二名"
         ],
@@ -259,7 +259,7 @@
         "emphasis": [
             "Dr. Sin-Ye Jhong"
         ],
-        "text_zh": "Dr. Sin-Ye Jhong 合著論文 \"Vision-Language-Guided Adaptive Cross-Modal Fusion for Multispectral Object Detection Under Adverse Weather Conditions\" 經 IEEE Computer Society Publications Board 評選，榮獲 IEEE MultiMedia 期刊 2025 年度最佳論文獎（Winner），為該刊全年唯一獲獎論文",
+        "text_zh": "Dr. Sin-Ye Jhong 合著論文「Vision-Language-Guided Adaptive Cross-Modal Fusion for Multispectral Object Detection Under Adverse Weather Conditions」經 IEEE Computer Society Publications Board 評選，榮獲 IEEE MultiMedia 期刊 2025 年度最佳論文獎（Winner），為該刊全年唯一獲獎論文",
         "highlights_zh": [
             "Winner",
             "全年唯一獲獎論文"
@@ -370,10 +370,10 @@
         }
     },
     {
-        "text": "ASI² Lab team wins 1st Place and an NT$200,000 prize at the NCHU Capstone Competition for AI Empowerment and Robotics Applications in Manufacturing (AI賦能與機器人於智慧製造應用專題實作競賽)",
+        "text": "ASI² Lab team wins First Prize and an NT$200,000 prize at the NCHU Capstone Competition for AI Empowerment and Robotics Applications in Manufacturing (AI賦能與機器人於智慧製造應用專題實作競賽)",
         "date": "2025-11-22",
         "highlights": [
-            "1st Place",
+            "First Prize",
             "NT$200,000"
         ],
         "images": [
@@ -387,10 +387,10 @@
         "emphasis": [
             "ASI² Lab team"
         ],
-        "text_zh": "ASI² Lab 團隊在 AI賦能與機器人於智慧製造應用專題實作競賽中榮獲第一名，並獲得新台幣 20 萬元獎金",
+        "text_zh": "ASI² Lab 團隊在國立中興大學 AI賦能與機器人於智慧製造應用專題實作競賽中榮獲第一名，並獲得新臺幣 20 萬元獎金",
         "highlights_zh": [
             "第一名",
-            "新台幣 20 萬元"
+            "新臺幣 20 萬元"
         ],
         "emphasis_zh": [
             "ASI² Lab 團隊"
@@ -439,10 +439,10 @@
             "/images/news/IEEE_Thesis_Award_1.jpg",
             "/images/news/IEEE_Thesis_Award_2.jpg"
         ],
+        "pillar": "academic",
         "links": {
             "IEEE Tainan Section": "https://r10.ieee.org/tainan/award/"
         },
-        "pillar": "academic",
         "emphasis": [
             "Dr. Sin-Ye Jhong"
         ],
@@ -458,10 +458,10 @@
         }
     },
     {
-        "text": "ASI² Lab team secures 3rd Place in the Industry-Academia Collaboration category at the International ICT Innovative Services Awards (資訊應用服務創新競賽)",
+        "text": "ASI² Lab team wins Third Prize in the Industry-Academia Collaboration category at the International ICT Innovative Services Awards (資訊應用服務創新競賽)",
         "date": "2025-11-01",
         "highlights": [
-            "3rd Place",
+            "Third Prize",
             "Industry-Academia Collaboration"
         ],
         "images": [
@@ -516,7 +516,7 @@
         }
     },
     {
-        "text": "ASI² Lab team receives Honorable Mention in the Best Paper Award at the International Conference on Advanced Robotics and Intelligent Systems (ARIS)",
+        "text": "ASI² Lab team wins Honorable Mention in the Best Paper Award at the International Conference on Advanced Robotics and Intelligent Systems (ARIS)",
         "date": "2025-08-19",
         "highlights": [
             "Honorable Mention",

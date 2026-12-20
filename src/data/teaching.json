@@ -56,7 +56,7 @@
         "semester": "Fall 2025",
         "semester_zh": "2025 秋季",
         "description": "In-depth study of sensor fusion technologies and practical data processing for autonomous perception through real-world, problem-based projects.",
-        "description_zh": "深入研究感測器融合技術與自主感知的實用資料處理，透過真實情境的問題導向專題實作。",
+        "description_zh": "透過真實情境的問題導向專題實作，深入研究感測器融合技術與自主感知的實用資料處理。",
         "tags": [
             "Sensor Fusion",
             "IoT",

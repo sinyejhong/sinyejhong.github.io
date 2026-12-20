@@ -35,11 +35,11 @@
             "/images/Lab/Lab_CelebrationDinner2026.jpg"
         ],
         "title": "Competition Celebration Dinner 2026",
-        "description": "ASI² Lab members gather at Ichibanchi Sukiyaki (一番地壽喜燒) for a celebration dinner after the award ceremony of the Intelligent Innovation and Interdisciplinary Creation Contest.",
+        "description": "ASI² Lab members gather at Ichibanchi Sukiyaki (一番地壽喜燒) to celebrate the team's awards at the Intelligent Innovation and Interdisciplinary Creation Contest.",
         "category": "Activity",
         "date": "2026-12-18",
         "title_zh": "2026 競賽慶功聚餐",
-        "description_zh": "ASI² Lab 成員於全國大專校院智慧創新暨跨域整合創作競賽頒獎典禮後齊聚一番地壽喜燒，舉行慶功聚餐。"
+        "description_zh": "ASI² Lab 成員齊聚一番地壽喜燒，慶祝團隊在全國大專校院智慧創新暨跨域整合創作競賽獲獎。"
     },
     {
         "id": 18,
@@ -62,7 +62,7 @@
             "/images/news/NCIAIC2026_2.jpg",
             "/images/news/NCIAIC2026_3.jpg"
         ],
-        "title": "Second Prize at the Industry-Academia Innovation Competition",
+        "title": "Second Prize at the Industry-Academia Competition",
         "description": "ASI² Lab team wins Second Prize in the Artificial Intelligence and Its Applications category at the National College Industry-Academia Innovation Competition.",
         "category": "Activity",
         "date": "2026-11-19",
@@ -79,7 +79,7 @@
         "category": "Activity",
         "date": "2026-09-11",
         "title_zh": "ECCV 2026 Spotlight 論文發表",
-        "description_zh": "ASI² Lab 團隊於瑞典馬爾默舉行的電腦視覺頂尖會議 European Conference on Computer Vision（ECCV 2026）發表 Spotlight 論文 \"OVGGT: O(1) Constant-Cost Streaming Visual Geometry Transformer\"。"
+        "description_zh": "ASI² Lab 團隊於瑞典馬爾默舉行的電腦視覺頂尖會議 European Conference on Computer Vision（ECCV 2026）發表 Spotlight 論文「OVGGT: O(1) Constant-Cost Streaming Visual Geometry Transformer」。"
     },
     {
         "id": 16,
@@ -92,7 +92,7 @@
         "category": "Activity",
         "date": "2026-08-26",
         "title_zh": "榮獲 ARIS 2026 最佳論文獎第二名",
-        "description_zh": "ASI² Lab 團隊以論文 \"WDR-MoE: Frequency-Aware Mixture-of-Experts for Fracture Detection in AI-Assisted Medical Imaging\" 於第 14 屆 International Conference on Advanced Robotics and Intelligent Systems（ARIS 2026）榮獲最佳論文獎第二名。"
+        "description_zh": "ASI² Lab 團隊以論文「WDR-MoE: Frequency-Aware Mixture-of-Experts for Fracture Detection in AI-Assisted Medical Imaging」於第 14 屆 International Conference on Advanced Robotics and Intelligent Systems（ARIS 2026）榮獲最佳論文獎第二名。"
     },
     {
         "id": 1,
@@ -154,12 +154,12 @@
             "/images/news/NCHU2025_1.jpg",
             "/images/news/NCHU2025_2.jpg"
         ],
-        "title": "1st Place at NCHU Capstone Competition",
-        "description": "ASI² Lab team wins 1st Place and an NT$200,000 prize at the NCHU Capstone Competition for AI Empowerment and Robotics Applications in Manufacturing.",
+        "title": "First Prize at the NCHU Capstone Competition",
+        "description": "ASI² Lab team wins First Prize and an NT$200,000 prize at the NCHU Capstone Competition for AI Empowerment and Robotics Applications in Manufacturing.",
         "category": "Activity",
         "date": "2025-11-22",
-        "title_zh": "榮獲中興大學專題競賽第一名",
-        "description_zh": "ASI² Lab 團隊於中興大學 AI賦能與機器人於智慧製造應用專題實作競賽奪得第一名，並獲得新台幣 20 萬元獎金。"
+        "title_zh": "榮獲國立中興大學專題實作競賽第一名",
+        "description_zh": "ASI² Lab 團隊在國立中興大學 AI賦能與機器人於智慧製造應用專題實作競賽中榮獲第一名，並獲得新臺幣 20 萬元獎金。"
     },
     {
         "id": 7,
@@ -180,8 +180,8 @@
             "/images/news/InnoServe2025_1.jpg",
             "/images/news/InnoServe2025_2.jpg"
         ],
-        "title": "3rd Place at InnoServe Awards",
-        "description": "ASI² Lab team secures 3rd Place in the Industry-Academia Collaboration category at the International ICT Innovative Services Awards.",
+        "title": "Third Prize at the InnoServe Awards",
+        "description": "ASI² Lab team wins Third Prize in the Industry-Academia Collaboration category at the International ICT Innovative Services Awards.",
         "category": "Activity",
         "date": "2025-11-01",
         "title_zh": "榮獲資訊應用服務創新競賽第三名",

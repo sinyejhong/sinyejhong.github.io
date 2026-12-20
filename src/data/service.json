@@ -130,13 +130,15 @@
             "category": "conference",
             "role": "Reviewer",
             "role_zh": "審稿人",
-            "venue": "International Conference on Automation Technology (Automation)"
+            "venue": "International Conference on Automation Technology (Automation)",
+            "venue_zh": "自動化科技國際研討會（Automation）"
         },
         {
             "category": "conference",
             "role": "Reviewer",
             "role_zh": "審稿人",
-            "venue": "International Automatic Control Conference (CACS)"
+            "venue": "International Automatic Control Conference (CACS)",
+            "venue_zh": "國際自動控制研討會（CACS）"
         },
         {
             "category": "conference",
@@ -307,7 +309,8 @@
             "role": "Special Session Chair",
             "role_zh": "特別議程主持人",
             "session": "Smart System and Its Applications",
-            "venue": "International Conference on Automation Technology (Automation)"
+            "venue": "International Conference on Automation Technology (Automation)",
+            "venue_zh": "自動化科技國際研討會（Automation）"
         },
         {
             "category": "conference",
@@ -315,7 +318,8 @@
             "role": "Session Chair",
             "role_zh": "議程主持人",
             "session": "Advanced Automation Technologies and Applications",
-            "venue": "International Conference on Automation Technology (Automation)"
+            "venue": "International Conference on Automation Technology (Automation)",
+            "venue_zh": "自動化科技國際研討會（Automation）"
         },
         {
             "category": "conference",
@@ -331,7 +335,8 @@
             "role": "Special Session Chair",
             "role_zh": "特別議程主持人",
             "session": "Smart System and Its Applications",
-            "venue": "International Automatic Control Conference (CACS)"
+            "venue": "International Automatic Control Conference (CACS)",
+            "venue_zh": "國際自動控制研討會（CACS）"
         },
         {
             "category": "conference",
@@ -364,7 +369,9 @@
             "role": "Session Chair",
             "role_zh": "議程主持人",
             "session": "Best Paper Award Contest",
-            "venue": "Information Technology and Applications Conference (ITAC)"
+            "session_zh": "最佳論文獎競賽",
+            "venue": "Information Technology and Applications Conference (ITAC)",
+            "venue_zh": "資訊科技應用國際學術研討會（ITAC）"
         },
         {
             "category": "conference",
@@ -372,7 +379,8 @@
             "role": "Special Session Chair",
             "role_zh": "特別議程主持人",
             "session": "Intelligent System and Its Application",
-            "venue": "International Conference on Automation Technology (Automation)"
+            "venue": "International Conference on Automation Technology (Automation)",
+            "venue_zh": "自動化科技國際研討會（Automation）"
         },
         {
             "category": "conference",
@@ -388,7 +396,8 @@
             "role": "Special Session Chair",
             "role_zh": "特別議程主持人",
             "session": "Intelligent System and Its Application",
-            "venue": "International Conference on Automation Technology (Automation)"
+            "venue": "International Conference on Automation Technology (Automation)",
+            "venue_zh": "自動化科技國際研討會（Automation）"
         },
         {
             "category": "conference",
@@ -402,7 +411,7 @@
             "category": "conference",
             "date": "2021",
             "role": "Public Announcement Chair",
-            "role_zh": "公開宣傳主持人",
+            "role_zh": "公開宣傳主席",
             "venue": "IET International Conference on Engineering Technologies and Applications (ICETA)",
             "note": "Best Service Award",
             "note_zh": "最佳服務獎"
@@ -442,6 +451,7 @@
             "date": "2025",
             "title": "Building Research Capacity during R&D Substitute Service: Strategies for Early Career Preparation",
             "org": "Tech Nice (科技島)",
+            "org_zh": "科技島",
             "url": "https://www.technice.com.tw/work-place/rd_alternativer_service/164449/"
         },
         {
@@ -449,21 +459,21 @@
             "date": "2025",
             "title": "The Evolution Path and Future Challenges of Autonomous Driving Technology",
             "org": "Dept. of Electrical Engineering, National Ilan University (NIU)",
-            "org_zh": "國立宜蘭大學 (NIU) 電機工程系"
+            "org_zh": "國立宜蘭大學 (NIU) 電機工程學系"
         },
         {
             "category": "talks",
             "date": "2024",
             "title": "Practical Experience Sharing on Key Technologies for Autonomous Vehicles",
             "org": "Dept. of Electrical Engineering, National Ilan University (NIU)",
-            "org_zh": "國立宜蘭大學 (NIU) 電機工程系"
+            "org_zh": "國立宜蘭大學 (NIU) 電機工程學系"
         },
         {
             "category": "talks",
             "date": "2023",
             "title": "Efficient Project Thinking Under AI Innovation Technology",
             "org": "Dept. of Electrical Engineering, National Ilan University (NIU)",
-            "org_zh": "國立宜蘭大學 (NIU) 電機工程系"
+            "org_zh": "國立宜蘭大學 (NIU) 電機工程學系"
         },
         {
             "category": "talks",
