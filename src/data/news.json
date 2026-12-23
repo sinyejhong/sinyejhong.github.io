@@ -300,12 +300,11 @@
         }
     },
     {
-        "text": "ASI² Lab team wins Third Prize in the Electronics category, Honorable Mention in the Information & Communication category, and the Grand Prize of the IEEE Special Award at the National Electronic Design Creative Competition (全國電子設計創意競賽)",
+        "text": "ASI² Lab team wins Third Prize in the Electronics category, Honorable Mention in the Information & Communication category, and the IEEE Special Award at the National Electronic Design Creative Competition (全國電子設計創意競賽)",
         "date": "2026-03-28",
         "highlights": [
             "Third Prize",
             "Honorable Mention",
-            "Grand Prize",
             "IEEE Special Award"
         ],
         "images": [
@@ -321,11 +320,10 @@
         "emphasis": [
             "ASI² Lab team"
         ],
-        "text_zh": "ASI² Lab 團隊在全國電子設計創意競賽中，於電子類榮獲第三名、資訊通訊類榮獲佳作，並榮獲 IEEE 特別獎（大獎）",
+        "text_zh": "ASI² Lab 團隊在全國電子設計創意競賽中，於電子類榮獲第三名、資通類榮獲佳作，並榮獲 IEEE 特別獎",
         "highlights_zh": [
             "第三名",
             "佳作",
-            "大獎",
             "IEEE 特別獎"
         ],
         "emphasis_zh": [
@@ -370,11 +368,12 @@
         }
     },
     {
-        "text": "ASI² Lab team wins First Prize and an NT$200,000 prize at the NCHU Capstone Competition for AI Empowerment and Robotics Applications in Manufacturing (AI賦能與機器人於智慧製造應用專題實作競賽)",
+        "text": "ASI² Lab team wins First Prize and NT$200,000 in the Graduate Student category at the NCHU Capstone Competition for AI Empowerment and Robotics Applications in Intelligent Manufacturing (AI賦能與機器人於智慧製造應用專題實作競賽)",
         "date": "2025-11-22",
         "highlights": [
             "First Prize",
-            "NT$200,000"
+            "NT$200,000",
+            "Graduate Student category"
         ],
         "images": [
             "/images/news/NCHU2025_1.jpg",
@@ -387,10 +386,11 @@
         "emphasis": [
             "ASI² Lab team"
         ],
-        "text_zh": "ASI² Lab 團隊在國立中興大學 AI賦能與機器人於智慧製造應用專題實作競賽中榮獲第一名，並獲得新臺幣 20 萬元獎金",
+        "text_zh": "ASI² Lab 團隊在國立中興大學 AI賦能與機器人於智慧製造應用專題實作競賽中，於研究生組榮獲第一名，並獲得新台幣 20 萬元獎金",
         "highlights_zh": [
+            "研究生組",
             "第一名",
-            "新臺幣 20 萬元"
+            "新台幣 20 萬元"
         ],
         "emphasis_zh": [
             "ASI² Lab 團隊"
@@ -462,7 +462,7 @@
         "date": "2025-11-01",
         "highlights": [
             "Third Prize",
-            "Industry-Academia Collaboration"
+            "Industry-Academia Collaboration category"
         ],
         "images": [
             "/images/news/InnoServe2025_1.jpg",
@@ -478,7 +478,7 @@
         "text_zh": "ASI² Lab 團隊在資訊應用服務創新競賽的產學合作組榮獲第三名",
         "highlights_zh": [
             "第三名",
-            "產學合作"
+            "產學合作組"
         ],
         "emphasis_zh": [
             "ASI² Lab 團隊"

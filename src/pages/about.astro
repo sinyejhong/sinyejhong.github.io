@@ -80,11 +80,12 @@ const [education, experience] = (["education", "experience"] as const).map((list
 );
 
 // Professional Activities: the lists are in src/data/service.json. `category`
-// picks an entry's tab; within a tab entries keep their order in the file
-// (newest first). A field shows in both languages unless its _zh twin gives the
-// Chinese; the punctuation between fields is written in the templates below.
-// A tabbed list shows its first tab on load; #reviewer-<tab> and #pa-<tab> open
-// the others (script at the end).
+// picks an entry's tab; within a tab entries keep their order in the file (the
+// activities newest first; the reviewer's journals by JCR rank). A field shows
+// in both languages unless its _zh twin gives the Chinese; the punctuation
+// between fields is written in the templates below. A tabbed list shows its
+// first tab on load; #reviewer-<tab> and #pa-<tab> open the others (script at
+// the end).
 interface ReviewerEntry {
     category: string;
     role: string;
@@ -185,7 +186,8 @@ const linkTitle = "group-hover:text-rose-600 group-hover:underline decoration-ro
 const linkIcon =
     "w-4 h-4 text-gray-400 group-hover:text-rose-500 transition-colors inline-block align-text-bottom mx-1";
 
-// Personal honors: every award except student merit, newest year first.
+// Honors: every award except student merit, the lab's own ("lab": true, tagged)
+// included, newest year first.
 // c: category colour (a row's left edge; its tab's icon when not chosen)
 const sortedAwards = [...awards]
     .filter((a) => a.category !== "student_merit")
@@ -386,7 +388,7 @@ const jsonLd = {
                     <Hl year>2026</Hl>.
                 </p>
                 <p class="indent-8" data-lang-zh>
-                    Dr. Jhong 已發表<Hl>逾 15 篇頂尖 SCI 期刊論文</Hl>，包括
+                    Dr. Jhong 已發表<Hl>逾 15 篇頂尖 SCI 期刊論文</Hl>，期刊包括
                     <span class="italic">IEEE Trans. Consumer Electronics</span>、<span class="italic">IEEE Trans. Instrumentation and Measurement</span>
                     與
                     <span class="italic">ACM Trans. Multimedia Computing, Communications, and Applications</span>；發表於
@@ -395,14 +397,14 @@ const jsonLd = {
                 </p>
                 <p class="indent-8" data-lang-en>
                     Beyond publications, Dr. Jhong has guided his research team
-                    to <Hl>over 30 national competition awards</Hl>. In
-                    <Hl year>2025</Hl>–<Hl year>2026</Hl>, these included
+                    to <Hl>over 30 national competition awards</Hl>. Those won
+                    in <Hl year>2025</Hl>–<Hl year>2026</Hl> include
                     <Hl>First Prize</Hl>, <Hl>Second Prize</Hl>, and a
                     <Hl>Special Award Honorable Mention</Hl> at the Intelligent
                     Innovation and Interdisciplinary Creation Contest;
                     <Hl>First Prize</Hl> at the NCHU Capstone Competition for AI
-                    Empowerment and Robotics Applications in Manufacturing;
-                    <Hl>Second Prize</Hl> at the National College
+                    Empowerment and Robotics Applications in Intelligent
+                    Manufacturing; <Hl>Second Prize</Hl> at the National College
                     Industry-Academia Innovation Competition;
                     <Hl>Third Prize</Hl>, <Hl>Honorable Mention</Hl>, and the
                     <Hl>IEEE Special Award</Hl> at the National Electronic Design
@@ -410,17 +412,17 @@ const jsonLd = {
                     International ICT Innovative Services Awards; and
                     <Hl>Honorable Mention</Hl> at the Macronix Golden Silicon
                     Awards. He has
-                    participated in over 20 industry-academic and NSTC projects,
-                    holding
+                    participated in over 20 industry-academia and NSTC projects
+                    and holds
                     <Hl>5 U.S. patents, 10 Taiwan patents, and 1 China patent</Hl>.
-                    In academic service, he is a <Hl>Director</Hl> of the IET
-                    Taipei Local Network (since <Hl year>2026</Hl>), and he has
+                    In academic service, he has been a <Hl>Director</Hl> of the
+                    IET Taipei Local Network since <Hl year>2026</Hl> and has
                     served as an <Hl>Associate Editor</Hl> for IEEE SMC 2026 and
-                    a <Hl>Special Session Chair</Hl> for conferences including
-                    ARIS, CACS, Automation, and ICCE-TW.
+                    as a <Hl>Special Session Chair</Hl> for conferences
+                    including ARIS, CACS, Automation, and ICCE-TW.
                 </p>
                 <p class="indent-8" data-lang-zh>
-                    除了論文發表外，Dr. Jhong 亦指導研究團隊獲得<Hl>逾 30 項全國性競賽獎項</Hl>，其中 <Hl year>2025</Hl>–<Hl year>2026</Hl> 年間所獲獎項包括全國大專校院智慧創新暨跨域整合創作競賽<Hl>第一名</Hl>及<Hl>第二名</Hl>與<Hl>特別獎佳作</Hl>、國立中興大學 AI賦能與機器人於智慧製造應用專題實作競賽<Hl>第一名</Hl>、全國大專院校產學創新實作競賽<Hl>第二名</Hl>、全國電子設計創意競賽<Hl>第三名</Hl>及<Hl>佳作</Hl>與 <Hl>IEEE 特別獎</Hl>、資訊應用服務創新競賽<Hl>第三名</Hl>、以及旺宏金矽獎<Hl>優勝獎</Hl>。Dr. Jhong 曾參與逾 20 項產學與國科會計畫，持有
+                    除了論文發表外，Dr. Jhong 亦指導研究團隊獲得<Hl>逾 30 項全國性競賽獎項</Hl>，其中 <Hl year>2025</Hl>–<Hl year>2026</Hl> 年間所獲獎項包括全國大專校院智慧創新暨跨域整合創作競賽<Hl>第一名</Hl>及<Hl>第二名</Hl>與<Hl>特別獎佳作</Hl>、國立中興大學 AI賦能與機器人於智慧製造應用專題實作競賽<Hl>第一名</Hl>、全國大專院校產學創新實作競賽<Hl>第二名</Hl>、全國電子設計創意競賽<Hl>第三名</Hl>及<Hl>佳作</Hl>與 <Hl>IEEE 特別獎</Hl>、資訊應用服務創新競賽<Hl>第三名</Hl>、以及旺宏金矽獎<Hl>優勝獎</Hl>。Dr. Jhong 曾參與逾 20 項產學與國科會計畫，並持有
                     <Hl>5 項美國專利、10 項臺灣專利與 1 項中國專利</Hl>。在學術服務方面，自 <Hl year>2026</Hl> 年起擔任 IET Taipei Local Network <Hl>理事</Hl>，並曾任 IEEE SMC 2026 <Hl>副主編</Hl>，亦曾於
                     ARIS、CACS、Automation、ICCE-TW 等會議擔任<Hl>特別議程主持人</Hl>。
                 </p>
@@ -599,14 +601,14 @@ const jsonLd = {
     <section id="honors" class="section-padding bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader
-                title="Personal Honors & Awards"
-                titleZh="個人榮譽與獎項"
+                title="Honors & Awards"
+                titleZh="榮譽與獎項"
             />
 
             <LangBlock as="p" class="text-gray-text text-center mb-6 -mt-4">
                 <Fragment slot="en"
-                    >This list includes Dr. Jhong's personal honors and recognitions
-                    received by ASI² Lab.
+                    >This list includes Dr. Jhong's personal honors as well as
+                    recognitions received by ASI² Lab.
                     <br class="hidden sm:block" />
                     Lab team and student awards, with certificates, are also
                     listed on <a

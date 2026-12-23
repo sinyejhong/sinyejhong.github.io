@@ -6,19 +6,17 @@
         "event": "National Taiwan University of Science and Technology",
         "event_zh": "國立臺灣科技大學",
         "year": 2026,
-        "category": "merit",
-        "description": "University grant for young faculty with outstanding research performance and potential",
-        "description_zh": "獎助研究表現優異且具潛力的年輕教師"
+        "category": "merit"
     },
     {
         "id": 122,
         "title": "Claude Team Plan for Scientists (25 Seats, One Year)",
-        "title_zh": "Claude Team plan for scientists 席位補助（一年期 25 席）",
+        "title_zh": "Claude Team Plan for Scientists 席位補助（一年期 25 席）",
         "event": "Anthropic",
         "year": 2026,
         "category": "merit",
-        "description": "One-year support of 25 Claude Team plan seats for the lab's AI-assisted research",
-        "description_zh": "取得一年期共 25 個 Claude Team 方案席位補助，支持實驗室的 AI 輔助研究",
+        "description": "Support for the lab's AI-assisted research",
+        "description_zh": "支持實驗室的 AI 輔助研究",
         "lab": true
     },
     {
@@ -27,9 +25,7 @@
         "title_zh": "最佳博士論文獎",
         "event": "IEEE Tainan Section",
         "year": 2025,
-        "category": "merit",
-        "description": "Recognition for doctoral research excellence",
-        "description_zh": "博士論文獎項"
+        "category": "merit"
     },
     {
         "id": 2,
@@ -37,9 +33,7 @@
         "title_zh": "博士論文優等獎",
         "event": "IET Taipei Local Network",
         "year": 2025,
-        "category": "merit",
-        "description": "Recognition for doctoral research excellence",
-        "description_zh": "博士論文獎項"
+        "category": "merit"
     },
     {
         "id": 3,
@@ -48,9 +42,7 @@
         "event": "Taiwan Consumer Electronics Society (中華民國消費電子學會)",
         "event_zh": "中華民國消費電子學會",
         "year": 2025,
-        "category": "merit",
-        "description": "Recognition for doctoral research excellence",
-        "description_zh": "博士論文獎項"
+        "category": "merit"
     },
     {
         "id": 4,
@@ -59,9 +51,7 @@
         "event": "Taiwan Association of Systems Science and Engineering (中華民國系統學會)",
         "event_zh": "中華民國系統學會",
         "year": 2025,
-        "category": "merit",
-        "description": "Recognition for doctoral research excellence",
-        "description_zh": "博士論文獎項"
+        "category": "merit"
     },
     {
         "id": 5,
@@ -70,9 +60,7 @@
         "event": "National Science and Technology Council (國科會千里馬計畫)",
         "event_zh": "國科會千里馬計畫",
         "year": 2024,
-        "category": "merit",
-        "description": "Fellowship for international research collaboration",
-        "description_zh": "補助研究生赴海外從事國際研究合作"
+        "category": "merit"
     },
     {
         "id": 104,
@@ -81,9 +69,7 @@
         "event": "Ministry of the Interior, Taiwan (中華民國內政部)",
         "event_zh": "中華民國內政部",
         "year": 2024,
-        "category": "merit",
-        "description": "Recognition for excellence in R&D substitute service",
-        "description_zh": "研發替代役表現獎項"
+        "category": "merit"
     },
     {
         "id": 6,
@@ -91,9 +77,7 @@
         "title_zh": "最佳服務獎",
         "event": "IET International Conference on Engineering Technologies and Applications (ICETA)",
         "year": 2021,
-        "category": "merit",
-        "description": "Recognition for conference service",
-        "description_zh": "研討會服務獎項"
+        "category": "merit"
     },
     {
         "id": 7,
@@ -102,9 +86,7 @@
         "event": "Dept. of Engineering Science, National Cheng Kung University",
         "event_zh": "國立成功大學工程科學系",
         "year": 2020,
-        "category": "merit",
-        "description": "Scholarship for competition achievement",
-        "description_zh": "競賽成績獎學金"
+        "category": "merit"
     },
     {
         "id": 8,
@@ -113,9 +95,7 @@
         "event": "National Taipei University of Technology",
         "event_zh": "國立臺北科技大學",
         "year": 2019,
-        "category": "merit",
-        "description": "Scholarship for research excellence",
-        "description_zh": "研究表現獎學金"
+        "category": "merit"
     },
     {
         "id": 105,
@@ -124,9 +104,7 @@
         "event": "National Taipei University of Technology",
         "event_zh": "國立臺北科技大學",
         "year": 2019,
-        "category": "merit",
-        "description": "Scholarship for competition achievement",
-        "description_zh": "競賽成績獎學金"
+        "category": "merit"
     },
     {
         "id": 9,
@@ -135,9 +113,7 @@
         "event": "National Taipei University of Technology",
         "event_zh": "國立臺北科技大學",
         "year": 2018,
-        "category": "merit",
-        "description": "Scholarship for competition achievement",
-        "description_zh": "競賽成績獎學金"
+        "category": "merit"
     },
     {
         "id": 106,
@@ -146,9 +122,7 @@
         "event": "Chinese Culture University",
         "event_zh": "中國文化大學",
         "year": 2017,
-        "category": "merit",
-        "description": "Scholarship for academic excellence",
-        "description_zh": "學業成績獎學金"
+        "category": "merit"
     },
     {
         "id": 107,
@@ -157,9 +131,7 @@
         "event": "Chinese Culture University",
         "event_zh": "中國文化大學",
         "year": 2017,
-        "category": "merit",
-        "description": "Scholarship for competition achievement",
-        "description_zh": "競賽成績獎學金"
+        "category": "merit"
     },
     {
         "id": 108,
@@ -168,9 +140,7 @@
         "event": "Chinese Culture University",
         "event_zh": "中國文化大學",
         "year": 2016,
-        "category": "merit",
-        "description": "Scholarship for academic excellence",
-        "description_zh": "學業成績獎學金"
+        "category": "merit"
     },
     {
         "id": 10,
@@ -179,9 +149,7 @@
         "event": "Chinese Culture University",
         "event_zh": "中國文化大學",
         "year": 2016,
-        "category": "merit",
-        "description": "Scholarship for competition achievement",
-        "description_zh": "競賽成績獎學金"
+        "category": "merit"
     },
     {
         "id": 11,
@@ -190,9 +158,7 @@
         "event": "Chinese Culture University",
         "event_zh": "中國文化大學",
         "year": 2015,
-        "category": "merit",
-        "description": "Scholarship for academic excellence",
-        "description_zh": "學業成績獎學金"
+        "category": "merit"
     },
     {
         "id": 117,
@@ -202,8 +168,8 @@
         "event_zh": "自動化科技國際研討會（Automation）",
         "year": 2026,
         "category": "paper",
-        "description": "Third place for paper contribution",
-        "description_zh": "論文貢獻第三名",
+        "description": "\"Ev-MEFormer: Evidential Uncertainty-Aware Multimodal 3D Object Detection for Robust Mobile Robot Perception\"",
+        "description_zh": "「Ev-MEFormer: Evidential Uncertainty-Aware Multimodal 3D Object Detection for Robust Mobile Robot Perception」",
         "images": [
             "/images/news/Automation2026_Best_1.jpg"
         ]
@@ -216,8 +182,8 @@
         "event_zh": "自動化科技國際研討會（Automation）",
         "year": 2026,
         "category": "paper",
-        "description": "Second place for student paper contribution",
-        "description_zh": "學生論文貢獻第二名",
+        "description": "\"TiPTaP: A Modular Robot Manipulation System That Plans with Amodal Perception\"",
+        "description_zh": "「TiPTaP: A Modular Robot Manipulation System That Plans with Amodal Perception」",
         "images": [
             "/images/news/Automation2026_Student_1.jpg",
             "/images/news/Automation2026_1.jpg"
@@ -231,8 +197,8 @@
         "event_zh": "國際自動控制研討會（CACS）",
         "year": 2026,
         "category": "paper",
-        "description": "Paper presentation award",
-        "description_zh": "會議論文報告獎項",
+        "description": "\"Temporal State-Space Detector for RGB-Event Object Detection in Driving Scenarios\"",
+        "description_zh": "「Temporal State-Space Detector for RGB-Event Object Detection in Driving Scenarios」",
         "images": [
             "/images/news/CACS2026_best_presentation.jpg"
         ]
@@ -244,8 +210,8 @@
         "event": "International Conference on Advanced Robotics and Intelligent Systems (ARIS)",
         "year": 2026,
         "category": "paper",
-        "description": "Second place for paper contribution",
-        "description_zh": "論文貢獻第二名",
+        "description": "\"WDR-MoE: Frequency-Aware Mixture-of-Experts for Fracture Detection in AI-Assisted Medical Imaging\"",
+        "description_zh": "「WDR-MoE: Frequency-Aware Mixture-of-Experts for Fracture Detection in AI-Assisted Medical Imaging」",
         "images": [
             "/images/news/ARIS2026_award_2.jpg",
             "/images/news/ARIS2026_award_1.jpg"
@@ -259,8 +225,8 @@
         "event_zh": "資訊科技應用國際學術研討會（ITAC）",
         "year": 2026,
         "category": "paper",
-        "description": "Paper contribution in industrial AI",
-        "description_zh": "工業 AI 領域論文貢獻",
+        "description": "Paper on scalp condition classification",
+        "description_zh": "「FreGate：結合頻域分解與自適應門控之 Mamba-Transformer 網路於頭皮病徵分類研究」",
         "images": [
             "/images/news/2026ITAC_best_paper.jpg",
             "/images/news/ITAC2026.jpg"
@@ -288,8 +254,8 @@
         "event_zh": "自動化科技國際研討會（Automation）",
         "year": 2025,
         "category": "paper",
-        "description": "First place for student paper contribution",
-        "description_zh": "學生論文貢獻第一名",
+        "description": "\"Embodied Multi-Agent Planning with LLMs: A Best-of-N Strategy for Efficient Cooperation\"",
+        "description_zh": "「Embodied Multi-Agent Planning with LLMs: A Best-of-N Strategy for Efficient Cooperation」",
         "images": [
             "/images/news/Automation2025_Student_1.jpg"
         ]
@@ -302,8 +268,8 @@
         "event_zh": "自動化科技國際研討會（Automation）",
         "year": 2025,
         "category": "paper",
-        "description": "Second place for paper contribution",
-        "description_zh": "論文貢獻第二名",
+        "description": "\"Adaptive Token Fusion Transformer for Multi-Modal Object Detection with RGB and Event Data\"",
+        "description_zh": "「Adaptive Token Fusion Transformer for Multi-Modal Object Detection with RGB and Event Data」",
         "images": [
             "/images/news/Automation2025_Best_1.jpg"
         ]
@@ -316,8 +282,8 @@
         "event_zh": "國際自動控制研討會（CACS）",
         "year": 2025,
         "category": "paper",
-        "description": "Second place for paper contribution",
-        "description_zh": "論文貢獻第二名",
+        "description": "\"Enhancing Camera-4D mmRadar Fusion with Voxelized Modulation and Deformable Cross-Attention\"",
+        "description_zh": "「Enhancing Camera-4D mmRadar Fusion with Voxelized Modulation and Deformable Cross-Attention」",
         "images": [
             "/images/news/CACS2025_2.jpg",
             "/images/news/CACS2025_1.jpg"
@@ -330,8 +296,8 @@
         "event": "International Conference on Advanced Robotics and Intelligent Systems (ARIS)",
         "year": 2025,
         "category": "paper",
-        "description": "Honorable mention for paper contribution",
-        "description_zh": "論文貢獻佳作",
+        "description": "\"VSTFusion-VO: Monocular Visual Odometry with Video Swin Transformer Multimodal Fusion\"",
+        "description_zh": "「VSTFusion-VO: Monocular Visual Odometry with Video Swin Transformer Multimodal Fusion」",
         "images": [
             "/images/news/ARIS2025_1.jpg"
         ]
@@ -343,8 +309,8 @@
         "event": "IEEE International Conference on Advanced Visual and Signal-Based Systems (AVSS)",
         "year": 2025,
         "category": "paper",
-        "description": "Oral presentation award",
-        "description_zh": "口頭報告獎項",
+        "description": "\"ScalpAIoT: An Edge-Cloud Collaborative System for Scalp Health Inspection and Management\"",
+        "description_zh": "「ScalpAIoT: An Edge-Cloud Collaborative System for Scalp Health Inspection and Management」",
         "images": [
             "/images/news/AVSS2025_1.jpg"
         ]
@@ -355,9 +321,7 @@
         "title_zh": "最佳報告論文獎—佳作",
         "event": "International Conference on Advanced Robotics and Intelligent Systems (ARIS)",
         "year": 2024,
-        "category": "paper",
-        "description": "Recognition for outstanding presentation",
-        "description_zh": "論文報告佳作獎"
+        "category": "paper"
     },
     {
         "id": 17,
@@ -366,9 +330,7 @@
         "event": "International Automatic Control Conference (CACS) [國際自動控制研討會]",
         "event_zh": "國際自動控制研討會（CACS）",
         "year": 2023,
-        "category": "paper",
-        "description": "Recognition for outstanding paper contribution",
-        "description_zh": "論文貢獻佳作獎"
+        "category": "paper"
     },
     {
         "id": 18,
@@ -376,9 +338,7 @@
         "title_zh": "最佳論文獎—佳作",
         "event": "International Conference on Advanced Robotics and Intelligent Systems (ARIS)",
         "year": 2023,
-        "category": "paper",
-        "description": "Recognition for outstanding paper contribution",
-        "description_zh": "論文貢獻佳作獎"
+        "category": "paper"
     },
     {
         "id": 19,
@@ -387,9 +347,7 @@
         "event": "International Automatic Control Conference (CACS) [國際自動控制研討會]",
         "event_zh": "國際自動控制研討會（CACS）",
         "year": 2022,
-        "category": "paper",
-        "description": "Recognition for outstanding paper contribution",
-        "description_zh": "論文貢獻佳作獎"
+        "category": "paper"
     },
     {
         "id": 20,
@@ -397,9 +355,7 @@
         "title_zh": "最佳論文獎—佳作",
         "event": "International Conference on Advanced Robotics and Intelligent Systems (ARIS)",
         "year": 2020,
-        "category": "paper",
-        "description": "Recognition for outstanding paper contribution",
-        "description_zh": "論文貢獻佳作獎"
+        "category": "paper"
     },
     {
         "id": 21,
@@ -408,9 +364,7 @@
         "event": "Cyberspace Conference (網際空間研討會)",
         "event_zh": "網際空間研討會",
         "year": 2020,
-        "category": "paper",
-        "description": "Recognition for best paper",
-        "description_zh": "最佳論文首獎"
+        "category": "paper"
     },
     {
         "id": 22,
@@ -419,9 +373,7 @@
         "event": "Cyberspace Conference (網際空間研討會)",
         "event_zh": "網際空間研討會",
         "year": 2019,
-        "category": "paper",
-        "description": "Recognition for best paper",
-        "description_zh": "最佳論文首獎"
+        "category": "paper"
     },
     {
         "id": 23,
@@ -430,9 +382,7 @@
         "event": "Cyberspace Conference (網際空間研討會)",
         "event_zh": "網際空間研討會",
         "year": 2018,
-        "category": "paper",
-        "description": "Recognition for best paper",
-        "description_zh": "最佳論文首獎"
+        "category": "paper"
     },
     {
         "id": 119,
@@ -442,8 +392,8 @@
         "event_zh": "全國大專校院智慧創新暨跨域整合創作競賽",
         "year": 2026,
         "category": "competition",
-        "description": "First place in the Digital Computing Technologies and Innovation Applications category of the intelligent innovation and interdisciplinary creation contest",
-        "description_zh": "智慧創新暨跨域整合創作競賽數位運算科技與創新應用組第一名",
+        "description": "First Prize in the Digital Computing Technologies and Innovation Applications category",
+        "description_zh": "數位運算科技與創新應用組第一名",
         "images": [
             "/images/news/NIICC2026_first_3.jpg",
             "/images/news/NIICC2026_first_1.jpg",
@@ -458,7 +408,7 @@
         "event_zh": "全國大專校院智慧創新暨跨域整合創作競賽",
         "year": 2026,
         "category": "competition",
-        "description": "Second place in the Intelligent Robots category and honorable mention in the Robot Composite Perception System Special Award",
+        "description": "Second Prize in the Intelligent Robots category and Honorable Mention in the Robot Composite Perception System Special Award",
         "description_zh": "智慧機器科技組第二名，並獲機器人複合感知系統特別獎佳作",
         "images": [
             "/images/news/NIICC2026_second_4.jpg",
@@ -476,8 +426,8 @@
         "event_zh": "全國大專院校產學創新實作競賽",
         "year": 2026,
         "category": "competition",
-        "description": "Second place in the Artificial Intelligence and Its Applications category of the industry-academia innovation competition",
-        "description_zh": "產學創新實作競賽人工智慧及其應用組第二名",
+        "description": "Second Prize in the Artificial Intelligence and Its Applications category",
+        "description_zh": "人工智慧及其應用組第二名",
         "images": [
             "/images/news/NCIAIC2026_3.jpg",
             "/images/news/NCIAIC2026_1.jpg",
@@ -492,22 +442,22 @@
         "event_zh": "旺宏金矽獎半導體設計與應用大賽",
         "year": 2026,
         "category": "competition",
-        "description": "Honorable Mention in the Application category of the semiconductor design and application competition",
-        "description_zh": "半導體設計與應用大賽應用組優勝獎",
+        "description": "Honorable Mention in the Application category",
+        "description_zh": "應用組優勝獎",
         "images": [
             "/images/news/GoldenSilicon2026_honorable.jpg"
         ]
     },
     {
         "id": 110,
-        "title": "Third Prize, Honorable Mention & IEEE Special Award (Grand Prize)",
-        "title_zh": "第三名、佳作暨 IEEE 特別獎（大獎）",
+        "title": "Third Prize, Honorable Mention & IEEE Special Award",
+        "title_zh": "第三名、佳作暨 IEEE 特別獎",
         "event": "National Electronic Design Creative Competition (全國電子設計創意競賽)",
         "event_zh": "全國電子設計創意競賽",
         "year": 2026,
         "category": "competition",
-        "description": "Third place (Electronics), honorable mention (Information & Communication), and grand prize of the IEEE Special Award",
-        "description_zh": "電子類第三名、資訊通訊類佳作，並獲 IEEE 特別獎（大獎）",
+        "description": "Third Prize in the Electronics category, Honorable Mention in the Information & Communication category, and the IEEE Special Award",
+        "description_zh": "電子類第三名、資通類佳作，並獲 IEEE 特別獎",
         "images": [
             "/images/news/NECDE2026_third.jpg",
             "/images/news/NECDE2026_honorable.jpg",
@@ -519,12 +469,12 @@
         "id": 100,
         "title": "First Prize",
         "title_zh": "第一名",
-        "event": "NCHU Capstone Competition for AI Empowerment and Robotics Applications in Manufacturing (AI賦能與機器人於智慧製造應用專題實作競賽)",
+        "event": "NCHU Capstone Competition for AI Empowerment and Robotics Applications in Intelligent Manufacturing (AI賦能與機器人於智慧製造應用專題實作競賽)",
         "event_zh": "國立中興大學 AI賦能與機器人於智慧製造應用專題實作競賽",
         "year": 2025,
         "category": "competition",
-        "description": "First place in smart manufacturing capstone competition",
-        "description_zh": "智慧製造應用專題實作競賽第一名",
+        "description": "First Prize in the Graduate Student category",
+        "description_zh": "研究生組第一名",
         "images": [
             "/images/news/NCHU2025_2.jpg",
             "/images/news/NCHU2025_1.jpg"
@@ -538,8 +488,8 @@
         "event_zh": "資訊應用服務創新競賽",
         "year": 2025,
         "category": "competition",
-        "description": "Third place in international ICT innovation competition",
-        "description_zh": "資訊應用服務創新競賽第三名",
+        "description": "Third Prize in the Industry-Academia Collaboration category",
+        "description_zh": "產學合作組第三名",
         "images": [
             "/images/news/InnoServe2025_2.jpg",
             "/images/news/InnoServe2025_1.jpg"
@@ -547,14 +497,12 @@
     },
     {
         "id": 102,
-        "title": "Honorable Mention & IEEE Special Award",
-        "title_zh": "佳作暨 IEEE 特別獎",
+        "title": "Honorable Mention & IEEE Special Award (Honorable Mention)",
+        "title_zh": "佳作暨 IEEE 特別獎（佳作）",
         "event": "National Electronic Design Creative Competition (全國電子設計創意競賽)",
         "event_zh": "全國電子設計創意競賽",
         "year": 2025,
         "category": "competition",
-        "description": "Honorable mention and IEEE Special Award in the electronic design creative competition",
-        "description_zh": "電子設計創意競賽佳作及 IEEE 特別獎",
         "images": [
             "/images/awards/NECDE2025_honorable.jpg",
             "/images/awards/NECDE2025_IEEE.jpg"
@@ -567,9 +515,7 @@
         "event": "National Electronic Design Creative Competition (全國電子設計創意競賽)",
         "event_zh": "全國電子設計創意競賽",
         "year": 2024,
-        "category": "competition",
-        "description": "Recognition in electronics design competition",
-        "description_zh": "電子設計創意競賽佳作"
+        "category": "competition"
     },
     {
         "id": 25,
@@ -578,9 +524,7 @@
         "event": "National College Industry-Academia Innovation Competition (全國大專院校產學創新實作競賽)",
         "event_zh": "全國大專院校產學創新實作競賽",
         "year": 2023,
-        "category": "competition",
-        "description": "Recognition in industry-academia innovation competition",
-        "description_zh": "產學創新實作競賽佳作"
+        "category": "competition"
     },
     {
         "id": 26,
@@ -589,9 +533,7 @@
         "event": "National Electronic Design Creative Competition (全國電子設計創意競賽)",
         "event_zh": "全國電子設計創意競賽",
         "year": 2023,
-        "category": "competition",
-        "description": "Second place in electronics design competition",
-        "description_zh": "電子設計創意競賽第二名"
+        "category": "competition"
     },
     {
         "id": 27,
@@ -599,9 +541,7 @@
         "title_zh": "第二名暨人氣獎",
         "event": "Intel® DevCup x OpenVINO™ Toolkit Competition",
         "year": 2022,
-        "category": "competition",
-        "description": "Recognition in Intel AI competition",
-        "description_zh": "Intel AI 競賽第二名及人氣獎"
+        "category": "competition"
     },
     {
         "id": 28,
@@ -610,9 +550,7 @@
         "event": "National Electronic Design Creative Competition (全國電子設計創意競賽)",
         "event_zh": "全國電子設計創意競賽",
         "year": 2022,
-        "category": "competition",
-        "description": "Second place in electronics design competition",
-        "description_zh": "電子設計創意競賽第二名"
+        "category": "competition"
     },
     {
         "id": 29,
@@ -620,9 +558,7 @@
         "title_zh": "第三名暨人氣獎",
         "event": "Intel® DevCup x OpenVINO™ Toolkit Competition",
         "year": 2021,
-        "category": "competition",
-        "description": "Recognition in Intel AI competition",
-        "description_zh": "Intel AI 競賽第三名及人氣獎"
+        "category": "competition"
     },
     {
         "id": 30,
@@ -631,9 +567,7 @@
         "event": "National College Industry-Academia Innovation Competition (全國大專院校產學創新實作競賽)",
         "event_zh": "全國大專院校產學創新實作競賽",
         "year": 2021,
-        "category": "competition",
-        "description": "First place in industry-academia innovation competition",
-        "description_zh": "產學創新實作競賽第一名"
+        "category": "competition"
     },
     {
         "id": 31,
@@ -642,9 +576,7 @@
         "event": "Information Application Service Innovation Startup Selection (經濟部資訊應用服務創新創業新秀選拔)",
         "event_zh": "經濟部資訊應用服務創新創業新秀選拔",
         "year": 2021,
-        "category": "competition",
-        "description": "Recognition in MOEA startup competition",
-        "description_zh": "經濟部新創競賽銀獎"
+        "category": "competition"
     },
     {
         "id": 32,
@@ -653,9 +585,7 @@
         "event": "AI Industry Practical Talent Training Program (經濟部 AI 產業實戰應用人才淬煉計畫) [AIGO競賽]",
         "event_zh": "經濟部 AI 產業實戰應用人才淬煉計畫（AIGO競賽）",
         "year": 2021,
-        "category": "competition",
-        "description": "Recognition in AIGO AI competition",
-        "description_zh": "AIGO AI 競賽優等獎"
+        "category": "competition"
     },
     {
         "id": 33,
@@ -664,9 +594,7 @@
         "event": "National Quemoy University AI Innovation Application Competition (國立金門大學人工智慧創新應用競賽)",
         "event_zh": "國立金門大學人工智慧創新應用競賽",
         "year": 2021,
-        "category": "competition",
-        "description": "First place in AI innovation competition",
-        "description_zh": "AI 創新應用競賽金牌（第一名）"
+        "category": "competition"
     },
     {
         "id": 34,
@@ -675,9 +603,7 @@
         "event": "Autonomous Vehicle System Project Competition (自駕車系統專題競賽)",
         "event_zh": "自駕車系統專題競賽",
         "year": 2021,
-        "category": "competition",
-        "description": "First place in autonomous vehicle competition",
-        "description_zh": "自駕車系統專題競賽冠軍"
+        "category": "competition"
     },
     {
         "id": 35,
@@ -686,9 +612,7 @@
         "event": "National Electronic Design Creative Competition (全國電子設計創意競賽)",
         "event_zh": "全國電子設計創意競賽",
         "year": 2021,
-        "category": "competition",
-        "description": "Second place in electronics design competition",
-        "description_zh": "電子設計創意競賽第二名"
+        "category": "competition"
     },
     {
         "id": 36,
@@ -697,9 +621,7 @@
         "event": "National Electronic Design Creative Competition (全國電子設計創意競賽)",
         "event_zh": "全國電子設計創意競賽",
         "year": 2020,
-        "category": "competition",
-        "description": "Special recognition in electronics design competition",
-        "description_zh": "電子設計創意競賽特別獎"
+        "category": "competition"
     },
     {
         "id": 37,
@@ -708,9 +630,7 @@
         "event": "National Electronic Design Creative Competition (全國電子設計創意競賽)",
         "event_zh": "全國電子設計創意競賽",
         "year": 2019,
-        "category": "competition",
-        "description": "First place and IEEE special recognition",
-        "description_zh": "電子設計創意競賽第一名及 IEEE 特別獎"
+        "category": "competition"
     },
     {
         "id": 38,
@@ -719,9 +639,7 @@
         "event": "National College Industry-Academia Innovation Competition (全國大專院校產學創新實作競賽)",
         "event_zh": "全國大專院校產學創新實作競賽",
         "year": 2019,
-        "category": "competition",
-        "description": "First place in industry-academia innovation competition",
-        "description_zh": "產學創新實作競賽第一名"
+        "category": "competition"
     },
     {
         "id": 39,
@@ -730,9 +648,7 @@
         "event": "Hua Nan Financial Holdings Fintech Innovation Competition (華南金控 Fintech 金融科技創新競賽)",
         "event_zh": "華南金控 Fintech 金融科技創新競賽",
         "year": 2019,
-        "category": "competition",
-        "description": "Second place in fintech innovation competition",
-        "description_zh": "金融科技創新競賽銀牌（第二名）"
+        "category": "competition"
     },
     {
         "id": 40,
@@ -741,9 +657,7 @@
         "event": "Information Application Service Innovation Startup Selection (經濟部資訊應用服務創新創業新秀選拔)",
         "event_zh": "經濟部資訊應用服務創新創業新秀選拔",
         "year": 2019,
-        "category": "competition",
-        "description": "Recognition in MOEA startup competition",
-        "description_zh": "經濟部新創競賽銀獎及明日之星獎"
+        "category": "competition"
     },
     {
         "id": 41,
@@ -752,9 +666,7 @@
         "event": "Yun-Tai Youth Student Innovation & Entrepreneurship Invitational Competition (雲台青年學生創新創業邀請賽)",
         "event_zh": "雲台青年學生創新創業邀請賽",
         "year": 2019,
-        "category": "competition",
-        "description": "Third place in cross-strait innovation competition",
-        "description_zh": "兩岸青年創新創業邀請賽第三名"
+        "category": "competition"
     },
     {
         "id": 42,
@@ -763,9 +675,7 @@
         "event": "Smart Industry Information Application Competition (智慧產業資訊應用競賽)",
         "event_zh": "智慧產業資訊應用競賽",
         "year": 2019,
-        "category": "competition",
-        "description": "Recognition in smart industry competition",
-        "description_zh": "智慧產業資訊應用競賽佳作"
+        "category": "competition"
     },
     {
         "id": 43,
@@ -774,9 +684,7 @@
         "event": "Jih Sun Bank Hackathon (日盛銀行黑客松競賽)",
         "event_zh": "日盛銀行黑客松競賽",
         "year": 2018,
-        "category": "competition",
-        "description": "First place in bank hackathon",
-        "description_zh": "銀行黑客松競賽第一名"
+        "category": "competition"
     },
     {
         "id": 44,
@@ -785,9 +693,7 @@
         "event": "Information Application Service Innovation Startup Selection (經濟部資訊應用服務創新創業新秀選拔)",
         "event_zh": "經濟部資訊應用服務創新創業新秀選拔",
         "year": 2018,
-        "category": "competition",
-        "description": "Recognition in MOEA startup competition",
-        "description_zh": "經濟部新創競賽銀獎及明日之星獎"
+        "category": "competition"
     },
     {
         "id": 45,
@@ -796,9 +702,7 @@
         "event": "National Electronic Design Creative Competition (全國電子設計創意競賽)",
         "event_zh": "全國電子設計創意競賽",
         "year": 2018,
-        "category": "competition",
-        "description": "First place and special award in electronics design competition",
-        "description_zh": "電子設計創意競賽第一名及特別獎"
+        "category": "competition"
     },
     {
         "id": 46,
@@ -807,9 +711,7 @@
         "event": "National Youth Creative Application Competition (全國青年創意應用競賽)",
         "event_zh": "全國青年創意應用競賽",
         "year": 2018,
-        "category": "competition",
-        "description": "First place in youth creative application competition",
-        "description_zh": "全國青年創意應用競賽第一名"
+        "category": "competition"
     },
     {
         "id": 47,
@@ -818,9 +720,7 @@
         "event": "PCCU College of Engineering Project Competition (中國文化大學工學院專題競賽)",
         "event_zh": "中國文化大學工學院專題競賽",
         "year": 2017,
-        "category": "competition",
-        "description": "First place in college engineering project competition",
-        "description_zh": "工學院專題競賽第一名"
+        "category": "competition"
     },
     {
         "id": 48,
@@ -829,9 +729,7 @@
         "event": "National College Industry-Academia Innovation Competition (全國大專院校產學創新實作競賽)",
         "event_zh": "全國大專院校產學創新實作競賽",
         "year": 2016,
-        "category": "competition",
-        "description": "Second place in industry-academia innovation competition",
-        "description_zh": "產學創新實作競賽第二名"
+        "category": "competition"
     },
     {
         "id": 49,
@@ -840,9 +738,7 @@
         "event": "PCCU EE Project Competition (中國文化大學電機系專題競賽)",
         "event_zh": "中國文化大學電機系專題競賽",
         "year": 2016,
-        "category": "competition",
-        "description": "First place in EE department project competition",
-        "description_zh": "電機系專題競賽第一名"
+        "category": "competition"
     },
     {
         "id": 50,
@@ -851,8 +747,6 @@
         "event": "PCCU College of Engineering Project Competition (中國文化大學工學院專題競賽)",
         "event_zh": "中國文化大學工學院專題競賽",
         "year": 2016,
-        "category": "competition",
-        "description": "First place in college engineering project competition",
-        "description_zh": "工學院專題競賽第一名"
+        "category": "competition"
     }
 ]

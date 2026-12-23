@@ -6,7 +6,7 @@
             "title": "Cutting-Edge Research",
             "title_zh": "尖端研究",
             "text": "Work on state-of-the-art projects in Resilient Perception, Industrial AIoT, and Embodied AI funded by top agencies.",
-            "text_zh": "參與由頂尖機構資助的最新韌性感知、工業 AIoT 與具身智慧 AI 專案。"
+            "text_zh": "參與頂尖機構資助的前沿計畫，主題涵蓋韌性感知、工業 AIoT 與具身智慧 AI。"
         },
         {
             "icon": "users",
@@ -50,12 +50,12 @@
             "title": "Master's Students",
             "title_zh": "碩士生",
             "text": "Opportunities to work on industry-sponsored projects and publish at top conferences in AI and robotics.",
-            "text_zh": "有機會參與業界合作專案，並在 AI 與機器人領域頂尖會議發表論文。",
+            "text_zh": "有機會參與業界合作計畫，並在 AI 與機器人領域頂尖會議發表論文。",
             "tags": [
                 {
                     "color": "bg-purple-100 text-purple-800",
                     "text": "Research Projects",
-                    "text_zh": "研究專案"
+                    "text_zh": "研究計畫"
                 },
                 {
                     "color": "bg-orange-100 text-orange-800",

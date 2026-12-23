@@ -123,14 +123,14 @@ function highlightItem(item: NewsItem, lang: "en" | "zh"): string {
     return highlightText(item.text, item.highlights, item.links, item.emphasis);
 }
 
-// Start of a text for a label: all of it up to max characters, else cut after the
-// last whole word within max, plus "…" (Intl.Segmenter finds Chinese words too).
+// Start of a text for a label: all of it up to max characters (or one over), else cut
+// after the last whole word within max, plus "…" (Intl.Segmenter finds Chinese words too).
 // Not after a bare number (20, 2026, 二十: cut off, it may read as another value)
 // or a word glued to a symbol (NT$, SS-05, O(1), ASI²: a name would break apart);
 // , . : ; ! ? are not such symbols. With no other word within max, it cuts at max,
 // but not between the two halves of a surrogate pair (an emoji, say).
 function truncateAtWord(text: string, max: number, lang: "en" | "zh"): string {
-    if (text.length <= max) return text;
+    if (text.length <= max + 1) return text; // one over: the "…" would take its place
     const bareNumber = /^[\d.,０-９，．零〇一二三四五六七八九十百千萬億兩兆壹貳參肆伍陸柒捌玖拾佰仟]+$/;
     const symbol = /["#$%&'()*+\-\/<=>@[\\\]^_`{|}~\u00a1-\u00bf\u00d7\u00f7]/;
     let end = 0;

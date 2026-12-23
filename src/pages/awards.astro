@@ -7,11 +7,12 @@ import YearHeader from "../components/YearHeader.astro";
 import AwardCard from "../components/AwardCard.astro";
 import LangBlock from "../components/i18n/LangBlock.astro";
 import awards from "../data/awards.json";
+import { awardsSince } from "../utils/awards";
 
-// Lab and student awards from 2025 on, newest year first (the PI's own honors
-// are on /about/#honors). A merit award is the PI's own unless awards.json marks
-// it as the lab's ("lab": true): only those are shown here. A category without
-// awards gets no tab.
+// Lab and student awards from `awardsSince` (src/utils/awards.ts) on, newest
+// year first (the PI's own honors are on /about/#honors). A merit award is the
+// PI's own unless awards.json marks it as the lab's ("lab": true); only the
+// lab's are shown here. A category without awards gets no tab.
 const categories = [
     { filter: "merit", emoji: "🏅", en: "Merit Awards", zh: "榮譽獎" },
     { filter: "student_merit", emoji: "🏅", en: "Student Merit Awards", zh: "學生榮譽獎" },
@@ -19,7 +20,7 @@ const categories = [
     { filter: "competition", emoji: "🏆", en: "Competition Awards", zh: "競賽獎" },
 ];
 const sortedAwards = awards
-    .filter((a) => a.year >= 2025 && categories.some((c) => c.filter === a.category))
+    .filter((a) => a.year >= awardsSince && categories.some((c) => c.filter === a.category))
     .filter((a) => a.category !== "merit" || a.lab === true)
     .sort((a, b) => b.year - a.year);
 const tabs = categories
@@ -30,7 +31,7 @@ const years = [...new Set(sortedAwards.map((a) => a.year))];
 
 <BaseLayout
     title="Lab & Student Awards"
-    description="Awards and honors won by ASI² Lab students and team at NTUST — best paper awards, competition prizes, and recognitions in AI, robotics, and electronic design."
+    description="Awards and honors received by ASI² Lab and its members at NTUST — paper awards, competition prizes, and recognitions in AI, robotics, and electronic design."
 >
     <PageHero
         title="Lab & Student Awards"
@@ -42,22 +43,22 @@ const years = [...new Set(sortedAwards.map((a) => a.year))];
             value: sortedAwards.length,
             en: "Total Awards",
             zh: "獎項總計",
-            noteEn: "(2025 - Present)",
-            noteZh: "（2025 - 至今）",
+            noteEn: `(${awardsSince} - Present)`,
+            noteZh: `（${awardsSince} - 至今）`,
         }}
     >
         {/* max-w-[22rem]: on phones the text wraps the same in the fallback font as in Inter,
             so the page does not jump when the font arrives */}
         <LangBlock as="p" class="text-gray-400 max-w-[22rem] sm:max-w-2xl mx-auto mb-8">
             <Fragment slot="en">
-                For the PI's personal academic honors, visit
+                For the PI's academic honors, visit
                 <a href="/about/#honors" class="text-accent hover:underline"
-                    >Personal Honors & Awards</a
+                    >Honors & Awards</a
                 >.
             </Fragment>
             <Fragment slot="zh">
-                主持人的個人學術榮譽請見<a href="/about/#honors" class="text-accent hover:underline"
-                    >個人榮譽與獎項</a
+                主持人的學術榮譽請見<a href="/about/#honors" class="text-accent hover:underline"
+                    >榮譽與獎項</a
                 >。
             </Fragment>
         </LangBlock>

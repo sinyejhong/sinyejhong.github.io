@@ -52,15 +52,14 @@ const [coverAlt, coverAltZh] = imageAlt(1, photoCount);
 const yearId = photoCount ? `${dialogId}-year` : undefined;
 const eventId = photoCount ? `${dialogId}-event` : undefined;
 
-// Badge [icon, en, zh] per category; any other category shows its name.
+// Badge [icon, en, zh] per category (awards.astro shows no other)
 const badges: Record<string, string[]> = {
     merit: ["🏅", "Merit Award", "榮譽獎"],
     student_merit: ["🏅", "Student Merit Award", "學生榮譽獎"],
     paper: ["📄", "Paper Award", "論文獎"],
     competition: ["🏆", "Competition Award", "競賽獎"],
 };
-const name = category.replace("_", " ");
-const [icon, badgeEn, badgeZh] = badges[category] ?? ["🏅", name, name];
+const [icon, badgeEn, badgeZh] = badges[category];
 
 // Colors [card, icon box, badge], written out in full for Tailwind
 const amber = [

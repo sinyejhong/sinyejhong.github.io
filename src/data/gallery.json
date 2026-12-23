@@ -34,7 +34,7 @@
         "images": [
             "/images/Lab/Lab_CelebrationDinner2026.jpg"
         ],
-        "title": "Competition Celebration Dinner 2026",
+        "title": "Competition Celebration Banquet 2026",
         "description": "ASI² Lab members gather at Ichibanchi Sukiyaki (一番地壽喜燒) to celebrate the team's awards at the Intelligent Innovation and Interdisciplinary Creation Contest.",
         "category": "Activity",
         "date": "2026-12-18",
@@ -127,7 +127,7 @@
             "/images/Lab/Lab_Springbanquet.jpg"
         ],
         "title": "Lab Spring Banquet 2026",
-        "description": "ASI² Lab members gather at Xin Dian Hotpot (辛殿麻辣鍋) for a Spring Banquet dinner, celebrating team achievements and strengthening lab camaraderie.",
+        "description": "ASI² Lab members gather at Xin Dian Hotpot (辛殿麻辣鍋) for the Spring Banquet, celebrating team achievements and strengthening lab camaraderie.",
         "category": "Activity",
         "date": "2026-03-30",
         "title_zh": "2026 實驗室春季聚餐",
@@ -142,11 +142,11 @@
             "/images/news/NECDE2026_IEEE.jpg"
         ],
         "title": "Multiple Awards at NEDCC 2026",
-        "description": "ASI² Lab team wins Third Prize in Electronics, Honorable Mention in Information & Communication, and the IEEE Special Award (Grand Prize) at the National Electronic Design Creative Competition.",
+        "description": "ASI² Lab team wins Third Prize in Electronics, Honorable Mention in Information & Communication, and the IEEE Special Award at the National Electronic Design Creative Competition.",
         "category": "Activity",
         "date": "2026-03-28",
         "title_zh": "榮獲 NEDCC 2026 多項獎項",
-        "description_zh": "ASI² Lab 團隊於全國電子設計創意競賽中榮獲電子類第三名、資訊通訊類佳作，並榮獲 IEEE 特別獎（大獎）。"
+        "description_zh": "ASI² Lab 團隊於全國電子設計創意競賽中榮獲電子類第三名、資通類佳作，並榮獲 IEEE 特別獎。"
     },
     {
         "id": 6,
@@ -155,11 +155,11 @@
             "/images/news/NCHU2025_2.jpg"
         ],
         "title": "First Prize at the NCHU Capstone Competition",
-        "description": "ASI² Lab team wins First Prize and an NT$200,000 prize at the NCHU Capstone Competition for AI Empowerment and Robotics Applications in Manufacturing.",
+        "description": "ASI² Lab team wins First Prize and NT$200,000 in the Graduate Student category at the NCHU Capstone Competition for AI Empowerment and Robotics Applications in Intelligent Manufacturing.",
         "category": "Activity",
         "date": "2025-11-22",
         "title_zh": "榮獲國立中興大學專題實作競賽第一名",
-        "description_zh": "ASI² Lab 團隊在國立中興大學 AI賦能與機器人於智慧製造應用專題實作競賽中榮獲第一名，並獲得新臺幣 20 萬元獎金。"
+        "description_zh": "ASI² Lab 團隊在國立中興大學 AI賦能與機器人於智慧製造應用專題實作競賽中，於研究生組榮獲第一名，並獲得新台幣 20 萬元獎金。"
     },
     {
         "id": 7,
@@ -181,7 +181,7 @@
             "/images/news/InnoServe2025_2.jpg"
         ],
         "title": "Third Prize at the InnoServe Awards",
-        "description": "ASI² Lab team wins Third Prize in the Industry-Academia Collaboration category at the International ICT Innovative Services Awards.",
+        "description": "ASI² Lab team wins Third Prize in the Industry-Academia Collaboration category at the International ICT Innovative Services Awards (InnoServe Awards).",
         "category": "Activity",
         "date": "2025-11-01",
         "title_zh": "榮獲資訊應用服務創新競賽第三名",

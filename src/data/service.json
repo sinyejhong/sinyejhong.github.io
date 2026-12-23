@@ -360,7 +360,7 @@
             "date": "2026",
             "role": "Special Session Chair",
             "role_zh": "特別議程主持人",
-            "session": "Smart Systems and Their Applications",
+            "session": "Smart System and Its Applications",
             "venue": "IEEE International Conference on Consumer Electronics – Taiwan (ICCE-TW)"
         },
         {
@@ -387,7 +387,7 @@
             "date": "2025",
             "role": "Special Session Chair",
             "role_zh": "特別議程主持人",
-            "session": "Smart Systems and Their Applications",
+            "session": "Smart System and Its Applications",
             "venue": "IEEE International Conference on Consumer Electronics – Taiwan (ICCE-TW)"
         },
         {
@@ -436,6 +436,7 @@
             "category": "talks",
             "date": "2026",
             "title": "From Perception to Decision: How Generative AI and AI Agents Are Pioneering the New Era of Autonomous Driving",
+            "title_zh": "從感知到決策：生成式 AI 與 AI 代理人如何引領自動駕駛新紀元",
             "org": "Dept. of Electronic and Computer Engineering, National Taiwan University of Science and Technology (NTUST)",
             "org_zh": "國立臺灣科技大學 (NTUST) 電子工程系"
         },
@@ -450,7 +451,7 @@
             "category": "talks",
             "date": "2025",
             "title": "Building Research Capacity during R&D Substitute Service: Strategies for Early Career Preparation",
-            "org": "Tech Nice (科技島)",
+            "org": "TechNice (科技島)",
             "org_zh": "科技島",
             "url": "https://www.technice.com.tw/work-place/rd_alternativer_service/164449/"
         },

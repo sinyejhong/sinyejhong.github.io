@@ -16,6 +16,7 @@ import members from "../data/members.json";
 import { getImageSize } from "../utils/imageSize";
 import { pillars } from "../utils/pillars";
 import { checkProjects, checkResearch } from "../utils/checkData";
+import { awardsSince } from "../utils/awards";
 
 const research = checkResearch(researchData);
 checkProjects(projects);
@@ -30,12 +31,12 @@ const membersCount = members.filter(
 ).length;
 
 // Awards Calculation:
-// Personal Honors (All non-student-merit) + Student Merit (Only displayed on student awards page, >= 2025)
+// About's honors (All non-student-merit) + Student Merit (Only displayed on student awards page, from awardsSince on)
 const personalHonorsCount = awards.filter(
 	(a) => a.category !== "student_merit",
 ).length;
 const studentMeritCount = awards.filter(
-	(a) => a.category === "student_merit" && a.year >= 2025,
+	(a) => a.category === "student_merit" && a.year >= awardsSince,
 ).length;
 
 // Key statistics; the count-up script animates each .stat-number (hidden from
@@ -207,8 +208,8 @@ const jsonLd = {
 						<p>
 							<strong class="text-accent"
 								>Dr. Sin-Ye Jhong (鍾昕燁)</strong
-							> is an Assistant Professor at the Graduate Institute of Intelligent
-							Manufacturing Technology (GIMT) at the National Taiwan University
+							> is an Assistant Professor in the Graduate Institute of Intelligent
+							Manufacturing Technology (GIMT) at National Taiwan University
 							of Science and Technology (NTUST), where he leads the ASI²
 							Lab. He previously served as an <a
 								href="https://www.powerdata.com.tw/"
