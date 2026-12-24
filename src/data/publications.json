@@ -284,7 +284,7 @@
         "type": "journal",
         "badges": [
             "SCI",
-            "CiteScore Rank: Q1"
+            "CiteScore Rank: Q2"
         ],
         "doi": "10.3390/electronics12224625",
         "link": "https://doi.org/10.3390/electronics12224625",
@@ -735,10 +735,10 @@
     },
     {
         "year": 2025,
-        "link": "#",
+        "link": "https://doi.org/10.1109/CACS67552.2025.11288231",
         "id": 23,
         "type": "conference",
-        "doi": null,
+        "doi": "10.1109/CACS67552.2025.11288231",
         "venueDetail": "Hsinchu, Taiwan, Nov. 5-8, 2025",
         "authors": [
             "C.-W. Chen",
